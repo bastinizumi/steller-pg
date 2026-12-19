@@ -148,52 +148,85 @@
     </div>
   </div>
 
-  <!-- Section: Scroll-Linked Real-Life Residence Walkthrough ("Real Life Feel") -->
-  <section class="section tour-section" id="tour">
-    <div class="container">
-      <div class="section-head scroll-rise">
-        <span class="section-kicker">REAL-LIFE RESIDENCE EXPERIENCE</span>
-        <h2 class="section-title">Step Inside <span class="gold-foil">Stellar Living</span></h2>
-        <p class="section-subtitle">
-          Scroll smoothly through our architectural ambiance — designed for serene evenings, productive study, and effortless OMR living.
-        </p>
+  <!-- Section: True Scroll-Driven First-Person 3D Walkthrough Tour -->
+  <section class="tour-track" id="tour" aria-label="Interactive 3D Residence Walkthrough">
+    <div class="tour-sticky">
+      <!-- Real-Time Three.js 3D Architectural Corridor (Pillars, Marble Floor & Lights) -->
+      <canvas id="tourCorridorCanvas" class="tour-corridor-canvas" aria-hidden="true"></canvas>
+
+      <!-- Top HUD Bar -->
+      <div class="tour-hud-top container">
+        <div class="tour-hud-title">
+          <span class="tour-live-dot"></span>
+          <span>LIVE 3D WALKTHROUGH TOUR • SCROLL TO WALK FORWARD</span>
+        </div>
+        <div class="tour-hud-step" id="tourHudStep">01 / 04 — GRAND ARRIVAL</div>
       </div>
 
-      <div class="tour-gallery">
-        <article class="tour-panel scroll-depth-card">
-          <div class="tour-img-wrap">
-            <img src="assets/residence_exterior.jpg" alt="Twilight Residence Exterior" class="parallax-img" />
-          </div>
-          <div class="tour-overlay">
-            <span class="tour-num">01 / EXTERIOR</span>
-            <h3>Boutique Twilight Architecture</h3>
-            <p>Clean, well-lit residential buildings strategically situated right near ELCOT IT Park &amp; top OMR Universities.</p>
-          </div>
-        </article>
-
-        <article class="tour-panel scroll-depth-card">
-          <div class="tour-img-wrap">
-            <img src="assets/room_single.jpg" alt="Royal Private AC Suite" class="parallax-img" />
-          </div>
-          <div class="tour-overlay">
-            <span class="tour-num">02 / PRIVATE &amp; SHARED SUITES</span>
-            <h3>Air-Conditioned Sanctuary</h3>
-            <p>Quiet, spacious AC bedrooms tailored for IT professionals and focused university students (1, 2, 3 &amp; 4 sharing).</p>
+      <!-- 3D Z-Space Doorway Portals (Approach & Walk Through on Scroll) -->
+      <div class="tour-viewport" id="tourViewport">
+        <article class="walk-portal" data-step="0">
+          <div class="portal-frame">
+            <img src="assets/residence_exterior.jpg" alt="Stellar Living Twilight Residence Exterior" />
+            <div class="portal-vignette"></div>
+            <div class="portal-info">
+              <span class="portal-tag">CHAPTER 01 • EXTERIOR ARRIVAL</span>
+              <h2>Step Inside Stellar Living</h2>
+              <p>Twilight luxury facade right near ELCOT IT Park &amp; OMR Universities — trusted across 6 blocks since Dec 5, 2014.</p>
+            </div>
           </div>
         </article>
 
-        <article class="tour-panel scroll-depth-card">
-          <div class="tour-img-wrap">
-            <img src="assets/lounge_dining.jpg" alt="Co-Living Lounge & Dining" class="parallax-img" />
+        <article class="walk-portal" data-step="1">
+          <div class="portal-frame">
+            <img src="assets/room_single.jpg" alt="Private Single Occupancy AC Suite" />
+            <div class="portal-vignette"></div>
+            <div class="portal-info">
+              <span class="portal-tag">CHAPTER 02 • PRIVATE AC SUITE</span>
+              <h2>Serene Single-Occupancy Sanctuary</h2>
+              <p>Deep royal navy styling, warm ambient pendant lighting, dedicated study desk, and split AC comfort.</p>
+            </div>
           </div>
-          <div class="tour-overlay">
-            <span class="tour-num">03 / COMMUNITY &amp; DINING</span>
-            <h3>Refined Co-Living Ambiance</h3>
-            <p>Warm, spotless spaces where residents unwind, dine, and collaborate — all included with only EB billed extra.</p>
+        </article>
+
+        <article class="walk-portal" data-step="2">
+          <div class="portal-frame">
+            <img src="assets/room_twin.jpg" alt="Twin Sharing AC Room" />
+            <div class="portal-vignette"></div>
+            <div class="portal-info">
+              <span class="portal-tag">CHAPTER 03 • 2, 3 &amp; 4 SHARING AC</span>
+              <h2>Spacious Shared Residences</h2>
+              <p>Individual wardrobes, study stations, and airy layouts across Men’s &amp; Women’s blocks starting ~₹7,500 (All-Inclusive, EB Extra).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="walk-portal" data-step="3">
+          <div class="portal-frame">
+            <img src="assets/lounge_dining.jpg" alt="Co-Living Lounge & Dining Space" />
+            <div class="portal-vignette"></div>
+            <div class="portal-info">
+              <span class="portal-tag">CHAPTER 04 • DINING &amp; CO-WORKING</span>
+              <h2>Spotless Community Lounge</h2>
+              <p>Warm walnut &amp; marble spaces designed for dining, remote work, and relaxed evenings on OMR.</p>
+            </div>
           </div>
         </article>
       </div>
-      <p class="gallery-disclaimer">* Illustrative luxury residence preview — tap WhatsApp below to request actual branch room photos.</p>
+
+      <!-- Bottom Interactive Walkthrough Controls & Progress Rail -->
+      <div class="tour-hud-bottom container">
+        <div class="tour-chapters" id="tourChapters">
+          <button type="button" class="chapter-btn active" data-target="0">01 Arrival</button>
+          <button type="button" class="chapter-btn" data-target="1">02 Single Suite</button>
+          <button type="button" class="chapter-btn" data-target="2">03 Twin &amp; Shared</button>
+          <button type="button" class="chapter-btn" data-target="3">04 Lounge</button>
+        </div>
+        <div class="tour-progress-bar">
+          <div class="tour-progress-fill" id="tourProgressFill"></div>
+        </div>
+        <span class="tour-disclaimer">Move cursor to look around • Illustrative showcase</span>
+      </div>
     </div>
   </section>
 

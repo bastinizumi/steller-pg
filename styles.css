@@ -625,77 +625,241 @@ h3, h4 {
 }
 
 /* ==========================================================================
-   Scroll-Driven Real-Life Residence Tour Gallery
+   True Scroll-Driven First-Person 3D Walkthrough Tour
    ========================================================================== */
-.tour-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 26px;
-}
-
-.tour-panel {
+.tour-track {
   position: relative;
-  height: 410px;
-  border-radius: var(--radius-lg);
+  height: 420vh;
+  background: radial-gradient(circle at 50% 45%, #0c1736 0%, #050914 75%);
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  scroll-margin-top: 0px;
+}
+
+.tour-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
   overflow: hidden;
-  border: 1px solid var(--border-gold);
-  background: var(--bg-navy);
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
-  transition: transform 0.55s var(--ease-royal), border-color 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 86px 0 24px;
 }
 
-.tour-panel:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold-bright);
-}
-
-.tour-img-wrap {
+.tour-corridor-canvas {
   position: absolute;
-  inset: -12%;
-  overflow: hidden;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.parallax-img {
+.tour-hud-top {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tour-hud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.78);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-crest);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.tour-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 12px var(--gold-bright);
+  animation: livePulse 1.6s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.45; }
+}
+
+.tour-hud-step {
+  font-family: var(--font-crest);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.85);
+  border: 1px solid var(--border-gold-strong);
+}
+
+/* 3D Z-Space Doorway Portals */
+.tour-viewport {
+  position: relative;
+  flex: 1;
+  width: min(900px, 86%);
+  margin: 10px auto;
+  perspective: 1300px;
+  transform-style: preserve-3d;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+}
+
+.walk-portal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.walk-portal.is-active {
+  pointer-events: auto;
+}
+
+.portal-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold-strong);
+  background: var(--bg-navy);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.78),
+    0 0 70px rgba(224, 180, 92, 0.15);
+  transform-style: preserve-3d;
+}
+
+.portal-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  will-change: transform;
   transition: transform 0.25s ease-out;
+  transform: scale(1.08);
 }
 
-.tour-overlay {
+.portal-vignette {
   position: absolute;
   inset: 0;
-  padding: 26px;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 35%, rgba(5, 9, 20, 0.55) 100%),
+    linear-gradient(180deg, rgba(5, 9, 20, 0.15) 0%, rgba(5, 9, 20, 0.2) 50%, rgba(5, 9, 20, 0.94) 100%);
+}
+
+.portal-info {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  bottom: 30px;
+  max-width: 680px;
+  z-index: 3;
+}
+
+.portal-tag {
+  display: inline-block;
+  font-family: var(--font-crest);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-bright);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(5, 9, 20, 0.78);
+  border: 1px solid var(--border-gold);
+  margin-bottom: 10px;
+}
+
+.portal-info h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.85rem);
+  color: var(--ivory);
+  margin-bottom: 8px;
+}
+
+.portal-info p {
+  font-size: 0.98rem;
+  color: #d6deed;
+}
+
+/* Bottom HUD Controls */
+.tour-hud-bottom {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  background: linear-gradient(180deg, rgba(5, 9, 20, 0.05) 20%, rgba(5, 9, 20, 0.92) 100%);
+  gap: 10px;
+  align-items: center;
 }
 
-.tour-num {
-  font-family: var(--font-crest);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: var(--gold-bright);
-  margin-bottom: 6px;
+.tour-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
-.tour-overlay h3 {
-  font-size: 1.24rem;
-  margin-bottom: 6px;
-}
-
-.tour-overlay p {
-  font-size: 0.88rem;
+.chapter-btn {
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(11, 19, 43, 0.8);
+  border: 1px solid var(--border-gold);
   color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.gallery-disclaimer {
-  text-align: center;
-  font-size: 0.8rem;
+.chapter-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+.chapter-btn.active {
+  background: linear-gradient(135deg, var(--gold-deep), var(--gold-bright));
+  color: #081024;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(224, 180, 92, 0.35);
+}
+
+.tour-progress-bar {
+  width: min(560px, 90%);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.tour-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  box-shadow: 0 0 10px rgba(243, 210, 131, 0.65);
+}
+
+.tour-disclaimer {
+  font-size: 0.74rem;
   color: var(--text-dim);
-  margin-top: 20px;
 }
 
 /* ==========================================================================
@@ -1374,7 +1538,6 @@ h3, h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tour-gallery,
   .branches-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1457,7 +1620,25 @@ h3, h4 {
     height: 330px;
   }
 
-  .tour-gallery,
+  .tour-hud-top {
+    justify-content: center;
+  }
+
+  .portal-info {
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+  }
+
+  .portal-info p {
+    font-size: 0.86rem;
+  }
+
+  .chapter-btn {
+    padding: 5px 11px;
+    font-size: 0.72rem;
+  }
+
   .branches-grid,
   .rooms-grid,
   .privileges-grid,

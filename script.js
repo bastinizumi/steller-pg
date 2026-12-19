@@ -241,7 +241,7 @@ function initBranchFilters() {
 }
 
 /* --------------------------------------------------------------------------
-   Real-Time Three.js WebGL 3D Royal Architectural Atrium (Scroll-Driven)
+   Global Ambient WebGL Royal Starlight Dust (Subtle Depth Across Entire Page)
    -------------------------------------------------------------------------- */
 function initRoyalWebGL() {
   const canvas = document.getElementById('royalWebGL');
@@ -259,78 +259,32 @@ function initRoyalWebGL() {
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050914, 0.045);
-
   const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0.4, 10);
+  camera.position.set(0, 0, 12);
 
-  // Warm Royal Gold & Velvet Sapphire Architectural Lighting
-  const ambientLight = new THREE.AmbientLight(0xd8c398, 0.65);
-  scene.add(ambientLight);
-
-  const goldKeyLight = new THREE.PointLight(0xf3d283, 45, 35);
-  goldKeyLight.position.set(5, 6, 8);
-  scene.add(goldKeyLight);
-
-  const navyRimLight = new THREE.PointLight(0x3b67d6, 26, 35);
-  navyRimLight.position.set(-7, -3, 4);
-  scene.add(navyRimLight);
-
-  // Brushed Champagne Gold Architectural Arches / Colonnade Group
-  const atriumGroup = new THREE.Group();
-  const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xe0b45c,
-    metalness: 0.88,
-    roughness: 0.24
-  });
-
-  const deepGoldWireMat = new THREE.MeshStandardMaterial({
-    color: 0xb88b32,
-    metalness: 0.78,
-    roughness: 0.32,
-    transparent: true,
-    opacity: 0.35
-  });
-
-  const arches = [];
-  for (let i = 0; i < 9; i++) {
-    const ringGeo = new THREE.TorusGeometry(4.2 + (i % 2) * 0.45, 0.035, 16, 80);
-    const arch = new THREE.Mesh(ringGeo, i % 2 === 0 ? goldMat : deepGoldWireMat);
-    arch.position.z = -i * 3.8;
-    arch.rotation.z = i * 0.28;
-    atriumGroup.add(arch);
-    arches.push(arch);
-  }
-  scene.add(atriumGroup);
-
-  // Drifting Warm Golden Dust Motes in 3D Space
-  const dustCount = 320;
+  const dustCount = 260;
   const dustGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 26;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-    positions[i * 3 + 2] = Math.random() * 34 - 28;
+    positions[i * 3] = (Math.random() - 0.5) * 28;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+    positions[i * 3 + 2] = Math.random() * 24 - 16;
   }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const dustMat = new THREE.PointsMaterial({
     color: 0xf3d283,
-    size: 0.075,
+    size: 0.065,
     transparent: true,
-    opacity: 0.65
+    opacity: 0.45
   });
   const dustField = new THREE.Points(dustGeo, dustMat);
   scene.add(dustField);
 
   let mouseX = 0;
   let mouseY = 0;
-  let targetMouseX = 0;
-  let targetMouseY = 0;
-  let smoothScroll = 0;
-
   window.addEventListener('mousemove', (e) => {
-    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
 
   window.addEventListener('resize', () => {
@@ -340,65 +294,242 @@ function initRoyalWebGL() {
   });
 
   const clock = new THREE.Clock();
-
   function animate() {
     const elapsed = clock.getElapsedTime();
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const targetScroll = window.scrollY / maxScroll;
-
-    smoothScroll += (targetScroll - smoothScroll) * 0.06;
-    mouseX += (targetMouseX - mouseX) * 0.05;
-    mouseY += (targetMouseY - mouseY) * 0.05;
-
     if (!prefersReduced) {
-      // Live continuous rotation + real-life camera walkthrough synchronized with page scroll
-      camera.position.z = 10 - smoothScroll * 22;
-      camera.position.x = mouseX * 0.9 + Math.sin(smoothScroll * Math.PI * 1.5) * 1.1;
-      camera.position.y = 0.4 - mouseY * 0.6 + Math.cos(smoothScroll * Math.PI) * 0.4;
-      camera.lookAt(mouseX * 0.3, 0, camera.position.z - 12);
-
-      arches.forEach((arch, idx) => {
-        arch.rotation.z += 0.0012 * (idx % 2 === 0 ? 1 : -1);
-        arch.rotation.x = Math.sin(elapsed * 0.35 + idx) * 0.06;
-      });
-
-      dustField.rotation.y = elapsed * 0.025;
-      goldKeyLight.position.x = Math.sin(elapsed * 0.45) * 6;
-      goldKeyLight.position.z = camera.position.z - 4;
+      dustField.rotation.y = elapsed * 0.015 + mouseX * 0.05;
+      dustField.rotation.x = mouseY * 0.04;
+      dustField.position.y = (window.scrollY * 0.002) % 4;
     }
-
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
   }
-
   animate();
 }
 
 /* --------------------------------------------------------------------------
-   Real-Life Scroll Parallax & Card Tilt + Gold Sheen
+   TRUE FIRST-PERSON 3D WALKTHROUGH TOUR (Three.js Corridor + Z-Space Portals)
+   -------------------------------------------------------------------------- */
+function initWalkthrough3DTour() {
+  const track = document.getElementById('tour');
+  const portals = Array.from(document.querySelectorAll('.walk-portal'));
+  const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
+  const hudStep = document.getElementById('tourHudStep');
+  const progressFill = document.getElementById('tourProgressFill');
+  const corridorCanvas = document.getElementById('tourCorridorCanvas');
+
+  if (!track || portals.length === 0) return;
+
+  const STEP_LABELS = [
+    '01 / 04 — GRAND ARRIVAL',
+    '02 / 04 — PRIVATE AC SUITE',
+    '03 / 04 — SHARED RESIDENCES',
+    '04 / 04 — LOUNGE & DINING'
+  ];
+
+  // Setup Three.js First-Person Architectural Corridor inside the sticky tour stage
+  let corridorRenderer = null;
+  let corridorScene = null;
+  let corridorCamera = null;
+  let movingLight = null;
+
+  if (corridorCanvas && typeof THREE !== 'undefined') {
+    try {
+      corridorRenderer = new THREE.WebGLRenderer({ canvas: corridorCanvas, alpha: true, antialias: true });
+      corridorRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      corridorRenderer.setSize(corridorCanvas.offsetWidth || window.innerWidth, corridorCanvas.offsetHeight || window.innerHeight);
+
+      corridorScene = new THREE.Scene();
+      corridorScene.fog = new THREE.FogExp2(0x050914, 0.028);
+
+      corridorCamera = new THREE.PerspectiveCamera(
+        58,
+        (corridorCanvas.offsetWidth || window.innerWidth) / (corridorCanvas.offsetHeight || window.innerHeight),
+        0.1,
+        140
+      );
+      corridorCamera.position.set(0, 1.85, 6);
+
+      // Architectural Lighting
+      corridorScene.add(new THREE.AmbientLight(0xd9c39a, 0.55));
+      movingLight = new THREE.PointLight(0xf3d283, 60, 42);
+      movingLight.position.set(0, 4.6, 0);
+      corridorScene.add(movingLight);
+
+      const corridorFill = new THREE.PointLight(0x3a64cc, 28, 60);
+      corridorFill.position.set(0, 3, -38);
+      corridorScene.add(corridorFill);
+
+      // Marble Floor Perspective Grid
+      const grid = new THREE.GridHelper(160, 64, 0xe0b45c, 0x1c2b54);
+      grid.position.y = -2.6;
+      grid.position.z = -45;
+      if (Array.isArray(grid.material)) {
+        grid.material.forEach((m) => { m.transparent = true; m.opacity = 0.38; });
+      } else {
+        grid.material.transparent = true;
+        grid.material.opacity = 0.38;
+      }
+      corridorScene.add(grid);
+
+      // Architectural Colonnade Pillars & Overhead Gold Beams
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x0e1836, metalness: 0.45, roughness: 0.4 });
+      const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xe0b45c, metalness: 0.88, roughness: 0.22 });
+
+      const pillarGeo = new THREE.BoxGeometry(0.68, 7.6, 0.68);
+      const capGeo = new THREE.BoxGeometry(1.05, 0.26, 1.05);
+      const beamGeo = new THREE.BoxGeometry(13.8, 0.22, 0.36);
+
+      for (let i = 0; i < 16; i++) {
+        const zPos = 4 - i * 6.5;
+
+        [-6.6, 6.6].forEach((xPos) => {
+          const pillar = new THREE.Mesh(pillarGeo, pillarMat);
+          pillar.position.set(xPos, 1.2, zPos);
+          corridorScene.add(pillar);
+
+          const base = new THREE.Mesh(capGeo, goldTrimMat);
+          base.position.set(xPos, -2.47, zPos);
+          corridorScene.add(base);
+
+          const capital = new THREE.Mesh(capGeo, goldTrimMat);
+          capital.position.set(xPos, 4.9, zPos);
+          corridorScene.add(capital);
+        });
+
+        const ceilingBeam = new THREE.Mesh(beamGeo, goldTrimMat);
+        ceilingBeam.position.set(0, 5.1, zPos);
+        corridorScene.add(ceilingBeam);
+      }
+    } catch (err) {
+      corridorRenderer = null;
+    }
+  }
+
+  let smoothT = 0;
+  let lookX = 0;
+  let lookY = 0;
+  let targetLookX = 0;
+  let targetLookY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    targetLookX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetLookY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('resize', () => {
+    if (corridorRenderer && corridorCamera && corridorCanvas) {
+      const w = corridorCanvas.offsetWidth || window.innerWidth;
+      const h = corridorCanvas.offsetHeight || window.innerHeight;
+      corridorCamera.aspect = w / h;
+      corridorCamera.updateProjectionMatrix();
+      corridorRenderer.setSize(w, h);
+    }
+  });
+
+  // Chapter click jumps smoothly to that room's exact scroll depth
+  chapterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.target);
+      const trackTop = track.offsetTop;
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const targetY = trackTop + (idx / (portals.length - 1)) * scrollable;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    });
+  });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderTourFrame() {
+    const rect = track.getBoundingClientRect();
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const rawT = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+    smoothT += (rawT - smoothT) * (prefersReduced ? 1 : 0.1);
+    lookX += (targetLookX - lookX) * 0.08;
+    lookY += (targetLookY - lookY) * 0.08;
+
+    const totalIntervals = portals.length - 1;
+    const activeIndex = Math.min(portals.length - 1, Math.round(smoothT * totalIntervals));
+
+    if (hudStep) hudStep.textContent = STEP_LABELS[activeIndex];
+    if (progressFill) progressFill.style.width = `${(smoothT * 100).toFixed(1)}%`;
+
+    chapterBtns.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === activeIndex);
+    });
+
+    // Update 4 Z-space doorway portals as user walks forward
+    portals.forEach((portal, idx) => {
+      const centerT = idx / totalIntervals;
+      const d = (smoothT - centerT) * totalIntervals; // -1 = ahead, 0 = here, +1 = behind
+      const frame = portal.querySelector('.portal-frame');
+      const img = portal.querySelector('img');
+
+      let tz = 0;
+      let scale = 1;
+      let opacity = 1;
+
+      if (d < 0) {
+        // Approaching doorway down the hallway
+        const dist = Math.abs(d);
+        tz = -1100 * dist;
+        scale = Math.max(0.35, 1 - dist * 0.45);
+        opacity = Math.max(0, 1 - Math.max(0, dist - 0.18) * 1.15);
+      } else {
+        // Stepping through and past the doorway
+        tz = 680 * d;
+        scale = 1 + d * 0.35;
+        opacity = Math.max(0, 1 - d * 1.35);
+      }
+
+      portal.style.transform = `translate3d(${(-lookX * 14).toFixed(1)}px, ${(-lookY * 8).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      portal.style.opacity = opacity.toFixed(3);
+      portal.style.zIndex = String(Math.round(100 - Math.abs(d) * 20));
+      portal.classList.toggle('is-active', Math.abs(d) < 0.38);
+
+      // Interactive "Look Around" inside the active room
+      if (frame && img && Math.abs(d) < 0.65 && !prefersReduced) {
+        frame.style.transform = `rotateY(${(lookX * 5.5).toFixed(2)}deg) rotateX(${(-lookY * 3.5).toFixed(2)}deg)`;
+        img.style.transform = `scale(1.1) translate3d(${(-lookX * 16).toFixed(1)}px, ${(-lookY * 10).toFixed(1)}px, 0)`;
+      }
+    });
+
+    // Advance Three.js First-Person Camera down the 3D Architectural Corridor
+    if (corridorRenderer && corridorCamera) {
+      const walkBob = prefersReduced ? 0 : Math.sin(smoothT * Math.PI * 12) * 0.055;
+      corridorCamera.position.z = 6 - smoothT * 84;
+      corridorCamera.position.y = 1.85 + walkBob - lookY * 0.35;
+      corridorCamera.position.x = lookX * 0.75;
+      corridorCamera.lookAt(lookX * 0.4, 1.5 - lookY * 0.2, corridorCamera.position.z - 16);
+
+      if (movingLight) {
+        movingLight.position.z = corridorCamera.position.z - 8;
+      }
+      corridorRenderer.render(corridorScene, corridorCamera);
+    }
+
+    requestAnimationFrame(renderTourFrame);
+  }
+
+  renderTourFrame();
+}
+
+/* --------------------------------------------------------------------------
+   Real-Life Hero Scroll Parallax & Card Tilt + Gold Sheen
    -------------------------------------------------------------------------- */
 function initScrollParallaxAndTilt() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTouch = window.matchMedia('(hover: none)').matches;
 
-  // Scroll-driven image parallax & showcase glide
   if (!prefersReduced) {
     const heroFrame = document.querySelector('.scroll-parallax');
-    const tourImgs = document.querySelectorAll('.parallax-img');
-
     const updateParallax = () => {
-      const sy = window.scrollY;
       if (heroFrame) {
-        const offset = Math.min(48, sy * 0.06);
+        const offset = Math.min(44, window.scrollY * 0.06);
         heroFrame.style.transform = `translate3d(0, ${offset}px, 0)`;
       }
-      tourImgs.forEach((img) => {
-        const rect = img.parentElement.getBoundingClientRect();
-        const centerDist = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-        img.style.transform = `scale(1.12) translate3d(0, ${(centerDist * -24).toFixed(1)}px, 0)`;
-      });
     };
-
     window.addEventListener('scroll', updateParallax, { passive: true });
     updateParallax();
   }
@@ -591,6 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBranches();
   initBranchFilters();
   initRoyalWebGL();
+  initWalkthrough3DTour();
   initScrollParallaxAndTilt();
   initScrollAndNav();
   initBooking();
