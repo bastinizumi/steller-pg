@@ -162,7 +162,7 @@ function renderBranches() {
                 <div class="branch-tags">
                   <span>${branch.sharing}</span>
                   <span>${branch.cooling}</span>
-                  <span>${branch.priceRange}</span>
+                  <span>All-Inclusive • EB Extra</span>
                 </div>
               </div>
             </div>
@@ -191,7 +191,7 @@ function renderBranches() {
                 <li><span>Occupancy</span><strong>${branch.sharing}</strong></li>
                 <li><span>Cooling</span><strong>${branch.cooling}</strong></li>
                 <li><span>Price Range</span><strong>${branch.priceRange}</strong></li>
-                <li><span>Proximity</span><strong>Near ELCOT &amp; Colleges</strong></li>
+                <li><span>Billing</span><strong>All-Inclusive (EB Extra)</strong></li>
               </ul>
             </div>
 
