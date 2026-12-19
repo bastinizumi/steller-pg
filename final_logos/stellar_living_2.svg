@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <rect width="1000" height="1000" fill="#FFFFFF"/>
+  <!-- Pitched Roof -->
+  <path d="M500 175 L260 365 L312 365 L500 216 L688 365 L740 365 Z" fill="#2B2D2F"/>
+  <!-- 4-Pane Window under Roof Peak -->
+  <g fill="#2B2D2F">
+    <rect x="476" y="275" width="20" height="20" rx="1"/>
+    <rect x="504" y="275" width="20" height="20" rx="1"/>
+    <rect x="476" y="303" width="20" height="20" rx="1"/>
+    <rect x="504" y="303" width="20" height="20" rx="1"/>
+  </g>
+  <!-- Geometric "S" (Left) -->
+  <path d="M475 390 L380 390 C350 390 335 408 335 432 C335 456 350 472 380 472 L438 472 C455 472 465 480 465 495 C465 510 455 518 438 518 L335 518 L335 552 L442 552 C474 552 496 532 496 500 C496 468 475 446 442 446 L385 446 C371 446 364 439 364 429 C364 419 371 414 385 414 L475 414 Z" fill="#2B2D2F"/>
+  <!-- Geometric "L" (Right) -->
+  <path d="M532 372 L568 372 L568 518 L668 518 L668 552 L532 552 Z" fill="#2B2D2F"/>
+  <!-- Typography: StellarLiving -->
+  <text x="500" y="695" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="96" fill="#2B2D2F">
+    <tspan font-weight="300">Stellar</tspan><tspan font-weight="700">Living</tspan>
+  </text>
+</svg>

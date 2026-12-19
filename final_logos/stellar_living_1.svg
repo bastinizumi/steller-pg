@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <rect width="1000" height="1000" fill="#FFFFFF"/>
+  <!-- Left Amber-Gold Half of Pentagon House Block -->
+  <path d="M500 120 L255 280 L255 605 L350 605 L350 435 L312 435 L388 381 L388 262 L428 262 L428 353 L500 302 Z" fill="#F5A623"/>
+  <!-- Right Forest-Green Half of Pentagon House Block -->
+  <path d="M500 120 L745 280 L745 605 L650 605 L650 435 L688 435 L500 302 Z" fill="#046A38"/>
+  <!-- Typography: STELLAR (Green) + LIVING (Amber) -->
+  <text x="500" y="725" text-anchor="middle" font-family="'Segoe UI', 'Arial', sans-serif" font-weight="800" font-size="108" letter-spacing="6" fill="#046A38">STELLAR</text>
+  <text x="500" y="835" text-anchor="middle" font-family="'Segoe UI', 'Arial', sans-serif" font-weight="800" font-size="88" letter-spacing="10" fill="#F5A623">LIVING</text>
+</svg>
