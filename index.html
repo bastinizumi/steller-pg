@@ -3,59 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stellar Living | Premium Men's & Women's PG in Sholinganallur & Karapakkam, OMR</title>
-  <meta name="description" content="Stellar Living — Trusted PG & Co-Living accommodation across 6 blocks in Sholinganallur & Karapakkam (OMR, Chennai) since Dec 5, 2014. 1, 2, 3 & 4 sharing AC rooms near ELCOT & Universities starting around ₹7,500." />
+  <title>STELLAR LIVING | Royal PG &amp; Boutique Co-Living — Sholinganallur &amp; Karapakkam</title>
+  <meta name="description" content="Stellar Living — Luxury PG & Co-Living Residences in Sholinganallur & Karapakkam (OMR, Chennai) since December 5, 2014. 1, 2, 3 & 4 sharing AC rooms near ELCOT & Universities starting around ₹7,500 All-Inclusive (EB Extra)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient 3D Scroll Progress & Cursor Spotlight -->
+  <!-- Real-Time Scroll-Driven Three.js 3D Architectural Backdrop -->
+  <canvas id="royalWebGL" class="royal-webgl" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="ambient-orb orb-1" aria-hidden="true"></div>
-  <div class="ambient-orb orb-2" aria-hidden="true"></div>
 
-  <!-- Navigation Header -->
+  <!-- Royal Navigation Header -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#hero" class="brand" aria-label="Stellar Living Home">
-        <span class="brand-badge">
-          <svg viewBox="305 150 385 505" width="34" height="34" aria-hidden="true">
-            <defs>
-              <mask id="navPinCutout">
-                <rect width="1000" height="1000" fill="#FFFFFF" />
-                <circle cx="545" cy="445" r="158" fill="#000000" />
-              </mask>
-            </defs>
-            <g mask="url(#navPinCutout)">
-              <path d="M490 165 L320 315 L320 555 L645 555 L645 315 L605 280 L605 195 L550 195 L550 232 Z" fill="#F25C05" />
-            </g>
-            <path d="M402 445 A143 143 0 0 1 545 302 A158 158 0 0 0 387 460 A158 158 0 0 0 408 538 A143 143 0 0 1 402 445 Z" fill="#C94700" />
-            <path d="M545 318 C472 318 415 375 415 446 C415 535 545 642 545 642 C545 642 675 535 675 446 C675 375 618 318 545 318 Z" fill="#0B132B" />
-            <circle cx="545" cy="442" r="62" fill="#FFFFFF" />
-          </svg>
+        <span class="brand-crest">
+          <img src="assets/stellar_living_royal_logo.jpg" alt="Stellar Living Logo" />
         </span>
         <span class="brand-text">
           <span class="brand-title">STELLAR LIVING</span>
-          <span class="brand-sub">OMR • SINCE 2014</span>
+          <span class="brand-sub">ROYAL RESIDENCES • EST. 2014</span>
         </span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#branches">Branches</a>
-        <a href="#rooms">Room Sharing</a>
-        <a href="#amenities">Facilities</a>
-        <a href="#locations">OMR Hubs</a>
-        <a href="#contact">Book a Visit</a>
+        <a href="#tour">Virtual Tour</a>
+        <a href="#branches">6 Branches</a>
+        <a href="#rooms">Suites &amp; Sharing</a>
+        <a href="#amenities">Privileges</a>
+        <a href="#contact">Reserve Visit</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="tel:+919094086085" class="btn btn-ghost btn-sm">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+919094086085" class="btn btn-gold-outline btn-sm">
           <span>+91 90940 86085</span>
         </a>
-        <a href="#contact" class="btn btn-primary btn-sm">Book Visit</a>
+        <a href="#contact" class="btn btn-royal-gold btn-sm">Book Visit</a>
         <button class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -63,448 +48,375 @@
     </div>
   </header>
 
-  <!-- Hero Section with Interactive 3D Architectural Canvas & Floating Card Stage -->
+  <!-- Cinematic Royal Hero Section -->
   <section class="hero" id="hero">
-    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-grid-floor" aria-hidden="true"></div>
-
     <div class="container hero-layout">
-      <div class="hero-content reveal">
-        <div class="hero-pill">
-          <span class="pulse-dot"></span>
-          <span>Trusted Since December 5, 2014 • 12+ Years on OMR</span>
+      <div class="hero-content">
+        <div class="royal-eyebrow">
+          <span class="crest-star">✦</span>
+          <span>Established December 5, 2014 • Sholinganallur &amp; Karapakkam</span>
         </div>
 
         <h1 class="hero-title">
-          Elevated <span class="text-gradient">PG &amp; Co-Living</span>
-          Near ELCOT &amp; Universities
+          Royal <span class="gold-foil">Boutique Living</span>
+          for Professionals &amp; Scholars
         </h1>
 
         <p class="hero-desc">
-          Discover <strong>6 well-maintained Men’s &amp; Women’s PG blocks</strong> across
-          <strong>Sholinganallur</strong> and <strong>Karapakkam</strong>. Designed for IT professionals
-          and university students with 1, 2, 3 &amp; 4-sharing mostly AC rooms.
+          Experience refined comfort across <strong>6 distinguished Men’s &amp; Women’s PG residences</strong>
+          minutes from <strong>ELCOT IT Park &amp; OMR Universities</strong>. Thoughtfully curated 1, 2, 3 &amp; 4-sharing
+          air-conditioned accommodations starting around <strong>₹7,500/month — All-Inclusive (EB Extra)</strong>.
         </p>
 
         <div class="hero-cta">
-          <a href="#branches" class="btn btn-primary btn-lg">
-            <span>Explore 6 Branches</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <a href="#branches" class="btn btn-royal-gold btn-lg">
+            <span>Explore 6 Residences</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="https://wa.me/919094086085?text=Hi%20Stellar%20Living%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability." target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-lg">
-            <span>WhatsApp Us</span>
+          <a href="#tour" class="btn btn-gold-outline btn-lg">
+            <span>Walkthrough Tour</span>
           </a>
         </div>
 
-        <!-- 3D Stat Counters -->
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-num" data-count="6">0</span>
-            <span class="stat-label">Dedicated Blocks</span>
+        <div class="royal-metrics">
+          <div class="metric-box">
+            <span class="metric-val" data-count="6">0</span>
+            <span class="metric-lbl">Premier Blocks</span>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num" data-count="12" data-suffix="+">0</span>
-            <span class="stat-label">Years Legacy (Est. 2014)</span>
+          <div class="metric-sep"></div>
+          <div class="metric-box">
+            <span class="metric-val" data-count="12" data-suffix="+">0</span>
+            <span class="metric-lbl">Years Legacy</span>
           </div>
-          <div class="stat-divider"></div>
-          <div class="stat-item">
-            <span class="stat-num">₹7.5K</span>
-            <span class="stat-label">All-Inclusive (EB Extra)</span>
+          <div class="metric-sep"></div>
+          <div class="metric-box">
+            <span class="metric-val">₹7.5K+</span>
+            <span class="metric-lbl">All-Inclusive (EB Extra)</span>
           </div>
         </div>
       </div>
 
-      <!-- Interactive 3D Floating Architectural Showcase Stage -->
-      <div class="hero-stage" id="heroStage">
-        <div class="stage-3d-wrapper" id="stage3D">
-          <!-- Back Glow Layer -->
-          <div class="stage-halo"></div>
-
-          <!-- Main 3D Glass Card -->
-          <div class="stage-card-main">
-            <div class="stage-card-header">
-              <div class="stage-logo-pill">
-                <img src="final_logos/stellar_living_3.png" alt="Stellar Living Official Logo" />
-              </div>
-              <span class="verified-chip">Mostly AC Rooms</span>
-            </div>
-
-            <!-- Isometric 3D Building Graphic -->
-            <div class="iso-building-wrap" aria-hidden="true">
-              <div class="iso-scene">
-                <div class="iso-tower tower-a">
-                  <div class="iso-face front">
-                    <span></span><span></span><span></span><span></span>
-                    <span></span><span></span><span></span><span></span>
-                  </div>
-                  <div class="iso-face side"></div>
-                  <div class="iso-face top"></div>
-                </div>
-                <div class="iso-tower tower-b">
-                  <div class="iso-face front">
-                    <span></span><span></span><span></span>
-                    <span></span><span></span><span></span>
-                  </div>
-                  <div class="iso-face side"></div>
-                  <div class="iso-face top"></div>
-                </div>
-                <div class="iso-base"></div>
-              </div>
-            </div>
-
-            <div class="stage-card-footer">
-              <div>
-                <span class="footer-kicker">Sholinganallur &amp; Karapakkam</span>
-                <h3>Men's &amp; Women's Separate Blocks</h3>
-              </div>
-              <a href="#contact" class="stage-arrow-btn" aria-label="Book Visit">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-              </a>
-            </div>
+      <!-- Real-Life Royal Architectural Showcase Frame -->
+      <div class="hero-showcase" id="heroShowcase">
+        <div class="showcase-frame scroll-parallax" data-speed="-0.08">
+          <div class="showcase-gold-border"></div>
+          <div class="showcase-media">
+            <img src="assets/residence_exterior.jpg" alt="Stellar Living Luxury Residence Exterior" class="ken-burns" />
+            <div class="showcase-vignette"></div>
           </div>
 
-          <!-- Floating Z-Layer 1 -->
-          <div class="float-badge float-top-left">
-            <span class="float-icon">📍</span>
-            <div>
-              <strong>ELCOT &amp; Universities</strong>
-              <small>Prime OMR Connectivity</small>
-            </div>
+          <div class="showcase-crest-badge">
+            <img src="assets/stellar_living_royal_logo.jpg" alt="Stellar Living Royal Crest" />
           </div>
 
-          <!-- Floating Z-Layer 2 -->
-          <div class="float-badge float-bottom-right">
-            <span class="float-icon">❄️</span>
+          <div class="showcase-caption">
             <div>
-              <strong>1, 2, 3 &amp; 4 Sharing</strong>
-              <small>All-Inclusive • ₹7,500+ (EB Extra)</small>
+              <span class="cap-tag">PRIME OMR CORRIDOR</span>
+              <h3>Sholinganallur &amp; Karapakkam</h3>
             </div>
+            <span class="cap-pill">Mostly AC Rooms</span>
           </div>
         </div>
       </div>
     </div>
+
+    <a href="#marqueeBand" class="scroll-cue" aria-label="Scroll Down">
+      <span class="scroll-cue-line"></span>
+      <span class="scroll-cue-text">SCROLL TO EXPLORE</span>
+    </a>
   </section>
 
-  <!-- Section: 6 Branches with 3D Flip + Tilt Cards -->
-  <section class="section" id="branches">
+  <!-- Continuous Live Running Royal Marquee Band -->
+  <div class="marquee-band" id="marqueeBand" aria-hidden="true">
+    <div class="marquee-track">
+      <span>✦ LOTUS LUXURY PG (SHOLINGANALLUR)</span>
+      <span>✦ D-BLOCK MEN’S PG</span>
+      <span>✦ S-BLOCK WOMEN’S PG</span>
+      <span>✦ R-BLOCK WOMEN’S PG</span>
+      <span>✦ K-BLOCK WOMEN’S PG (KARAPAKKAM)</span>
+      <span>✦ M-BLOCK MEN’S PG (KARAPAKKAM)</span>
+      <span>✦ ALL-INCLUSIVE • EB ADDITIONAL</span>
+      <span>✦ SINCE DEC 5, 2014</span>
+      <span>✦ LOTUS LUXURY PG (SHOLINGANALLUR)</span>
+      <span>✦ D-BLOCK MEN’S PG</span>
+      <span>✦ S-BLOCK WOMEN’S PG</span>
+      <span>✦ R-BLOCK WOMEN’S PG</span>
+      <span>✦ K-BLOCK WOMEN’S PG (KARAPAKKAM)</span>
+      <span>✦ M-BLOCK MEN’S PG (KARAPAKKAM)</span>
+      <span>✦ ALL-INCLUSIVE • EB ADDITIONAL</span>
+      <span>✦ SINCE DEC 5, 2014</span>
+    </div>
+  </div>
+
+  <!-- Section: Scroll-Linked Real-Life Residence Walkthrough ("Real Life Feel") -->
+  <section class="section tour-section" id="tour">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">OUR 6 PROPERTIES</span>
-        <h2 class="section-title">Choose Your Ideal <span class="text-gradient">Living Block</span></h2>
+      <div class="section-head scroll-rise">
+        <span class="section-kicker">REAL-LIFE RESIDENCE EXPERIENCE</span>
+        <h2 class="section-title">Step Inside <span class="gold-foil">Stellar Living</span></h2>
         <p class="section-subtitle">
-          Separate, secure Men’s and Women’s accommodations strategically located in Sholinganallur and Karapakkam.
-          Hover to tilt in 3D, or click <strong>Flip Details</strong> to view block specs.
+          Scroll smoothly through our architectural ambiance — designed for serene evenings, productive study, and effortless OMR living.
         </p>
       </div>
 
-      <!-- Interactive Filter Bar -->
-      <div class="filter-tabs reveal" role="tablist" aria-label="Filter PG branches">
-        <button class="filter-btn active" data-filter="all">All Branches (6)</button>
+      <div class="tour-gallery">
+        <article class="tour-panel scroll-depth-card">
+          <div class="tour-img-wrap">
+            <img src="assets/residence_exterior.jpg" alt="Twilight Residence Exterior" class="parallax-img" />
+          </div>
+          <div class="tour-overlay">
+            <span class="tour-num">01 / EXTERIOR</span>
+            <h3>Boutique Twilight Architecture</h3>
+            <p>Clean, well-lit residential buildings strategically situated right near ELCOT IT Park &amp; top OMR Universities.</p>
+          </div>
+        </article>
+
+        <article class="tour-panel scroll-depth-card">
+          <div class="tour-img-wrap">
+            <img src="assets/room_single.jpg" alt="Royal Private AC Suite" class="parallax-img" />
+          </div>
+          <div class="tour-overlay">
+            <span class="tour-num">02 / PRIVATE &amp; SHARED SUITES</span>
+            <h3>Air-Conditioned Sanctuary</h3>
+            <p>Quiet, spacious AC bedrooms tailored for IT professionals and focused university students (1, 2, 3 &amp; 4 sharing).</p>
+          </div>
+        </article>
+
+        <article class="tour-panel scroll-depth-card">
+          <div class="tour-img-wrap">
+            <img src="assets/lounge_dining.jpg" alt="Co-Living Lounge & Dining" class="parallax-img" />
+          </div>
+          <div class="tour-overlay">
+            <span class="tour-num">03 / COMMUNITY &amp; DINING</span>
+            <h3>Refined Co-Living Ambiance</h3>
+            <p>Warm, spotless spaces where residents unwind, dine, and collaborate — all included with only EB billed extra.</p>
+          </div>
+        </article>
+      </div>
+      <p class="gallery-disclaimer">* Illustrative luxury residence preview — tap WhatsApp below to request actual branch room photos.</p>
+    </div>
+  </section>
+
+  <!-- Section: 6 Royal Residences (Scroll-Animated 3D Tilt + Flip Cards) -->
+  <section class="section" id="branches">
+    <div class="container">
+      <div class="section-head scroll-rise">
+        <span class="section-kicker">6 DISTINGUISHED ADDRESSES</span>
+        <h2 class="section-title">Select Your <span class="gold-foil">Residence Block</span></h2>
+        <p class="section-subtitle">
+          Dedicated Men’s and Women’s wings across Sholinganallur &amp; Karapakkam. Hover to feel live 3D depth, or flip any card for complete specs.
+        </p>
+      </div>
+
+      <div class="filter-tabs scroll-rise" role="tablist" aria-label="Filter PG residences">
+        <button class="filter-btn active" data-filter="all">All Residences (6)</button>
         <button class="filter-btn" data-filter="sholinganallur">Sholinganallur (4)</button>
         <button class="filter-btn" data-filter="karapakkam">Karapakkam (2)</button>
         <button class="filter-btn" data-filter="mens">Men's PG (3)</button>
         <button class="filter-btn" data-filter="womens">Women's PG (3)</button>
       </div>
 
-      <!-- 3D Cards Grid -->
-      <div class="branches-grid" id="branchesGrid">
-        <!-- Populated dynamically from script.js for crisp control & maintainability -->
-      </div>
+      <div class="branches-grid" id="branchesGrid"></div>
     </div>
   </section>
 
-  <!-- Section: Room Sharing & 3D Isometric Layouts -->
-  <section class="section section-alt" id="rooms">
+  <!-- Section: Suites & Sharing Options with Live Scroll Depth -->
+  <section class="section section-velvet" id="rooms">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">FLEXIBLE STAY OPTIONS</span>
-        <h2 class="section-title">1, 2, 3 &amp; 4 Sharing <span class="text-gradient">AC Accommodations</span></h2>
+      <div class="section-head scroll-rise">
+        <span class="section-kicker">ACCOMMODATION TIERS</span>
+        <h2 class="section-title">1, 2, 3 &amp; 4 Sharing <span class="gold-foil">AC Suites</span></h2>
         <p class="section-subtitle">
-          Thoughtfully planned rooms built for comfort and productivity, starting around <strong>₹7,500/month</strong>.
-          <strong>All facilities included</strong> — only electricity (<strong>EB</strong>) is additional.
+          Price range starting around <strong>₹7,500/month</strong> — <strong>All-Inclusive</strong> stay with only electricity (<strong>EB</strong>) billed additionally.
         </p>
       </div>
 
       <div class="rooms-grid">
         <!-- 1-Share -->
-        <article class="room-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="room-iso-box">
-            <div class="iso-floor floor-1">
-              <div class="iso-bed b1"></div>
-              <div class="iso-ac">AC</div>
-            </div>
+        <article class="room-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="room-photo-box">
+            <img src="assets/room_single.jpg" alt="Single Occupancy AC Room" />
+            <span class="room-badge">1-Share • Private</span>
           </div>
-          <div class="room-meta">
-            <span class="room-tag">Private Space</span>
-            <h3>Single Sharing</h3>
-            <p>Dedicated personal room ideal for senior IT professionals and focused exam prep.</p>
-          </div>
-          <ul class="room-features">
-            <li>AC Room Option</li>
-            <li>Dedicated Wardrobe &amp; Cot</li>
-            <li>All-Inclusive (EB Extra)</li>
-          </ul>
-          <div class="room-footer">
-            <div class="room-price">
-              <small>Tariff</small>
-              <strong>Enquire Rate</strong>
+          <div class="room-body">
+            <h3>Single Sharing Suite</h3>
+            <p>Total privacy and quiet elegance designed for senior IT specialists and focused study.</p>
+            <ul class="room-list">
+              <li>Air-Conditioned Options</li>
+              <li>Dedicated Bed, Wardrobe &amp; Desk</li>
+              <li>All-Inclusive (EB Additional)</li>
+            </ul>
+            <div class="room-foot">
+              <div>
+                <small>Monthly Plan</small>
+                <strong>Enquire Tariff</strong>
+              </div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Single Sharing (1-Share)">Enquire</button>
             </div>
-            <button class="btn btn-glass btn-sm select-room-btn" data-room="Single Sharing (1-Share)">Enquire</button>
           </div>
         </article>
 
         <!-- 2-Share -->
-        <article class="room-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="room-iso-box">
-            <div class="iso-floor floor-2">
-              <div class="iso-bed b1"></div>
-              <div class="iso-bed b2"></div>
-              <div class="iso-ac">AC</div>
-            </div>
+        <article class="room-card tilt-card featured-room scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="room-photo-box">
+            <img src="assets/room_twin.jpg" alt="Twin Sharing AC Room" />
+            <span class="room-badge gold">2-Share • Most Requested</span>
           </div>
-          <div class="room-meta">
-            <span class="room-tag popular">Most Popular</span>
-            <h3>Twin Sharing (2-Share)</h3>
-            <p>Balanced privacy and affordability with spacious twin beds and airy ventilation.</p>
-          </div>
-          <ul class="room-features">
-            <li>Mostly AC Equipped</li>
-            <li>Individual Storage Space</li>
-            <li>All-Inclusive (EB Extra)</li>
-          </ul>
-          <div class="room-footer">
-            <div class="room-price">
-              <small>Tariff</small>
-              <strong>Enquire Rate</strong>
+          <div class="room-body">
+            <h3>Twin Sharing Suite</h3>
+            <p>Generous twin layout blending executive comfort, natural light, and smart affordability.</p>
+            <ul class="room-list">
+              <li>Mostly AC Equipped</li>
+              <li>Individual Storage &amp; Study Space</li>
+              <li>All-Inclusive (EB Additional)</li>
+            </ul>
+            <div class="room-foot">
+              <div>
+                <small>Monthly Plan</small>
+                <strong>Enquire Tariff</strong>
+              </div>
+              <button class="btn btn-royal-gold btn-sm select-room-btn" data-room="Twin Sharing (2-Share)">Enquire</button>
             </div>
-            <button class="btn btn-primary btn-sm select-room-btn" data-room="Twin Sharing (2-Share)">Enquire</button>
           </div>
         </article>
 
         <!-- 3-Share -->
-        <article class="room-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="room-iso-box">
-            <div class="iso-floor floor-3">
-              <div class="iso-bed b1"></div>
-              <div class="iso-bed b2"></div>
-              <div class="iso-bed b3"></div>
-              <div class="iso-ac">AC</div>
-            </div>
+        <article class="room-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="room-photo-box">
+            <img src="assets/lounge_dining.jpg" alt="Triple Sharing Co-Living" />
+            <span class="room-badge">3-Share • Balanced</span>
           </div>
-          <div class="room-meta">
-            <span class="room-tag">Balanced Value</span>
-            <h3>Triple Sharing (3-Share)</h3>
-            <p>Great community vibe with roomy layouts close to Sholinganallur &amp; Karapakkam hubs.</p>
-          </div>
-          <ul class="room-features">
-            <li>AC Rooms Available</li>
-            <li>Well-Ventilated Layout</li>
-            <li>All-Inclusive (EB Extra)</li>
-          </ul>
-          <div class="room-footer">
-            <div class="room-price">
-              <small>Tariff</small>
-              <strong>Enquire Rate</strong>
+          <div class="room-body">
+            <h3>Triple Sharing Room</h3>
+            <p>Warm community atmosphere with airy proportions ideal for freshers and college students.</p>
+            <ul class="room-list">
+              <li>AC Rooms Available</li>
+              <li>Minutes to ELCOT &amp; Universities</li>
+              <li>All-Inclusive (EB Additional)</li>
+            </ul>
+            <div class="room-foot">
+              <div>
+                <small>Monthly Plan</small>
+                <strong>Enquire Tariff</strong>
+              </div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Triple Sharing (3-Share)">Enquire</button>
             </div>
-            <button class="btn btn-glass btn-sm select-room-btn" data-room="Triple Sharing (3-Share)">Enquire</button>
           </div>
         </article>
 
         <!-- 4-Share -->
-        <article class="room-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="room-iso-box">
-            <div class="iso-floor floor-4">
-              <div class="iso-bed b1"></div>
-              <div class="iso-bed b2"></div>
-              <div class="iso-bed b3"></div>
-              <div class="iso-bed b4"></div>
-              <div class="iso-ac">AC</div>
-            </div>
+        <article class="room-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="room-photo-box">
+            <img src="assets/residence_exterior.jpg" alt="Quad Sharing Residence" />
+            <span class="room-badge">4-Share • Best Value</span>
           </div>
-          <div class="room-meta">
-            <span class="room-tag budget">Best Budget</span>
-            <h3>Quad Sharing (4-Share)</h3>
-            <p>Pocket-friendly co-living option without compromising on cleanliness or prime OMR location.</p>
-          </div>
-          <ul class="room-features">
-            <li>AC &amp; Non-AC Options</li>
-            <li>Separate Bed &amp; Locker</li>
-            <li>All-Inclusive (EB Extra)</li>
-          </ul>
-          <div class="room-footer">
-            <div class="room-price">
-              <small>Starting Range</small>
-              <strong>~₹7,500 / mo</strong>
+          <div class="room-body">
+            <h3>Quad Sharing Room</h3>
+            <p>Our most accessible price tier on OMR without sacrificing cleanliness or prime connectivity.</p>
+            <ul class="room-list">
+              <li>AC &amp; Non-AC Choices</li>
+              <li>Personal Cot &amp; Secure Locker</li>
+              <li>All-Inclusive (EB Additional)</li>
+            </ul>
+            <div class="room-foot">
+              <div>
+                <small>Starting Range</small>
+                <strong>~₹7,500 / mo</strong>
+              </div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Quad Sharing (4-Share)">Enquire</button>
             </div>
-            <button class="btn btn-glass btn-sm select-room-btn" data-room="Quad Sharing (4-Share)">Enquire</button>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section: 3D Spotlight Bento Grid — Amenities & 12+ Years Trust -->
+  <!-- Section: Royal Privileges & 12+ Years Trust -->
   <section class="section" id="amenities">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">WHY STELLAR LIVING</span>
-        <h2 class="section-title">12+ Years of <span class="text-gradient">Reliable Hospitality</span></h2>
+      <div class="section-head scroll-rise">
+        <span class="section-kicker">THE STELLAR STANDARD</span>
+        <h2 class="section-title">Over a Decade of <span class="gold-foil">Trusted Excellence</span></h2>
         <p class="section-subtitle">
-          Operating continuously since <strong>December 5, 2014</strong> — built on safety, comfort, and prime IT corridor convenience.
+          Serving Chennai’s IT professionals and students continuously since <strong>December 5, 2014</strong>.
         </p>
       </div>
 
-      <div class="bento-grid" id="bentoGrid">
-        <div class="bento-card bento-wide tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <span class="bento-badge">Established Dec 5, 2014</span>
-          <h3>Over a Decade of Proven OMR Hospitality</h3>
+      <div class="privileges-grid">
+        <div class="priv-card priv-hero tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <span class="priv-tag">EST. DECEMBER 5, 2014</span>
+          <h3>12+ Years of Reliable OMR Hospitality</h3>
           <p>
-            From our flagship <strong>Lotus Luxury PG</strong> to our expanding Stellar Living blocks (D, S, R, K &amp; M),
-            thousands of tech professionals and students have made our properties their home away from home.
+            Beginning with <strong>Lotus Luxury PG</strong> and growing into 6 well-organized blocks
+            (D, S, R, K &amp; M) across Sholinganallur and Karapakkam, Stellar Living stands for peace of mind,
+            clarity, and lasting resident trust.
           </p>
-          <div class="bento-pills">
-            <span>All-Inclusive Stay</span>
+          <div class="priv-badges">
+            <span>All-Inclusive Plans</span>
             <span>EB Charged Additional</span>
             <span>Mostly AC Rooms</span>
           </div>
         </div>
 
-        <div class="bento-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="bento-icon">❄️</div>
-          <h3>Air-Conditioned Comfort</h3>
-          <p>Majority of our 1, 2, 3 &amp; 4-sharing rooms feature AC units for Chennai's warm climate.</p>
+        <div class="priv-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="priv-num">01</div>
+          <h3>Mostly AC Rooms</h3>
+          <p>Cool, restful bedrooms across 1, 2, 3 &amp; 4-sharing plans built for Chennai summers.</p>
         </div>
 
-        <div class="bento-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="bento-icon">🏢</div>
-          <h3>Walkable to ELCOT SEZ</h3>
-          <p>Save hours in OMR traffic with easy daily commute to ELCOT IT Park &amp; top tech campuses.</p>
+        <div class="priv-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="priv-num">02</div>
+          <h3>Near ELCOT IT Park</h3>
+          <p>Quick daily commute to ELCOT SEZ and major OMR technology campuses.</p>
         </div>
 
-        <div class="bento-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="bento-icon">🎓</div>
+        <div class="priv-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="priv-num">03</div>
           <h3>Close to Universities</h3>
-          <p>Quick connectivity to major OMR engineering colleges and universities around Sholinganallur &amp; Karapakkam.</p>
+          <p>Ideal location for university students seeking safe, quiet, well-connected blocks.</p>
         </div>
 
-        <div class="bento-card tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <div class="bento-icon">⚡</div>
-          <h3>Transparent All-Inclusive Plan</h3>
-          <p>All core stay amenities are included in your monthly tariff — only electricity (EB) is billed additionally.</p>
-        </div>
-
-        <div class="bento-card bento-wide tilt-card reveal" data-tilt>
-          <div class="card-glare"></div>
-          <span class="bento-badge secondary">Photo Gallery Ready</span>
-          <h3>Real Branch &amp; Room Photos</h3>
-          <p>
-            Want to inspect rooms visually before visiting? Message us directly on WhatsApp or schedule a quick walk-in tour
-            at your preferred block in Sholinganallur or Karapakkam.
-          </p>
-          <a href="https://wa.me/919094086085?text=Hi%20Stellar%20Living%2C%20please%20share%20room%20photos%20and%20exact%20Google%20Maps%20pin." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            Request Real Room Photos on WhatsApp
-          </a>
+        <div class="priv-card tilt-card scroll-rise">
+          <div class="gold-sheen"></div>
+          <div class="priv-num">04</div>
+          <h3>All-Inclusive • EB Extra</h3>
+          <p>Simple, honest monthly billing — all stay essentials included, only electricity (EB) additional.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section: OMR Locations & Connectivity Radar -->
-  <section class="section section-alt" id="locations">
-    <div class="container locations-layout">
-      <div class="locations-info reveal">
-        <span class="section-kicker">OMR TECH CORRIDOR</span>
-        <h2 class="section-title">Heart of <span class="text-gradient">Sholinganallur &amp; Karapakkam</span></h2>
-        <p class="section-subtitle">
-          Two strategic OMR hubs putting you minutes away from work, campus, dining, and public transit.
-        </p>
-
-        <div class="hub-list">
-          <div class="hub-item">
-            <div class="hub-dot orange"></div>
-            <div>
-              <h4>Sholinganallur Cluster (4 Blocks)</h4>
-              <p>Lotus Luxury PG (Gents), D-Block (Men's), S-Block (Women's), R-Block (Women's) — Right near ELCOT IT Park &amp; Sholinganallur Junction.</p>
-            </div>
-          </div>
-          <div class="hub-item">
-            <div class="hub-dot gold"></div>
-            <div>
-              <h4>Karapakkam Cluster (2 Blocks)</h4>
-              <p>K-Block (Women's) &amp; M-Block (Men's) — Prime OMR access close to major IT companies and universities.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive 3D Radar / Pin Visual -->
-      <div class="radar-card tilt-card reveal" data-tilt>
-        <div class="card-glare"></div>
-        <div class="radar-rings">
-          <span class="ring r1"></span>
-          <span class="ring r2"></span>
-          <span class="ring r3"></span>
-          <div class="radar-center">STELLAR</div>
-
-          <div class="pin-node p-elcot" title="ELCOT IT Park">
-            <span class="pin-dot"></span>
-            <span class="pin-label">ELCOT IT Park</span>
-          </div>
-          <div class="pin-node p-shol" title="Sholinganallur 4 Blocks">
-            <span class="pin-dot"></span>
-            <span class="pin-label">Sholinganallur (4)</span>
-          </div>
-          <div class="pin-node p-kara" title="Karapakkam 2 Blocks">
-            <span class="pin-dot"></span>
-            <span class="pin-label">Karapakkam (2)</span>
-          </div>
-          <div class="pin-node p-univ" title="OMR Universities">
-            <span class="pin-dot"></span>
-            <span class="pin-label">Universities</span>
-          </div>
-        </div>
-        <div class="radar-caption">
-          <span>6 Active PG Locations</span>
-          <a href="#branches">View Block Pins &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section: Interactive Schedule a Visit & Direct WhatsApp Booking -->
-  <section class="section" id="contact">
+  <!-- Section: Private Visit & Instant WhatsApp Concierge -->
+  <section class="section section-velvet" id="contact">
     <div class="container">
-      <div class="contact-shell tilt-card reveal" data-tilt>
-        <div class="card-glare"></div>
-        <div class="contact-left">
-          <span class="section-kicker">INSTANT BOOKING &amp; VISIT</span>
-          <h2 class="section-title">Book Your Bed or <span class="text-gradient">Schedule a Visit</span></h2>
+      <div class="concierge-shell scroll-rise">
+        <div class="concierge-info">
+          <span class="section-kicker">PRIVATE VIEWING &amp; BOOKING</span>
+          <h2 class="section-title">Reserve Your <span class="gold-foil">Residence Tour</span></h2>
           <p>
-            Select your preferred block and sharing type — your enquiry opens directly in WhatsApp for instant bed availability and exact Google Maps directions.
+            Choose your preferred block and sharing plan. Your enquiry connects directly with our resident manager on WhatsApp for real branch photos, live bed availability, and exact Google Maps pins.
           </p>
 
-          <div class="contact-methods">
-            <a href="tel:+919094086085" class="contact-chip">
-              <span class="chip-icon">📞</span>
+          <div class="concierge-contacts">
+            <a href="tel:+919094086085" class="concierge-link">
+              <span class="c-icon">📞</span>
               <div>
-                <small>Call Directly</small>
+                <small>Direct Telephone</small>
                 <strong>+91 90940 86085</strong>
               </div>
             </a>
-            <a href="https://wa.me/919094086085" target="_blank" rel="noopener noreferrer" class="contact-chip">
-              <span class="chip-icon">💬</span>
+            <a href="https://wa.me/919094086085" target="_blank" rel="noopener noreferrer" class="concierge-link">
+              <span class="c-icon">💬</span>
               <div>
-                <small>WhatsApp Support</small>
+                <small>WhatsApp Concierge</small>
                 <strong>+91 90940 86085</strong>
               </div>
             </a>
@@ -514,18 +426,18 @@
         <form class="booking-form" id="bookingForm">
           <div class="form-row">
             <div class="field">
-              <label for="guestName">Your Name</label>
+              <label for="guestName">Full Name</label>
               <input type="text" id="guestName" placeholder="e.g., Karthik / Divya" required />
             </div>
             <div class="field">
-              <label for="guestPhone">Phone / WhatsApp</label>
+              <label for="guestPhone">Mobile / WhatsApp</label>
               <input type="tel" id="guestPhone" placeholder="10-digit mobile number" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="branchSelect">Preferred Block</label>
+              <label for="branchSelect">Preferred Residence</label>
               <select id="branchSelect" required>
                 <option value="Lotus Luxury PG (Sholinganallur - Gents)">Lotus Luxury PG @ Gents (Sholinganallur)</option>
                 <option value="Stellar Living Men's PG, D-Block (Sholinganallur)">Stellar Living Men's PG — D-Block (Sholinganallur)</option>
@@ -536,7 +448,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="sharingSelect">Sharing Type</label>
+              <label for="sharingSelect">Suite Sharing</label>
               <select id="sharingSelect" required>
                 <option value="Single Sharing (1-Share)">Single Sharing (1-Share)</option>
                 <option value="Twin Sharing (2-Share)" selected>Twin Sharing (2-Share)</option>
@@ -548,7 +460,7 @@
 
           <div class="form-row">
             <div class="field">
-              <label for="roomType">Room Preference</label>
+              <label for="roomType">Cooling Preference</label>
               <select id="roomType">
                 <option value="AC Room">AC Room</option>
                 <option value="Non-AC Room">Non-AC Room</option>
@@ -556,14 +468,14 @@
               </select>
             </div>
             <div class="field">
-              <label for="moveDate">Expected Move-in Date</label>
+              <label for="moveDate">Move-in Date</label>
               <input type="date" id="moveDate" />
             </div>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-lg btn-block">
-            <span>Send Enquiry on WhatsApp</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <button type="submit" class="btn btn-royal-gold btn-lg btn-block">
+            <span>Connect on WhatsApp</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
           </button>
           <p class="form-note" id="formStatus"></p>
         </form>
@@ -571,50 +483,52 @@
     </div>
   </section>
 
-  <!-- Footer -->
+  <!-- Royal Footer -->
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="final_logos/stellar_living_3.png" alt="Stellar Living" class="footer-logo" />
+        <img src="assets/stellar_living_royal_logo.jpg" alt="Stellar Living Royal Logo" class="footer-logo" />
         <p>
-          <strong>Stellar Living</strong> — Trusted PG &amp; Co-Living spaces across Sholinganallur &amp; Karapakkam (OMR, Chennai) since December 5, 2014.
+          <strong>STELLAR LIVING</strong> — Distinguished Men’s &amp; Women’s PG residences in Sholinganallur &amp; Karapakkam (OMR, Chennai). Trusted since December 5, 2014.
         </p>
       </div>
       <div class="footer-links">
-        <h4>Sholinganallur</h4>
+        <h4>Sholinganallur Blocks</h4>
         <a href="#branches">Lotus Luxury PG (Gents)</a>
         <a href="#branches">Men's PG — D-Block</a>
         <a href="#branches">Womens PG — S-Block</a>
         <a href="#branches">Women's PG — R-Block</a>
       </div>
       <div class="footer-links">
-        <h4>Karapakkam &amp; Info</h4>
+        <h4>Karapakkam &amp; Concierge</h4>
         <a href="#branches">Women's PG — K-Block</a>
         <a href="#branches">Men's PG — M-Block</a>
-        <a href="#rooms">1–4 Sharing Rooms</a>
+        <a href="#rooms">1–4 Sharing Suites</a>
         <a href="tel:+919094086085">+91 90940 86085</a>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>&copy; 2014–<span id="currentYear"></span> Stellar Living. All rights reserved.</span>
-      <span>Near ELCOT IT Park &amp; OMR Universities, Chennai</span>
+      <span>Near ELCOT IT Park &amp; OMR Universities • All-Inclusive (EB Extra)</span>
     </div>
   </footer>
 
-  <!-- Floating 3D WhatsApp Action Button -->
+  <!-- Floating Royal WhatsApp Concierge -->
   <a
-    href="https://wa.me/919094086085?text=Hi%20Stellar%20Living%2C%20I%20am%20looking%20for%20a%20PG%20room%20near%20Sholinganallur%2FKarapakkam."
+    href="https://wa.me/919094086085?text=Hello%20Stellar%20Living%2C%20I%20would%20like%20to%20enquire%20about%20PG%20room%20availability."
     class="floating-wa"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Chat on WhatsApp"
+    aria-label="Chat with Stellar Living on WhatsApp"
   >
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.23-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.46-4.44 9.88-9.9 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
     </svg>
-    <span class="wa-tooltip">Chat on WhatsApp</span>
+    <span class="wa-tooltip">WhatsApp Concierge</span>
   </a>
 
+  <!-- Real-Time WebGL 3D Library (Three.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
