@@ -297,9 +297,9 @@ function initRoyalWebGL() {
   function animate() {
     const elapsed = clock.getElapsedTime();
     if (!prefersReduced) {
-      dustField.rotation.y = elapsed * 0.015 + mouseX * 0.05;
-      dustField.rotation.x = mouseY * 0.04;
-      dustField.position.y = (window.scrollY * 0.002) % 4;
+      dustField.rotation.y = elapsed * 0.006 + mouseX * 0.03;
+      dustField.rotation.x = mouseY * 0.025;
+      dustField.position.y = (window.scrollY * 0.0012) % 4;
     }
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -427,14 +427,29 @@ function initWalkthrough3DTour() {
     }
   });
 
-  // Chapter click jumps smoothly to that room's exact scroll depth
+  // Silky custom eased scroll for chapter clicks (1.35s Steadicam glide)
+  function smoothGlideTo(targetY, duration = 1350) {
+    const startY = window.scrollY;
+    const delta = targetY - startY;
+    const startTime = performance.now();
+
+    function step(now) {
+      const p = Math.min(1, (now - startTime) / duration);
+      const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, startY + delta * ease);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Chapter click jumps gently to that room's exact scroll depth
   chapterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const idx = Number(btn.dataset.target);
       const trackTop = track.offsetTop;
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const targetY = trackTop + (idx / (portals.length - 1)) * scrollable;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      smoothGlideTo(targetY, 1350);
     });
   });
 
@@ -445,9 +460,10 @@ function initWalkthrough3DTour() {
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
     const rawT = Math.min(1, Math.max(0, -rect.top / scrollable));
 
-    smoothT += (rawT - smoothT) * (prefersReduced ? 1 : 0.1);
-    lookX += (targetLookX - lookX) * 0.08;
-    lookY += (targetLookY - lookY) * 0.08;
+    // Ultra-silky low-damping interpolation for buttery Steadicam feel
+    smoothT += (rawT - smoothT) * (prefersReduced ? 1 : 0.038);
+    lookX += (targetLookX - lookX) * 0.04;
+    lookY += (targetLookY - lookY) * 0.04;
 
     const totalIntervals = portals.length - 1;
     const activeIndex = Math.min(portals.length - 1, Math.round(smoothT * totalIntervals));
@@ -459,7 +475,7 @@ function initWalkthrough3DTour() {
       btn.classList.toggle('active', idx === activeIndex);
     });
 
-    // Update 4 Z-space doorway portals as user walks forward
+    // Update 4 Z-space doorway portals as user slowly walks forward
     portals.forEach((portal, idx) => {
       const centerT = idx / totalIntervals;
       const d = (smoothT - centerT) * totalIntervals; // -1 = ahead, 0 = here, +1 = behind
@@ -471,37 +487,37 @@ function initWalkthrough3DTour() {
       let opacity = 1;
 
       if (d < 0) {
-        // Approaching doorway down the hallway
+        // Gently approaching doorway down the hallway
         const dist = Math.abs(d);
-        tz = -1100 * dist;
-        scale = Math.max(0.35, 1 - dist * 0.45);
-        opacity = Math.max(0, 1 - Math.max(0, dist - 0.18) * 1.15);
+        tz = -820 * dist;
+        scale = Math.max(0.45, 1 - dist * 0.36);
+        opacity = Math.max(0, 1 - Math.max(0, dist - 0.25) * 0.95);
       } else {
-        // Stepping through and past the doorway
-        tz = 680 * d;
-        scale = 1 + d * 0.35;
-        opacity = Math.max(0, 1 - d * 1.35);
+        // Smoothly stepping through and past the doorway
+        tz = 480 * d;
+        scale = 1 + d * 0.26;
+        opacity = Math.max(0, 1 - d * 1.15);
       }
 
-      portal.style.transform = `translate3d(${(-lookX * 14).toFixed(1)}px, ${(-lookY * 8).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      portal.style.transform = `translate3d(${(-lookX * 10).toFixed(1)}px, ${(-lookY * 6).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
       portal.style.opacity = opacity.toFixed(3);
       portal.style.zIndex = String(Math.round(100 - Math.abs(d) * 20));
-      portal.classList.toggle('is-active', Math.abs(d) < 0.38);
+      portal.classList.toggle('is-active', Math.abs(d) < 0.42);
 
-      // Interactive "Look Around" inside the active room
+      // Gentle "Look Around" inside the active room
       if (frame && img && Math.abs(d) < 0.65 && !prefersReduced) {
-        frame.style.transform = `rotateY(${(lookX * 5.5).toFixed(2)}deg) rotateX(${(-lookY * 3.5).toFixed(2)}deg)`;
-        img.style.transform = `scale(1.1) translate3d(${(-lookX * 16).toFixed(1)}px, ${(-lookY * 10).toFixed(1)}px, 0)`;
+        frame.style.transform = `rotateY(${(lookX * 4).toFixed(2)}deg) rotateX(${(-lookY * 2.5).toFixed(2)}deg)`;
+        img.style.transform = `scale(1.08) translate3d(${(-lookX * 12).toFixed(1)}px, ${(-lookY * 7).toFixed(1)}px, 0)`;
       }
     });
 
-    // Advance Three.js First-Person Camera down the 3D Architectural Corridor
+    // Advance Three.js First-Person Camera gently down the 3D Architectural Corridor
     if (corridorRenderer && corridorCamera) {
-      const walkBob = prefersReduced ? 0 : Math.sin(smoothT * Math.PI * 12) * 0.055;
-      corridorCamera.position.z = 6 - smoothT * 84;
-      corridorCamera.position.y = 1.85 + walkBob - lookY * 0.35;
-      corridorCamera.position.x = lookX * 0.75;
-      corridorCamera.lookAt(lookX * 0.4, 1.5 - lookY * 0.2, corridorCamera.position.z - 16);
+      const walkBob = prefersReduced ? 0 : Math.sin(smoothT * Math.PI * 8) * 0.025;
+      corridorCamera.position.z = 6 - smoothT * 78;
+      corridorCamera.position.y = 1.85 + walkBob - lookY * 0.25;
+      corridorCamera.position.x = lookX * 0.55;
+      corridorCamera.lookAt(lookX * 0.3, 1.5 - lookY * 0.15, corridorCamera.position.z - 16);
 
       if (movingLight) {
         movingLight.position.z = corridorCamera.position.z - 8;

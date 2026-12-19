@@ -115,7 +115,7 @@ h3, h4 {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: foilShimmer 6s linear infinite;
+  animation: foilShimmer 12s linear infinite;
 }
 
 @keyframes foilShimmer {
@@ -444,7 +444,7 @@ h3, h4 {
 }
 
 .ken-burns {
-  animation: kenBurns 22s ease-in-out infinite alternate;
+  animation: kenBurns 36s ease-in-out infinite alternate;
 }
 
 @keyframes kenBurns {
@@ -469,7 +469,7 @@ h3, h4 {
   border: 1.5px solid var(--gold-bright);
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
   z-index: 5;
-  animation: badgeBreath 5s ease-in-out infinite alternate;
+  animation: badgeBreath 8s ease-in-out infinite alternate;
 }
 
 @keyframes badgeBreath {
@@ -565,7 +565,7 @@ h3, h4 {
   display: flex;
   gap: 44px;
   width: max-content;
-  animation: marqueeScroll 36s linear infinite;
+  animation: marqueeScroll 64s linear infinite;
 }
 
 .marquee-track span {
@@ -629,7 +629,7 @@ h3, h4 {
    ========================================================================== */
 .tour-track {
   position: relative;
-  height: 420vh;
+  height: 640vh;
   background: radial-gradient(circle at 50% 45%, #0c1736 0%, #050914 75%);
   border-top: 1px solid var(--border-gold);
   border-bottom: 1px solid var(--border-gold);
