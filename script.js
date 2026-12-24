@@ -427,19 +427,26 @@ function initWalkthrough3DTour() {
     }
   });
 
-  // Silky custom eased scroll for chapter clicks (1.35s Steadicam glide)
-  function smoothGlideTo(targetY, duration = 1350) {
+  // Silky custom eased scroll for chapter clicks (instant per-frame to avoid CSS smooth-scroll double-lag)
+  let glideAnimId = null;
+  function smoothGlideTo(targetY, duration) {
+    if (glideAnimId) cancelAnimationFrame(glideAnimId);
+    const ms = duration || (window.innerWidth <= 768 ? 650 : 950);
     const startY = window.scrollY;
     const delta = targetY - startY;
     const startTime = performance.now();
 
     function step(now) {
-      const p = Math.min(1, (now - startTime) / duration);
+      const p = Math.min(1, (now - startTime) / ms);
       const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      window.scrollTo(0, startY + delta * ease);
-      if (p < 1) requestAnimationFrame(step);
+      window.scrollTo({ top: startY + delta * ease, behavior: 'instant' });
+      if (p < 1) {
+        glideAnimId = requestAnimationFrame(step);
+      } else {
+        glideAnimId = null;
+      }
     }
-    requestAnimationFrame(step);
+    step(startTime + 16);
   }
 
   // Chapter click jumps gently to that room's exact scroll depth
@@ -449,7 +456,7 @@ function initWalkthrough3DTour() {
       const trackTop = track.offsetTop;
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const targetY = trackTop + (idx / (portals.length - 1)) * scrollable;
-      smoothGlideTo(targetY, 1350);
+      smoothGlideTo(targetY);
     });
   });
 
@@ -460,10 +467,12 @@ function initWalkthrough3DTour() {
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
     const rawT = Math.min(1, Math.max(0, -rect.top / scrollable));
 
-    // Ultra-silky low-damping interpolation for buttery Steadicam feel
-    smoothT += (rawT - smoothT) * (prefersReduced ? 1 : 0.038);
-    lookX += (targetLookX - lookX) * 0.04;
-    lookY += (targetLookY - lookY) * 0.04;
+    // Responsive damping: fast & snappy on mobile touch, silky Steadicam on desktop
+    const isMobile = window.innerWidth <= 768;
+    const lerpRate = prefersReduced ? 1 : (isMobile ? 0.16 : 0.085);
+    smoothT += (rawT - smoothT) * lerpRate;
+    lookX += (targetLookX - lookX) * 0.06;
+    lookY += (targetLookY - lookY) * 0.06;
 
     const totalIntervals = portals.length - 1;
     const activeIndex = Math.min(portals.length - 1, Math.round(smoothT * totalIntervals));
@@ -475,37 +484,43 @@ function initWalkthrough3DTour() {
       btn.classList.toggle('active', idx === activeIndex);
     });
 
-    // Update 4 Z-space doorway portals as user slowly walks forward
+    // Mutually exclusive Z-space visibility: NEVER mix two overlapping chapters' text
     portals.forEach((portal, idx) => {
       const centerT = idx / totalIntervals;
       const d = (smoothT - centerT) * totalIntervals; // -1 = ahead, 0 = here, +1 = behind
+      const absD = Math.abs(d);
       const frame = portal.querySelector('.portal-frame');
       const img = portal.querySelector('img');
+      const info = portal.querySelector('.portal-info');
 
       let tz = 0;
       let scale = 1;
-      let opacity = 1;
 
       if (d < 0) {
-        // Gently approaching doorway down the hallway
-        const dist = Math.abs(d);
-        tz = -820 * dist;
-        scale = Math.max(0.45, 1 - dist * 0.36);
-        opacity = Math.max(0, 1 - Math.max(0, dist - 0.25) * 0.95);
+        tz = -760 * absD;
+        scale = Math.max(0.5, 1 - absD * 0.34);
       } else {
-        // Smoothly stepping through and past the doorway
-        tz = 480 * d;
-        scale = 1 + d * 0.26;
-        opacity = Math.max(0, 1 - d * 1.15);
+        tz = 460 * d;
+        scale = 1 + d * 0.24;
       }
 
-      portal.style.transform = `translate3d(${(-lookX * 10).toFixed(1)}px, ${(-lookY * 6).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-      portal.style.opacity = opacity.toFixed(3);
-      portal.style.zIndex = String(Math.round(100 - Math.abs(d) * 20));
-      portal.classList.toggle('is-active', Math.abs(d) < 0.42);
+      // Strictly fade out outgoing portal before incoming portal enters (< 0.48 half-window)
+      const cardOpacity = absD >= 0.48 ? 0 : Math.pow(Math.max(0, 1 - absD / 0.48), 1.4);
+      // Fade text out even earlier (< 0.28 half-window) so two titles/descriptions NEVER overlap
+      const infoOpacity = absD >= 0.28 ? 0 : Math.pow(Math.max(0, 1 - absD / 0.28), 1.3);
 
-      // Gentle "Look Around" inside the active room
-      if (frame && img && Math.abs(d) < 0.65 && !prefersReduced) {
+      portal.style.visibility = cardOpacity <= 0.01 ? 'hidden' : 'visible';
+      portal.style.transform = `translate3d(${(-lookX * 8).toFixed(1)}px, ${(-lookY * 5).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+      portal.style.opacity = cardOpacity.toFixed(3);
+      portal.style.zIndex = String(Math.round(100 - absD * 20));
+      portal.classList.toggle('is-active', absD < 0.35);
+
+      if (info) {
+        info.style.opacity = infoOpacity.toFixed(3);
+      }
+
+      // Gentle "Look Around" inside the active room (desktop)
+      if (frame && img && absD < 0.48 && !prefersReduced && !isMobile) {
         frame.style.transform = `rotateY(${(lookX * 4).toFixed(2)}deg) rotateX(${(-lookY * 2.5).toFixed(2)}deg)`;
         img.style.transform = `scale(1.08) translate3d(${(-lookX * 12).toFixed(1)}px, ${(-lookY * 7).toFixed(1)}px, 0)`;
       }
@@ -657,6 +672,12 @@ function initScrollAndNav() {
     window.addEventListener('scroll', sweepVisible, { passive: true });
     window.addEventListener('hashchange', () => {
       document.querySelectorAll('.rise-pending').forEach((el) => el.classList.add('is-visible'));
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', () => {
+        document.querySelectorAll('.rise-pending').forEach((el) => el.classList.add('is-visible'));
+      });
     });
   }
 

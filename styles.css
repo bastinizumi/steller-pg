@@ -629,7 +629,7 @@ h3, h4 {
    ========================================================================== */
 .tour-track {
   position: relative;
-  height: 640vh;
+  height: 380vh;
   background: radial-gradient(circle at 50% 45%, #0c1736 0%, #050914 75%);
   border-top: 1px solid var(--border-gold);
   border-bottom: 1px solid var(--border-gold);
@@ -764,7 +764,7 @@ h3, h4 {
   inset: 0;
   background:
     radial-gradient(circle at 50% 45%, transparent 35%, rgba(5, 9, 20, 0.55) 100%),
-    linear-gradient(180deg, rgba(5, 9, 20, 0.15) 0%, rgba(5, 9, 20, 0.2) 50%, rgba(5, 9, 20, 0.94) 100%);
+    linear-gradient(180deg, rgba(5, 9, 20, 0.12) 0%, rgba(5, 9, 20, 0.34) 48%, rgba(4, 10, 26, 0.96) 100%);
 }
 
 .portal-info {
@@ -945,6 +945,15 @@ h3, h4 {
   transform: rotateY(180deg);
   background: linear-gradient(160deg, rgba(14, 25, 54, 0.96), rgba(5, 9, 20, 0.98));
   border-color: var(--gold-bright);
+  pointer-events: none;
+}
+
+.branch-3d-slot.is-flipped .branch-front {
+  pointer-events: none;
+}
+
+.branch-3d-slot.is-flipped .branch-back {
+  pointer-events: auto;
 }
 
 .branch-photo-head {
@@ -1620,8 +1629,26 @@ h3, h4 {
     height: 330px;
   }
 
+  .tour-track {
+    height: 240vh;
+  }
+
+  .tour-sticky {
+    padding: 72px 0 18px;
+  }
+
   .tour-hud-top {
     justify-content: center;
+  }
+
+  .tour-viewport {
+    width: 92%;
+    margin: 8px auto;
+  }
+
+  .portal-frame {
+    max-height: 410px;
+    border-radius: 18px;
   }
 
   .portal-info {
@@ -1630,8 +1657,12 @@ h3, h4 {
     bottom: 18px;
   }
 
+  .portal-info h2 {
+    font-size: 1.45rem;
+  }
+
   .portal-info p {
-    font-size: 0.86rem;
+    font-size: 0.84rem;
   }
 
   .chapter-btn {
