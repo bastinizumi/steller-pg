@@ -12,6 +12,211 @@
    ========================================================================== */
 
 const WHATSAPP_NUMBER = '919094086085';
+const SBLOCK_ALT_NUMBER = '+91 90439 25745';
+
+const GALLERIES = {
+  lotus: {
+    key: 'lotus',
+    tag: 'LOTUS LUXURY PG',
+    title: 'Lotus Luxury PG — @ Gents Accommodation, Sholinganallur',
+    branchValue: 'Lotus Luxury PG (Sholinganallur - Gents)',
+    ctaLabel: 'Book Lotus PG Visit',
+    photos: [
+      {
+        src: 'assets/lotus-pg/exterior.jpg',
+        label: 'Palm-Lined Residence Exterior',
+        caption: 'Flagship Lotus Luxury PG building exterior framed by lush palms & compound security in Sholinganallur (Est. Dec 5, 2014).'
+      },
+      {
+        src: 'assets/lotus-pg/ac_room.jpg',
+        label: 'Split AC Bedroom Suite',
+        caption: 'Air-conditioned room featuring Onida Split AC, bright sliding window & cushioned single cots.'
+      },
+      {
+        src: 'assets/lotus-pg/triple_room.jpg',
+        label: 'Triple Room + 4-Door Wardrobe',
+        caption: 'Spacious multi-sharing room with ceiling fan, curtains & built-in four-door personal cupboard.'
+      },
+      {
+        src: 'assets/lotus-pg/lounge_tv.jpg',
+        label: 'Common TV Lounge & Sofas',
+        caption: 'Shared indoor hall with twin leatherette sofas, wall-mounted TV, wash basin & airy corridor.'
+      },
+      {
+        src: 'assets/lotus-pg/balcony_lake.jpg',
+        label: 'Balcony View Overlooking Waterfront',
+        caption: 'Peaceful open balcony looking out onto palm trees and serene lake view.'
+      },
+      {
+        src: 'assets/lotus-pg/lakefront_view.jpg',
+        label: 'Scenic Lakefront Surroundings',
+        caption: 'Calm green waterside backdrop right beside the compound — airy atmosphere.'
+      },
+      {
+        src: 'assets/lotus-pg/bike_parking.jpg',
+        label: 'Two-Wheeler Parking Yard',
+        caption: 'Spacious dedicated open bike parking area shaded by compound trees.'
+      },
+      {
+        src: 'assets/lotus-pg/shaded_parking.jpg',
+        label: 'Shaded Driveway & Bike Bays',
+        caption: 'Clean wide internal driveway & covered two-wheeler parking entrance.'
+      },
+      {
+        src: 'assets/lotus-pg/twin_room.jpg',
+        label: 'Twin Room with Striped Mattresses',
+        caption: 'Bright two-share cot setup with large 4-door wardrobe and window drapes.'
+      },
+      {
+        src: 'assets/lotus-pg/geyser_bath.jpg',
+        label: 'Attached Bathroom + Hot Water Geyser',
+        caption: 'Modern tiled washroom equipped with Crompton hot-water storage geyser.'
+      },
+      {
+        src: 'assets/lotus-pg/washroom.jpg',
+        label: 'Clean Tiled Western Washroom',
+        caption: 'Hygienic attached bathroom with chrome mixer tap, health faucet & clean tilework.'
+      }
+    ]
+  },
+  's-block': {
+    key: 's-block',
+    tag: 'S-BLOCK REAL PHOTO',
+    title: 'Stellar Womens PG — S-Block, Sholinganallur',
+    branchValue: 'Stellar Womens PG, S-Block (Sholinganallur)',
+    ctaLabel: 'Book S-Block Visit',
+    photos: [
+      {
+        src: 'assets/s-block/exterior.jpg',
+        label: 'S-Block Women’s PG — Building Exterior & Gate',
+        caption: 'Dedicated 3-storey corner building with gated ground entrance, UPVC windows & official Stellar Living S-Block signage.'
+      },
+      {
+        src: 'assets/s-block/triple_suite.jpg',
+        label: 'Triple Sharing Room — Matching Cots & Linen',
+        caption: 'Bright 3-sharing room in S-Block with solid walnut-finish headboards, matching linen, glossy marble tiles & wall switchboards.'
+      },
+      {
+        src: 'assets/s-block/wardrobes_mirror.jpg',
+        label: 'Personal Lockable Wardrobes & Vanity Mirror',
+        caption: 'Dedicated full-height key-locked steel wardrobe for each resident with a central wooden dressing mirror.'
+      },
+      {
+        src: 'assets/s-block/triple_wardrobes.jpg',
+        label: 'Spacious Multi-Sharing Room + Twin Lockers',
+        caption: 'Balanced multi-sharing room spacing with individual lockers right beside the cots and bedside sockets.'
+      },
+      {
+        src: 'assets/s-block/twin_wardrobe.jpg',
+        label: '2-Share Wing & Dual-Tone Cupboard',
+        caption: 'Clean two-bed layout pairing comfortable bedding with full-height lockable personal storage.'
+      },
+      {
+        src: 'assets/s-block/corridor.jpg',
+        label: 'Marble-Tiled Corridor & CCTV Surveillance',
+        caption: 'Well-lit indoor hallway featuring marble-finish flooring, ceiling LEDs & 24/7 corridor CCTV camera.'
+      },
+      {
+        src: 'assets/s-block/single_cot.jpg',
+        label: 'Individual Cot & Bedside Charging Point',
+        caption: 'Close-up of single cot setup showing cushioned mattress, wooden headboard & individual plug point.'
+      },
+      {
+        src: 'assets/s-block/twin_share.jpg',
+        label: 'Side-by-Side Twin Cots with Power Sockets',
+        caption: 'Two beds positioned neatly with separate wall switchboards for each resident.'
+      },
+      {
+        src: 'assets/s-block/staircase.jpg',
+        label: 'Granite Stairwell & Stainless Railing',
+        caption: 'Sturdy granite steps with stainless steel handrails and natural cross-ventilation screen.'
+      }
+    ]
+  },
+  'd-block': {
+    key: 'd-block',
+    tag: "D-BLOCK MEN'S PG",
+    title: "Stellar Living Men's PG — D-Block, Sholinganallur",
+    branchValue: "Stellar Living Men's PG, D-Block (Sholinganallur)",
+    ctaLabel: 'Book D-Block Visit',
+    photos: [
+      {
+        src: 'assets/d-block/ac_pink_suite.jpg',
+        label: 'Split AC Twin Suite + Personal Lockers',
+        caption: 'High-res view of D-Block Men’s AC room featuring Split AC, marble flooring, brand-new mattresses & lockable cupboards.'
+      },
+      {
+        src: 'assets/d-block/twin_ac_room.jpg',
+        label: 'Bright Twin AC Bedroom + EB Sub-Meter',
+        caption: 'Split AC bedroom with cross-ventilated sliding windows, ceiling fan & dedicated individual electricity meter.'
+      },
+      {
+        src: 'assets/d-block/exterior_gate.jpg',
+        label: 'Modern Stone-Clad Facade & Wood-Slat Gate',
+        caption: 'Secured main entrance gate & multi-floor textured stone exterior in Sholinganallur.'
+      },
+      {
+        src: 'assets/d-block/courtyard_entry.jpg',
+        label: 'Interlocking Paver Driveway Inside Gate',
+        caption: 'Clean gated inner courtyard & covered ground-floor access shaded by greenery.'
+      },
+      {
+        src: 'assets/d-block/single_cot_window.jpg',
+        label: 'Brand-New Cot & Sliding Frosted Window',
+        caption: 'Walnut-headboard cot with sealed Metroflex mattress, personal steel locker & sliding frosted glass window.'
+      },
+      {
+        src: 'assets/d-block/cot_drapes_view.jpg',
+        label: 'Bedside Window & Heavy Drape Suite',
+        caption: 'Calm bedroom corner with marble-finish tiles, charcoal privacy drapes & natural window light.'
+      },
+      {
+        src: 'assets/d-block/wash_basin_mirror.jpg',
+        label: 'Ceramic Wash Basin & Dressing Mirror',
+        caption: 'Neat shared vanity corner with ceramic basin, wooden-framed mirror & patterned mosaic tilework.'
+      },
+      {
+        src: 'assets/d-block/geyser_washroom.jpg',
+        label: 'Attached Bath + Water Heater & Exhaust',
+        caption: 'Modern patterned-tile bathroom equipped with instant hot-water geyser, exhaust fan & ventilated louvers.'
+      }
+    ]
+  },
+  'k-block': {
+    key: 'k-block',
+    tag: "K-BLOCK WOMEN'S PG",
+    title: "Stellar Living Women's PG — K-Block, Karapakkam",
+    branchValue: "Stellar Living Women's PG, K-Block (Karapakkam)",
+    ctaLabel: 'Book K-Block Visit',
+    photos: [
+      {
+        src: 'assets/k-block/triple_cots.jpg',
+        label: 'Triple Sharing Suite — New Floral Mattresses',
+        caption: 'Bright K-Block Karapakkam suite featuring three walnut-headboard cots with brand-new sealed mattresses & ivory tiled floor.'
+      },
+      {
+        src: 'assets/k-block/cot_locker.jpg',
+        label: 'Single Cot + Personal Wardrobe & Sockets',
+        caption: 'Dedicated bed with individual multi-plug switchboard right beside it & dual-tone lockable personal steel wardrobe.'
+      },
+      {
+        src: 'assets/k-block/ac_window.jpg',
+        label: 'Lloyd Split AC & Grilled Security Window',
+        caption: 'Brand-new Lloyd Split AC fitted above grilled sliding security window for safe, ventilated comfort.'
+      },
+      {
+        src: 'assets/k-block/basin_mixer.jpg',
+        label: 'Teal Designer Wash Area & Brass Mixer Tap',
+        caption: 'Sparkling clean corner Parryware wash basin, chrome shower/mixer unit & modern teal-motif tiles.'
+      },
+      {
+        src: 'assets/k-block/washroom.jpg',
+        label: 'Clean Attached Western Restroom',
+        caption: 'Brand-new hygienic restroom fitted with flush cistern, stainless health faucet & anti-slip flooring.'
+      }
+    ]
+  }
+};
 
 const BRANCHES = [
   {
@@ -22,13 +227,15 @@ const BRANCHES = [
     areaLabel: 'Sholinganallur',
     gender: 'mens',
     genderLabel: "Men's PG",
-    image: 'assets/residence_exterior.jpg',
+    image: 'assets/lotus-pg/exterior.jpg',
+    hasRealPhotos: true,
+    photoCount: 11,
     formValue: 'Lotus Luxury PG (Sholinganallur - Gents)',
-    landmark: 'Near ELCOT IT Park & Sholinganallur Hub',
+    landmark: 'Near ELCOT IT Park • Bike Parking & TV Lounge',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Flagship • Est. Dec 5, 2014',
+    since: 'Flagship • ✓ 11 Genuine Photos Live',
     mapUrl: 'https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw'
   },
   {
@@ -39,13 +246,16 @@ const BRANCHES = [
     areaLabel: 'Sholinganallur',
     gender: 'mens',
     genderLabel: "Men's PG",
-    image: 'assets/room_twin.jpg',
+    image: 'assets/d-block/ac_pink_suite.jpg',
+    imageClass: 'focus-mid',
+    hasRealPhotos: true,
+    photoCount: 8,
     formValue: "Stellar Living Men's PG, D-Block (Sholinganallur)",
-    landmark: 'Close to ELCOT SEZ & Tech Campuses',
+    landmark: 'Close to ELCOT SEZ • Split AC Suites',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Sholinganallur Men’s Wing',
+    since: '✓ 8 Genuine Photos Live',
     mapUrl: ''
   },
   {
@@ -56,13 +266,15 @@ const BRANCHES = [
     areaLabel: 'Sholinganallur',
     gender: 'womens',
     genderLabel: "Women's PG",
-    image: 'assets/room_single.jpg',
+    image: 'assets/s-block/triple_suite.jpg',
+    hasRealPhotos: true,
+    photoCount: 9,
     formValue: 'Stellar Womens PG, S-Block (Sholinganallur)',
-    landmark: 'Near ELCOT & OMR Universities',
+    landmark: `S-Block Desk: ${SBLOCK_ALT_NUMBER} • Near ELCOT`,
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Dedicated Women’s Block',
+    since: '✓ 9 Genuine Photos Live',
     mapUrl: ''
   },
   {
@@ -73,7 +285,8 @@ const BRANCHES = [
     areaLabel: 'Sholinganallur',
     gender: 'womens',
     genderLabel: "Women's PG",
-    image: 'assets/lounge_dining.jpg',
+    image: '',
+    hasRealPhotos: false,
     formValue: "Stellar Women's PG, R-Block (Sholinganallur)",
     landmark: 'Easy Access to Sholinganallur IT Corridor',
     sharing: '1, 2, 3 & 4 Sharing',
@@ -90,13 +303,15 @@ const BRANCHES = [
     areaLabel: 'Karapakkam',
     gender: 'womens',
     genderLabel: "Women's PG",
-    image: 'assets/room_single.jpg',
+    image: 'assets/k-block/triple_cots.jpg',
+    hasRealPhotos: true,
+    photoCount: 5,
     formValue: "Stellar Living Women's PG, K-Block (Karapakkam)",
-    landmark: 'Close to Karapakkam IT Hubs & Colleges',
+    landmark: 'Karapakkam IT Hubs • Split AC Suites',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Karapakkam Women’s Wing',
+    since: '✓ 5 Genuine Photos Live',
     mapUrl: ''
   },
   {
@@ -107,7 +322,8 @@ const BRANCHES = [
     areaLabel: 'Karapakkam',
     gender: 'mens',
     genderLabel: "Men's PG",
-    image: 'assets/room_twin.jpg',
+    image: '',
+    hasRealPhotos: false,
     formValue: "Stellar Living Men's PG, M-Block (Karapakkam)",
     landmark: 'Minutes from OMR Tech Parks & Universities',
     sharing: '1, 2, 3 & 4 Sharing',
@@ -123,36 +339,44 @@ function buildWhatsAppUrl(message) {
 }
 
 /* --------------------------------------------------------------------------
-   Render 6 Royal Branch Cards with Photo Header + 3D Flip Specs
+   Render 6 Royal Branch Cards (Genuine S-Block Photos + Clean Royal Crest for Rest)
    -------------------------------------------------------------------------- */
 function renderBranches() {
   const grid = document.getElementById('branchesGrid');
   if (!grid) return;
 
   grid.innerHTML = BRANCHES.map((branch) => {
-    const waPinText = `Hello Stellar Living, please share real photos and exact Google Maps pin for ${branch.name} (${branch.subtitle}, ${branch.areaLabel}).`;
+    const waPinText = `Hello Stellar Living, please share genuine photos and exact Google Maps pin for ${branch.name} (${branch.subtitle}, ${branch.areaLabel}).`;
     const mapAction = branch.mapUrl
       ? `<a href="${branch.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">Google Map</a>`
-      : `<a href="${buildWhatsAppUrl(waPinText)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">Get Map Pin</a>`;
+      : `<a href="${buildWhatsAppUrl(waPinText)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">WhatsApp Photos</a>`;
+
+    const mediaMarkup = branch.hasRealPhotos
+      ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" loading="lazy" />`
+      : `<img src="assets/stellar_living_royal_logo.jpg" alt="${branch.name} Crest" class="crest-placeholder" loading="lazy" />`;
+
+    const primaryAction = branch.hasRealPhotos
+      ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">📷 ${branch.photoCount} Photos</button>`
+      : `<button type="button" class="btn btn-royal-gold btn-sm book-branch-btn" data-branch="${branch.formValue}">Book Visit</button>`;
 
     return `
       <article class="branch-3d-slot scroll-rise" data-area="${branch.area}" data-gender="${branch.gender}">
         <div class="branch-card-inner">
           <div class="branch-face branch-front">
             <div>
-              <div class="branch-photo-head">
-                <img src="${branch.image}" alt="${branch.name} ${branch.subtitle}" loading="lazy" />
+              <div class="branch-photo-head ${branch.hasRealPhotos ? '' : 'branch-crest-head'}">
+                ${mediaMarkup}
                 <div class="branch-photo-scrim">
                   <div class="visual-top-row">
                     <span class="gender-pill">${branch.genderLabel}</span>
                     <span class="area-pill">${branch.areaLabel}</span>
                   </div>
-                  <span class="visual-sub-note">${branch.since}</span>
+                  <span class="visual-sub-note">${branch.hasRealPhotos ? branch.since : `${branch.since} • Live Photos via WhatsApp`}</span>
                 </div>
               </div>
 
               <div class="branch-body">
-                <h3 class="branch-title">${branch.name} <span style="color: var(--gold-bright);">${branch.subtitle}</span></h3>
+                <h3 class="branch-title">${branch.name} <span style="color: var(--gold-bright); font-size: 0.92rem;">${branch.subtitle}</span></h3>
                 <p class="branch-landmark">📍 ${branch.landmark}</p>
                 <div class="branch-tags">
                   <span>${branch.sharing}</span>
@@ -166,9 +390,7 @@ function renderBranches() {
               <button type="button" class="flip-btn" aria-label="Flip details for ${branch.name}">
                 <span>✦ Block Specs</span>
               </button>
-              <button type="button" class="btn btn-royal-gold btn-sm book-branch-btn" data-branch="${branch.formValue}">
-                Book Visit
-              </button>
+              ${primaryAction}
             </div>
           </div>
 
@@ -184,7 +406,7 @@ function renderBranches() {
                 <li><span>Occupancy</span><strong>${branch.sharing}</strong></li>
                 <li><span>Cooling</span><strong>${branch.cooling}</strong></li>
                 <li><span>Price Range</span><strong>${branch.priceRange}</strong></li>
-                <li><span>Billing</span><strong>All-Inclusive (EB Extra)</strong></li>
+                <li><span>Contact</span><strong>${branch.id === 's-block' ? `+91 90940 86085 / ${SBLOCK_ALT_NUMBER}` : 'All-Inclusive (EB Extra)'}</strong></li>
               </ul>
             </div>
 
@@ -241,8 +463,24 @@ function initBranchFilters() {
 }
 
 /* --------------------------------------------------------------------------
-   Global Ambient WebGL Royal Starlight Dust (Subtle Depth Across Entire Page)
+   Shared Soft Bokeh Texture & Global Ambient Royal Embers
    -------------------------------------------------------------------------- */
+function createGoldBokehTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 64;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  grad.addColorStop(0, 'rgba(255, 246, 214, 0.95)');
+  grad.addColorStop(0.32, 'rgba(243, 210, 131, 0.55)');
+  grad.addColorStop(0.7, 'rgba(224, 180, 92, 0.14)');
+  grad.addColorStop(1, 'rgba(224, 180, 92, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c);
+  return tex;
+}
+
 function initRoyalWebGL() {
   const canvas = document.getElementById('royalWebGL');
   if (!canvas || typeof THREE === 'undefined') return;
@@ -262,20 +500,24 @@ function initRoyalWebGL() {
   const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, 12);
 
-  const dustCount = 260;
+  const bokehTex = createGoldBokehTexture();
+  const dustCount = 180;
   const dustGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) {
     positions[i * 3] = (Math.random() - 0.5) * 28;
     positions[i * 3 + 1] = (Math.random() - 0.5) * 20;
-    positions[i * 3 + 2] = Math.random() * 24 - 16;
+    positions[i * 3 + 2] = Math.random() * 22 - 14;
   }
   dustGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   const dustMat = new THREE.PointsMaterial({
     color: 0xf3d283,
-    size: 0.065,
+    map: bokehTex,
+    size: 0.34,
     transparent: true,
-    opacity: 0.45
+    opacity: 0.42,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
   });
   const dustField = new THREE.Points(dustGeo, dustMat);
   scene.add(dustField);
@@ -297,9 +539,9 @@ function initRoyalWebGL() {
   function animate() {
     const elapsed = clock.getElapsedTime();
     if (!prefersReduced) {
-      dustField.rotation.y = elapsed * 0.006 + mouseX * 0.03;
+      dustField.rotation.y = elapsed * 0.008 + mouseX * 0.035;
       dustField.rotation.x = mouseY * 0.025;
-      dustField.position.y = (window.scrollY * 0.0012) % 4;
+      dustField.position.y = (window.scrollY * 0.0014) % 4;
     }
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
@@ -308,7 +550,7 @@ function initRoyalWebGL() {
 }
 
 /* --------------------------------------------------------------------------
-   TRUE FIRST-PERSON 3D WALKTHROUGH TOUR (Three.js Corridor + Z-Space Portals)
+   CINEMATIC REAL-LIFE ARCHITECTURAL WALKTHROUGH (Zero Blank Frames + Hotspots)
    -------------------------------------------------------------------------- */
 function initWalkthrough3DTour() {
   const track = document.getElementById('tour');
@@ -316,93 +558,68 @@ function initWalkthrough3DTour() {
   const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
   const hudStep = document.getElementById('tourHudStep');
   const progressFill = document.getElementById('tourProgressFill');
-  const corridorCanvas = document.getElementById('tourCorridorCanvas');
+  const bokehCanvas = document.getElementById('tourCorridorCanvas');
+  const seamBeam = document.getElementById('tourSeamBeam');
+  const lensFlare = document.getElementById('tourLensFlare');
+  const autoplayBtn = document.getElementById('tourAutoplayBtn');
+  const autoplayLabel = document.getElementById('tourAutoplayLabel');
+  const playIcon = document.getElementById('tourPlayIcon');
+  const prevBtn = document.getElementById('tourPrevBtn');
+  const nextBtn = document.getElementById('tourNextBtn');
 
   if (!track || portals.length === 0) return;
 
   const STEP_LABELS = [
-    '01 / 04 — GRAND ARRIVAL',
-    '02 / 04 — PRIVATE AC SUITE',
-    '03 / 04 — SHARED RESIDENCES',
-    '04 / 04 — LOUNGE & DINING'
+    '01 / 04 — LOTUS AC SUITES',
+    '02 / 04 — LOTUS WARDROBES',
+    '03 / 04 — S-BLOCK LOCKERS',
+    '04 / 04 — K-BLOCK KARAPAKKAM'
   ];
 
-  // Setup Three.js First-Person Architectural Corridor inside the sticky tour stage
-  let corridorRenderer = null;
-  let corridorScene = null;
-  let corridorCamera = null;
-  let movingLight = null;
+  // Subtle Floating Warm Sun-Motes Overlay (Replaces Empty Wireframe Grids)
+  let moteRenderer = null;
+  let moteScene = null;
+  let moteCamera = null;
+  let motes = null;
 
-  if (corridorCanvas && typeof THREE !== 'undefined') {
+  if (bokehCanvas && typeof THREE !== 'undefined') {
     try {
-      corridorRenderer = new THREE.WebGLRenderer({ canvas: corridorCanvas, alpha: true, antialias: true });
-      corridorRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      corridorRenderer.setSize(corridorCanvas.offsetWidth || window.innerWidth, corridorCanvas.offsetHeight || window.innerHeight);
+      moteRenderer = new THREE.WebGLRenderer({ canvas: bokehCanvas, alpha: true, antialias: false });
+      moteRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      moteRenderer.setSize(bokehCanvas.offsetWidth || window.innerWidth, bokehCanvas.offsetHeight || window.innerHeight);
 
-      corridorScene = new THREE.Scene();
-      corridorScene.fog = new THREE.FogExp2(0x050914, 0.028);
-
-      corridorCamera = new THREE.PerspectiveCamera(
-        58,
-        (corridorCanvas.offsetWidth || window.innerWidth) / (corridorCanvas.offsetHeight || window.innerHeight),
+      moteScene = new THREE.Scene();
+      moteCamera = new THREE.PerspectiveCamera(
+        52,
+        (bokehCanvas.offsetWidth || window.innerWidth) / (bokehCanvas.offsetHeight || window.innerHeight),
         0.1,
-        140
+        80
       );
-      corridorCamera.position.set(0, 1.85, 6);
+      moteCamera.position.set(0, 0, 12);
 
-      // Architectural Lighting
-      corridorScene.add(new THREE.AmbientLight(0xd9c39a, 0.55));
-      movingLight = new THREE.PointLight(0xf3d283, 60, 42);
-      movingLight.position.set(0, 4.6, 0);
-      corridorScene.add(movingLight);
-
-      const corridorFill = new THREE.PointLight(0x3a64cc, 28, 60);
-      corridorFill.position.set(0, 3, -38);
-      corridorScene.add(corridorFill);
-
-      // Marble Floor Perspective Grid
-      const grid = new THREE.GridHelper(160, 64, 0xe0b45c, 0x1c2b54);
-      grid.position.y = -2.6;
-      grid.position.z = -45;
-      if (Array.isArray(grid.material)) {
-        grid.material.forEach((m) => { m.transparent = true; m.opacity = 0.38; });
-      } else {
-        grid.material.transparent = true;
-        grid.material.opacity = 0.38;
+      const bokehTex = createGoldBokehTexture();
+      const count = 95;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 24;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+        pos[i * 3 + 2] = Math.random() * 14 - 4;
       }
-      corridorScene.add(grid);
-
-      // Architectural Colonnade Pillars & Overhead Gold Beams
-      const pillarMat = new THREE.MeshStandardMaterial({ color: 0x0e1836, metalness: 0.45, roughness: 0.4 });
-      const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xe0b45c, metalness: 0.88, roughness: 0.22 });
-
-      const pillarGeo = new THREE.BoxGeometry(0.68, 7.6, 0.68);
-      const capGeo = new THREE.BoxGeometry(1.05, 0.26, 1.05);
-      const beamGeo = new THREE.BoxGeometry(13.8, 0.22, 0.36);
-
-      for (let i = 0; i < 16; i++) {
-        const zPos = 4 - i * 6.5;
-
-        [-6.6, 6.6].forEach((xPos) => {
-          const pillar = new THREE.Mesh(pillarGeo, pillarMat);
-          pillar.position.set(xPos, 1.2, zPos);
-          corridorScene.add(pillar);
-
-          const base = new THREE.Mesh(capGeo, goldTrimMat);
-          base.position.set(xPos, -2.47, zPos);
-          corridorScene.add(base);
-
-          const capital = new THREE.Mesh(capGeo, goldTrimMat);
-          capital.position.set(xPos, 4.9, zPos);
-          corridorScene.add(capital);
-        });
-
-        const ceilingBeam = new THREE.Mesh(beamGeo, goldTrimMat);
-        ceilingBeam.position.set(0, 5.1, zPos);
-        corridorScene.add(ceilingBeam);
-      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        color: 0xf7dca0,
+        map: bokehTex,
+        size: 0.48,
+        transparent: true,
+        opacity: 0.36,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      motes = new THREE.Points(geo, mat);
+      moteScene.add(motes);
     } catch (err) {
-      corridorRenderer = null;
+      moteRenderer = null;
     }
   }
 
@@ -412,26 +629,69 @@ function initWalkthrough3DTour() {
   let targetLookX = 0;
   let targetLookY = 0;
 
+  // Interactive Hotspot Pins toggle (desktop tap/hover + mobile tap)
+  document.querySelectorAll('.tour-pin').forEach((pin) => {
+    pin.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = pin.classList.contains('is-open');
+      document.querySelectorAll('.tour-pin.is-open').forEach((other) => {
+        other.classList.remove('is-open');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        pin.classList.add('is-open');
+        pin.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.tour-pin.is-open').forEach((pin) => {
+      pin.classList.remove('is-open');
+      pin.setAttribute('aria-expanded', 'false');
+    });
+  });
+
   window.addEventListener('mousemove', (e) => {
     targetLookX = (e.clientX / window.innerWidth - 0.5) * 2;
     targetLookY = (e.clientY / window.innerHeight - 0.5) * 2;
   });
 
   window.addEventListener('resize', () => {
-    if (corridorRenderer && corridorCamera && corridorCanvas) {
-      const w = corridorCanvas.offsetWidth || window.innerWidth;
-      const h = corridorCanvas.offsetHeight || window.innerHeight;
-      corridorCamera.aspect = w / h;
-      corridorCamera.updateProjectionMatrix();
-      corridorRenderer.setSize(w, h);
+    if (moteRenderer && moteCamera && bokehCanvas) {
+      const w = bokehCanvas.offsetWidth || window.innerWidth;
+      const h = bokehCanvas.offsetHeight || window.innerHeight;
+      moteCamera.aspect = w / h;
+      moteCamera.updateProjectionMatrix();
+      moteRenderer.setSize(w, h);
     }
   });
 
-  // Silky custom eased scroll for chapter clicks (instant per-frame to avoid CSS smooth-scroll double-lag)
   let glideAnimId = null;
+  let isAutoPlaying = false;
+  let autoRafId = null;
+
+  function setAutoplayUI(playing) {
+    isAutoPlaying = playing;
+    if (!autoplayBtn) return;
+    autoplayBtn.classList.toggle('is-playing', playing);
+    autoplayBtn.setAttribute('aria-pressed', String(playing));
+    if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+    if (autoplayLabel) autoplayLabel.textContent = playing ? 'Pause Tour' : 'Auto Walkthrough';
+  }
+
+  function stopAutoTour() {
+    if (autoRafId) {
+      cancelAnimationFrame(autoRafId);
+      autoRafId = null;
+    }
+    if (isAutoPlaying) setAutoplayUI(false);
+  }
+
   function smoothGlideTo(targetY, duration) {
+    stopAutoTour();
     if (glideAnimId) cancelAnimationFrame(glideAnimId);
-    const ms = duration || (window.innerWidth <= 768 ? 650 : 950);
+    const ms = duration || (window.innerWidth <= 768 ? 600 : 880);
     const startY = window.scrollY;
     const delta = targetY - startY;
     const startTime = performance.now();
@@ -449,33 +709,96 @@ function initWalkthrough3DTour() {
     step(startTime + 16);
   }
 
-  // Chapter click jumps gently to that room's exact scroll depth
+  function jumpToStep(stepIdx) {
+    const idx = Math.max(0, Math.min(portals.length - 1, stepIdx));
+    const trackTop = track.offsetTop;
+    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+    const targetY = trackTop + (idx / (portals.length - 1)) * scrollable;
+    smoothGlideTo(targetY);
+  }
+
+  // Chapter Pill Navigation
   chapterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const idx = Number(btn.dataset.target);
-      const trackTop = track.offsetTop;
-      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const targetY = trackTop + (idx / (portals.length - 1)) * scrollable;
-      smoothGlideTo(targetY);
-    });
+    btn.addEventListener('click', () => jumpToStep(Number(btn.dataset.target)));
   });
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Prev / Next Arrow Navigation
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      const cur = Math.min(portals.length - 1, Math.round(smoothT * (portals.length - 1)));
+      jumpToStep(cur - 1);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const cur = Math.min(portals.length - 1, Math.round(smoothT * (portals.length - 1)));
+      jumpToStep(cur + 1);
+    });
+  }
 
-  function renderTourFrame() {
+  // One-Click Cinema Auto Walkthrough (glides smoothly without hijacking manual scroll)
+  if (autoplayBtn) {
+    autoplayBtn.addEventListener('click', () => {
+      if (isAutoPlaying) {
+        stopAutoTour();
+        return;
+      }
+      if (glideAnimId) {
+        cancelAnimationFrame(glideAnimId);
+        glideAnimId = null;
+      }
+
+      const trackTop = track.offsetTop;
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const currentProgress = Math.min(1, Math.max(0, (window.scrollY - trackTop) / scrollable));
+
+      // If above #tour or near end, start cleanly at Chapter 01
+      let startProgress = currentProgress >= 0.94 || window.scrollY < trackTop - 60 ? 0 : currentProgress;
+      if (startProgress === 0) {
+        window.scrollTo({ top: trackTop, behavior: 'instant' });
+      }
+
+      setAutoplayUI(true);
+      const totalDurationMs = 13500;
+      let lastTime = performance.now();
+
+      function tick(now) {
+        if (!isAutoPlaying) return;
+        const dt = Math.min(64, now - lastTime);
+        lastTime = now;
+        startProgress = Math.min(1, startProgress + dt / totalDurationMs);
+        window.scrollTo({ top: trackTop + startProgress * scrollable, behavior: 'instant' });
+        if (startProgress < 1) {
+          autoRafId = requestAnimationFrame(tick);
+        } else {
+          setAutoplayUI(false);
+        }
+      }
+      autoRafId = requestAnimationFrame(tick);
+    });
+  }
+
+  // Immediately pause Auto Walkthrough if visitor manually wheels/touches/presses keys
+  window.addEventListener('wheel', stopAutoTour, { passive: true });
+  window.addEventListener('touchstart', stopAutoTour, { passive: true });
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clockStart = performance.now();
+
+  function renderTourFrame(now) {
     const rect = track.getBoundingClientRect();
     const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
     const rawT = Math.min(1, Math.max(0, -rect.top / scrollable));
 
-    // Responsive damping: fast & snappy on mobile touch, silky Steadicam on desktop
     const isMobile = window.innerWidth <= 768;
-    const lerpRate = prefersReduced ? 1 : (isMobile ? 0.16 : 0.085);
+    const lerpRate = prefersReduced ? 1 : (isMobile ? 0.34 : 0.24);
     smoothT += (rawT - smoothT) * lerpRate;
-    lookX += (targetLookX - lookX) * 0.06;
-    lookY += (targetLookY - lookY) * 0.06;
+    lookX += (targetLookX - lookX) * 0.08;
+    lookY += (targetLookY - lookY) * 0.08;
 
     const totalIntervals = portals.length - 1;
-    const activeIndex = Math.min(portals.length - 1, Math.round(smoothT * totalIntervals));
+    const u = smoothT * totalIntervals; // continuous 0.00 -> 3.00
+    const activeIndex = Math.min(portals.length - 1, Math.round(u));
 
     if (hudStep) hudStep.textContent = STEP_LABELS[activeIndex];
     if (progressFill) progressFill.style.width = `${(smoothT * 100).toFixed(1)}%`;
@@ -484,66 +807,93 @@ function initWalkthrough3DTour() {
       btn.classList.toggle('active', idx === activeIndex);
     });
 
-    // Mutually exclusive Z-space visibility: NEVER mix two overlapping chapters' text
+    // Architectural Split Curtain Wipe + Forward Dolly Push (100% razor-sharp scenes, ZERO ghosting)
+    const seg = Math.min(totalIntervals - 1, Math.floor(u));
+    const frac = Math.min(1, Math.max(0, u - seg));
+    const wipeRaw = Math.min(1, Math.max(0, (frac - 0.16) / 0.68));
+    const wipe = wipeRaw * wipeRaw * (3 - 2 * wipeRaw);
+
+    // Subtle living architectural camera breath even while idle
+    const elapsedSec = (now - clockStart) * 0.001;
+    const ambientBreath = prefersReduced ? 0 : Math.sin(elapsedSec * 0.7) * 0.014;
+    const ambientDriftX = prefersReduced ? 0 : Math.sin(elapsedSec * 0.4) * 9;
+
     portals.forEach((portal, idx) => {
-      const centerT = idx / totalIntervals;
-      const d = (smoothT - centerT) * totalIntervals; // -1 = ahead, 0 = here, +1 = behind
-      const absD = Math.abs(d);
       const frame = portal.querySelector('.portal-frame');
       const img = portal.querySelector('img');
       const info = portal.querySelector('.portal-info');
 
-      let tz = 0;
-      let scale = 1;
+      let opacity = 0;
+      let zIndex = 1;
+      let imgScale = 1.07 + ambientBreath;
+      let clipRightPct = 0;
+      const panX = -lookX * 14 + ambientDriftX;
+      const panY = -lookY * 9;
 
-      if (d < 0) {
-        tz = -760 * absD;
-        scale = Math.max(0.5, 1 - absD * 0.34);
-      } else {
-        tz = 460 * d;
-        scale = 1 + d * 0.24;
+      if (idx === seg) {
+        opacity = wipe >= 0.995 ? 0 : 1;
+        zIndex = 6;
+        clipRightPct = wipe * 100;
+        imgScale = 1.06 + frac * 0.14 + ambientBreath;
+      } else if (idx === seg + 1) {
+        opacity = 1;
+        zIndex = 4;
+        clipRightPct = 0;
+        imgScale = 1.04 + wipe * 0.04 + ambientBreath;
       }
 
-      // Strictly fade out outgoing portal before incoming portal enters (< 0.48 half-window)
-      const cardOpacity = absD >= 0.48 ? 0 : Math.pow(Math.max(0, 1 - absD / 0.48), 1.4);
-      // Fade text out even earlier (< 0.28 half-window) so two titles/descriptions NEVER overlap
-      const infoOpacity = absD >= 0.28 ? 0 : Math.pow(Math.max(0, 1 - absD / 0.28), 1.3);
+      portal.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
+      portal.style.opacity = opacity.toFixed(3);
+      portal.style.zIndex = String(zIndex);
+      portal.classList.toggle('is-active', idx === activeIndex);
 
-      portal.style.visibility = cardOpacity <= 0.01 ? 'hidden' : 'visible';
-      portal.style.transform = `translate3d(${(-lookX * 8).toFixed(1)}px, ${(-lookY * 5).toFixed(1)}px, ${tz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-      portal.style.opacity = cardOpacity.toFixed(3);
-      portal.style.zIndex = String(Math.round(100 - absD * 20));
-      portal.classList.toggle('is-active', absD < 0.35);
+      if (frame && img) {
+        frame.style.clipPath = clipRightPct > 0.05 ? `inset(0 ${clipRightPct.toFixed(2)}% 0 0)` : 'none';
+        if (opacity > 0.01 && !prefersReduced) {
+          const tilt = isMobile ? 0 : lookX * 1.3;
+          const rx = isMobile ? 0 : -lookY * 0.9;
+          frame.style.transform = `perspective(1400px) rotateY(${tilt.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+          img.style.transform = `scale(${imgScale.toFixed(3)}) translate3d(${(isMobile ? ambientDriftX * 0.5 : panX).toFixed(1)}px, ${(isMobile ? 0 : panY).toFixed(1)}px, 0)`;
+        }
+      }
 
+      // High-contrast crisp editorial card (stays 100% solid inside room view, glides cleanly out right before wipe)
       if (info) {
-        info.style.opacity = infoOpacity.toFixed(3);
-      }
-
-      // Gentle "Look Around" inside the active room (desktop)
-      if (frame && img && absD < 0.48 && !prefersReduced && !isMobile) {
-        frame.style.transform = `rotateY(${(lookX * 4).toFixed(2)}deg) rotateX(${(-lookY * 2.5).toFixed(2)}deg)`;
-        img.style.transform = `scale(1.08) translate3d(${(-lookX * 12).toFixed(1)}px, ${(-lookY * 7).toFixed(1)}px, 0)`;
+        const dInfo = Math.abs(u - idx);
+        const infoOp = idx === activeIndex && dInfo < 0.35
+          ? Math.min(1, Math.max(0, (0.35 - dInfo) / 0.07))
+          : 0;
+        info.style.opacity = infoOp.toFixed(3);
+        info.style.transform = `translate3d(0, ${((1 - infoOp) * 14).toFixed(1)}px, 0)`;
       }
     });
 
-    // Advance Three.js First-Person Camera gently down the 3D Architectural Corridor
-    if (corridorRenderer && corridorCamera) {
-      const walkBob = prefersReduced ? 0 : Math.sin(smoothT * Math.PI * 8) * 0.025;
-      corridorCamera.position.z = 6 - smoothT * 78;
-      corridorCamera.position.y = 1.85 + walkBob - lookY * 0.25;
-      corridorCamera.position.x = lookX * 0.55;
-      corridorCamera.lookAt(lookX * 0.3, 1.5 - lookY * 0.15, corridorCamera.position.z - 16);
+    // Glowing Champagne-Gold Vertical Curtain Seam moving in lockstep with wipe
+    if (seamBeam) {
+      const seamVisible = wipe > 0.01 && wipe < 0.99;
+      seamBeam.style.opacity = seamVisible ? Math.sin(wipe * Math.PI).toFixed(3) : '0';
+      seamBeam.style.left = `${(100 - wipe * 100).toFixed(2)}%`;
+    }
 
-      if (movingLight) {
-        movingLight.position.z = corridorCamera.position.z - 8;
-      }
-      corridorRenderer.render(corridorScene, corridorCamera);
+    // Warm golden ambient light sweep at room transitions
+    if (lensFlare) {
+      const flareAlpha = Math.sin(wipeRaw * Math.PI) * 0.28;
+      lensFlare.style.opacity = flareAlpha.toFixed(3);
+    }
+
+    // Float subtle sun-motes slowly in depth across the real-life room photography
+    if (moteRenderer && moteCamera && motes) {
+      motes.position.z = ((smoothT * 14) % 6) - 2;
+      motes.rotation.z = elapsedSec * 0.025;
+      motes.position.x = -lookX * 0.45;
+      motes.position.y = lookY * 0.35 + Math.sin(elapsedSec * 0.4) * 0.25;
+      moteRenderer.render(moteScene, moteCamera);
     }
 
     requestAnimationFrame(renderTourFrame);
   }
 
-  renderTourFrame();
+  requestAnimationFrame(renderTourFrame);
 }
 
 /* --------------------------------------------------------------------------
@@ -750,6 +1100,152 @@ function initBooking() {
 }
 
 /* --------------------------------------------------------------------------
+   Hero Live Architectural Auto-Reel
+   -------------------------------------------------------------------------- */
+function initHeroShowcaseReel() {
+  const slides = Array.from(document.querySelectorAll('#heroReel .showcase-slide'));
+  const dots = Array.from(document.querySelectorAll('#heroReelDots .reel-dot'));
+  const tagEl = document.getElementById('heroReelTag');
+  const titleEl = document.getElementById('heroReelTitle');
+  if (slides.length === 0) return;
+
+  const CAPTIONS = [
+    { tag: 'REAL PHOTO • LOTUS LUXURY PG (GENTS)', title: 'Split AC Rooms • Sholinganallur' },
+    { tag: 'REAL PHOTO • LOTUS LUXURY PG', title: 'Built-In 4-Door Wardrobes & Cots' },
+    { tag: "REAL PHOTO • S-BLOCK WOMEN'S PG", title: 'Triple Sharing Suites • Sholinganallur' },
+    { tag: "REAL PHOTO • K-BLOCK WOMEN'S PG", title: 'Karapakkam Cots & Split AC Wings' }
+  ];
+
+  let idx = 0;
+  let timer = null;
+
+  function showSlide(nextIdx) {
+    idx = (nextIdx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    if (tagEl && CAPTIONS[idx]) tagEl.textContent = CAPTIONS[idx].tag;
+    if (titleEl && CAPTIONS[idx]) titleEl.textContent = CAPTIONS[idx].title;
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      showSlide(Number(dot.dataset.slide));
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => showSlide(idx + 1), 4200);
+    });
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timer = setInterval(() => showSlide(idx + 1), 4200);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Multi-Block Genuine Photo Gallery Lightbox Modal (Lotus PG 11 + S-Block 8)
+   -------------------------------------------------------------------------- */
+function initSBlockGalleryModal() {
+  const modal = document.getElementById('galleryModal');
+  const backdrop = document.getElementById('galleryBackdrop');
+  const closeBtn = document.getElementById('galleryCloseBtn');
+  const prevBtn = document.getElementById('galleryPrevBtn');
+  const nextBtn = document.getElementById('galleryNextBtn');
+  const mainImg = document.getElementById('galleryMainImg');
+  const modalTitle = document.getElementById('galleryModalTitle');
+  const countEl = document.getElementById('galleryCount');
+  const captionEl = document.getElementById('galleryCaptionText');
+  const thumbsEl = document.getElementById('galleryThumbs');
+  const bookBtn = document.getElementById('galleryBookSblockBtn');
+  const blockTabs = Array.from(document.querySelectorAll('#galleryBlockTabs .gal-tab'));
+
+  if (!modal || !mainImg || !thumbsEl) return;
+
+  let activeKey = 'lotus';
+  let current = 0;
+  let thumbBtns = [];
+
+  function renderPhoto(idx) {
+    const gal = GALLERIES[activeKey] || GALLERIES.lotus;
+    const photos = gal.photos;
+    current = (idx + photos.length) % photos.length;
+    const item = photos[current];
+    mainImg.src = item.src;
+    mainImg.alt = item.label;
+    if (countEl) {
+      countEl.textContent = `${String(current + 1).padStart(2, '0')} / ${String(photos.length).padStart(2, '0')} • ${gal.tag}`;
+    }
+    if (captionEl) captionEl.textContent = `${item.label} — ${item.caption}`;
+    thumbBtns.forEach((b, i) => b.classList.toggle('active', i === current));
+  }
+
+  function loadGalleryBlock(key, startIdx = 0) {
+    activeKey = GALLERIES[key] ? key : 'lotus';
+    const gal = GALLERIES[activeKey];
+    if (modalTitle) modalTitle.textContent = gal.title;
+    if (bookBtn) bookBtn.textContent = gal.ctaLabel;
+    blockTabs.forEach((t) => t.classList.toggle('active', t.dataset.gallery === activeKey));
+
+    thumbsEl.innerHTML = gal.photos
+      .map(
+        (p, i) => `
+        <button type="button" class="gallery-thumb${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="View ${p.label}">
+          <img src="${p.src}" alt="${p.label}" loading="lazy" />
+        </button>
+      `
+      )
+      .join('');
+
+    thumbBtns = Array.from(thumbsEl.querySelectorAll('.gallery-thumb'));
+    thumbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => renderPhoto(Number(btn.dataset.idx)));
+    });
+    renderPhoto(startIdx);
+  }
+
+  function openGallery(key = 'lotus', startIdx = 0) {
+    loadGalleryBlock(key, startIdx);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeGallery() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.open-sblock-gallery-btn');
+    if (trigger) {
+      const startIdx = Number(trigger.dataset.photoIdx || 0);
+      openGallery(trigger.dataset.gallery || 'lotus', Number.isFinite(startIdx) ? startIdx : 0);
+    }
+  });
+
+  blockTabs.forEach((tab) => {
+    tab.addEventListener('click', () => loadGalleryBlock(tab.dataset.gallery, 0));
+  });
+
+  if (prevBtn) prevBtn.addEventListener('click', () => renderPhoto(current - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => renderPhoto(current + 1));
+  if (closeBtn) closeBtn.addEventListener('click', closeGallery);
+  if (backdrop) backdrop.addEventListener('click', closeGallery);
+
+  if (bookBtn) {
+    bookBtn.addEventListener('click', () => {
+      const targetBranch = (GALLERIES[activeKey] || GALLERIES.lotus).branchValue;
+      closeGallery();
+      jumpToBooking({ branch: targetBranch });
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') renderPhoto(current - 1);
+    if (e.key === 'ArrowRight') renderPhoto(current + 1);
+  });
+}
+
+/* --------------------------------------------------------------------------
    Bootstrap
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
@@ -759,7 +1255,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderBranches();
   initBranchFilters();
   initRoyalWebGL();
+  initHeroShowcaseReel();
   initWalkthrough3DTour();
+  initSBlockGalleryModal();
   initScrollParallaxAndTilt();
   initScrollAndNav();
   initBooking();
