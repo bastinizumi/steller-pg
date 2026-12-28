@@ -352,8 +352,8 @@ function renderBranches() {
       : `<a href="${buildWhatsAppUrl(waPinText)}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">WhatsApp Photos</a>`;
 
     const mediaMarkup = branch.hasRealPhotos
-      ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" loading="lazy" />`
-      : `<img src="assets/stellar_living_royal_logo.jpg" alt="${branch.name} Crest" class="crest-placeholder" loading="lazy" />`;
+      ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" />`
+      : `<img src="assets/stellar_living_royal_logo.jpg" alt="${branch.name} Crest" class="crest-placeholder" />`;
 
     const primaryAction = branch.hasRealPhotos
       ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">📷 ${branch.photoCount} Photos</button>`
@@ -483,7 +483,7 @@ function createGoldBokehTexture() {
 
 function initRoyalWebGL() {
   const canvas = document.getElementById('royalWebGL');
-  if (!canvas || typeof THREE === 'undefined') return;
+  if (!canvas || typeof THREE === 'undefined' || window.innerWidth <= 768) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let renderer;
@@ -582,7 +582,7 @@ function initWalkthrough3DTour() {
   let moteCamera = null;
   let motes = null;
 
-  if (bokehCanvas && typeof THREE !== 'undefined') {
+  if (bokehCanvas && typeof THREE !== 'undefined' && window.innerWidth > 768) {
     try {
       moteRenderer = new THREE.WebGLRenderer({ canvas: bokehCanvas, alpha: true, antialias: false });
       moteRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -831,7 +831,7 @@ function initWalkthrough3DTour() {
       const panY = -lookY * 9;
 
       if (idx === seg) {
-        opacity = wipe >= 0.995 ? 0 : 1;
+        opacity = isMobile ? 1 - wipe : (wipe >= 0.995 ? 0 : 1);
         zIndex = 6;
         clipRightPct = wipe * 100;
         imgScale = 1.06 + frac * 0.14 + ambientBreath;
@@ -848,12 +848,18 @@ function initWalkthrough3DTour() {
       portal.classList.toggle('is-active', idx === activeIndex);
 
       if (frame && img) {
-        frame.style.clipPath = clipRightPct > 0.05 ? `inset(0 ${clipRightPct.toFixed(2)}% 0 0)` : 'none';
-        if (opacity > 0.01 && !prefersReduced) {
-          const tilt = isMobile ? 0 : lookX * 1.3;
-          const rx = isMobile ? 0 : -lookY * 0.9;
-          frame.style.transform = `perspective(1400px) rotateY(${tilt.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
-          img.style.transform = `scale(${imgScale.toFixed(3)}) translate3d(${(isMobile ? ambientDriftX * 0.5 : panX).toFixed(1)}px, ${(isMobile ? 0 : panY).toFixed(1)}px, 0)`;
+        if (isMobile) {
+          frame.style.clipPath = 'none';
+          frame.style.transform = 'none';
+          img.style.transform = opacity > 0.01 ? `scale(${imgScale.toFixed(3)})` : 'none';
+        } else {
+          frame.style.clipPath = clipRightPct > 0.05 ? `inset(0 ${clipRightPct.toFixed(2)}% 0 0)` : 'none';
+          if (opacity > 0.01 && !prefersReduced) {
+            const tilt = lookX * 1.3;
+            const rx = -lookY * 0.9;
+            frame.style.transform = `perspective(1400px) rotateY(${tilt.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+            img.style.transform = `scale(${imgScale.toFixed(3)}) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
+          }
         }
       }
 
@@ -868,9 +874,9 @@ function initWalkthrough3DTour() {
       }
     });
 
-    // Glowing Champagne-Gold Vertical Curtain Seam moving in lockstep with wipe
+    // Glowing Champagne-Gold Vertical Curtain Seam moving in lockstep with wipe (desktop)
     if (seamBeam) {
-      const seamVisible = wipe > 0.01 && wipe < 0.99;
+      const seamVisible = !isMobile && wipe > 0.01 && wipe < 0.99;
       seamBeam.style.opacity = seamVisible ? Math.sin(wipe * Math.PI).toFixed(3) : '0';
       seamBeam.style.left = `${(100 - wipe * 100).toFixed(2)}%`;
     }
@@ -987,9 +993,9 @@ function initScrollAndNav() {
     });
   }
 
-  // Progressive Scroll Rise
+  // Progressive Scroll Rise (Desktop only — mobile always stays 100% crisp opacity: 1 so scrolling never traps hidden images)
   const riseEls = document.querySelectorAll('.scroll-rise');
-  if (!window.location.hash && 'IntersectionObserver' in window) {
+  if (window.innerWidth > 900 && !window.location.hash && 'IntersectionObserver' in window) {
     const thresholdY = window.innerHeight * 0.96;
     riseEls.forEach((el) => {
       if (el.getBoundingClientRect().top > thresholdY) {
