@@ -1465,11 +1465,18 @@ h3, h4 {
 }
 
 .flip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: rgba(224, 180, 92, 0.08);
   border: 1px solid var(--border-gold);
   color: var(--gold-bright);
   padding: 8px 14px;
   border-radius: 999px;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -2430,6 +2437,7 @@ h3, h4 {
 
   .hero-cta .btn {
     width: 100%;
+    min-height: 48px;
     justify-content: center;
   }
 
@@ -2511,11 +2519,19 @@ h3, h4 {
   .tour-hud-top {
     flex-direction: column;
     align-items: stretch;
-    gap: 7px;
+    gap: 8px;
   }
 
-  .tour-hud-left,
+  .tour-hud-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
   .tour-hud-right {
+    display: flex;
+    align-items: center;
     justify-content: space-between;
     width: 100%;
     gap: 8px;
@@ -2527,13 +2543,20 @@ h3, h4 {
 
   .tour-hud-step {
     font-size: 0.68rem;
-    padding: 5px 11px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
   }
 
   .tour-autoplay-btn,
   .tour-gallery-trigger {
-    padding: 6px 11px;
-    font-size: 0.68rem;
+    width: 100%;
+    min-height: 34px;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 0.7rem;
+    white-space: nowrap;
   }
 
   .tour-viewport {
@@ -2575,23 +2598,37 @@ h3, h4 {
 
   .verified-btn-group .btn {
     width: 100%;
+    min-height: 40px;
     justify-content: center;
     padding: 9px 10px;
     font-size: 0.78rem;
   }
 
-  .verified-btn-group .btn:last-child {
+  .verified-btn-group .btn:first-child {
     grid-column: 1 / -1;
   }
 
   .filter-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     gap: 8px;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
 
   .filter-btn {
-    padding: 8px 14px;
-    font-size: 0.78rem;
+    width: 100%;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .filter-tabs .filter-btn:first-child {
+    grid-column: 1 / -1;
   }
 
   .gallery-modal {
@@ -2608,6 +2645,35 @@ h3, h4 {
   .gallery-top {
     position: relative;
     padding-right: 42px;
+  }
+
+  .gallery-top-right {
+    width: 100%;
+  }
+
+  .gallery-block-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+
+  .gal-tab {
+    grid-column: span 2;
+    width: 100%;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 6px;
+    font-size: 0.71rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .gal-tab:nth-child(4),
+  .gal-tab:nth-child(5) {
+    grid-column: span 3;
   }
 
   .gallery-close {
@@ -2629,9 +2695,21 @@ h3, h4 {
     font-size: 1.25rem;
   }
 
+  .gallery-meta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
   .gallery-meta-row p {
     min-width: 0;
     font-size: 0.82rem;
+  }
+
+  .gallery-meta-row .btn {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
   }
 
   .gallery-thumb {
@@ -2640,9 +2718,9 @@ h3, h4 {
   }
 
   .tour-arrow-btn {
-    width: 28px;
-    height: 28px;
-    font-size: 1rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
   }
 
   .tour-pin {
@@ -2697,17 +2775,24 @@ h3, h4 {
   }
 
   .tour-chapters {
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     width: 100%;
     gap: 5px;
   }
 
   .chapter-btn {
-    flex: 1;
-    padding: 6px 4px;
+    width: 100%;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 4px;
     font-size: 0.64rem;
     text-align: center;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .tour-progress-bar {
@@ -2764,8 +2849,31 @@ h3, h4 {
     min-height: auto;
   }
 
+  .branch-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .branch-actions .flip-btn,
+  .branch-actions .btn,
+  .back-cta-group .btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+
   .room-photo-box {
     height: 225px;
+  }
+
+  .room-foot .btn {
+    min-height: 38px;
+    min-width: 96px;
+    justify-content: center;
   }
 
   .facility-card {
