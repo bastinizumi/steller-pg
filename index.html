@@ -164,8 +164,33 @@
       <!-- Subtle Floating Golden Sunbeam / Dust Overlay (Pure Atmospheric Depth, Zero Grids) -->
       <canvas id="tourCorridorCanvas" class="tour-corridor-canvas" aria-hidden="true"></canvas>
 
-      <!-- Full-Bleed Real-Photo Walkthrough Stage (Lotus PG + S-Block) -->
-      <div class="tour-viewport" id="tourViewport">
+      <!-- Top HUD Bar (Dedicated Header Above Photo Stage — Zero Overlap) -->
+      <div class="tour-hud-top container">
+        <div class="tour-hud-left">
+          <div class="tour-hud-title">
+            <span class="tour-live-dot"></span>
+            <span>GENUINE ON-SITE PHOTO TOUR</span>
+          </div>
+          <button type="button" class="tour-autoplay-btn" id="tourAutoplayBtn" aria-pressed="false">
+            <span class="play-icon" id="tourPlayIcon">▶</span>
+            <span id="tourAutoplayLabel">Auto Walkthrough</span>
+          </button>
+          <button type="button" class="tour-gallery-trigger open-sblock-gallery-btn" data-gallery="lotus">
+            <span>📷 All 33 Real Photos</span>
+          </button>
+        </div>
+
+        <div class="tour-hud-right">
+          <div class="tour-hud-step" id="tourHudStep">01 / 04 — LOTUS AC SUITES</div>
+          <div class="tour-arrows">
+            <button type="button" class="tour-arrow-btn" id="tourPrevBtn" aria-label="Previous room">‹</button>
+            <button type="button" class="tour-arrow-btn" id="tourNextBtn" aria-label="Next room">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Framed 4:3 Architectural Walkthrough Stage (Desktop 2-Col / Mobile Stacked — Zero Blur & Zero Crop) -->
+      <div class="tour-viewport container" id="tourViewport">
         <!-- Chapter 01: Flagship Lotus Luxury PG — Split AC Suites -->
         <article class="walk-portal is-active" data-step="0">
           <div class="portal-frame">
@@ -173,7 +198,7 @@
             <div class="portal-vignette"></div>
 
             <div class="tour-hotspots" aria-label="Lotus PG AC room features">
-              <button type="button" class="tour-pin pin-flip-left" style="left: 76%; top: 22%;" aria-expanded="false">
+              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 76%; top: 22%;" aria-expanded="false">
                 <span class="pin-pulse"></span>
                 <span class="pin-dot"></span>
                 <span class="pin-badge">Split AC Comfort</span>
@@ -198,6 +223,11 @@
             <span class="portal-tag">REAL LOTUS PG PHOTO • CHAPTER 01</span>
             <h2>Lotus Luxury PG — Split AC Rooms</h2>
             <p>Flagship Gents Residence in Sholinganallur (Est. Dec 5, 2014) featuring Split AC comfort, lake-view breeze, bike parking &amp; common TV lounge.</p>
+            <div class="portal-specs">
+              <span>Split AC Comfort</span>
+              <span>Sholinganallur</span>
+              <span>All-Inclusive • EB Extra</span>
+            </div>
           </div>
         </article>
 
@@ -233,6 +263,11 @@
             <span class="portal-tag">REAL LOTUS PG PHOTO • CHAPTER 02</span>
             <h2>Built-In Wardrobes &amp; Group Suites</h2>
             <p>Well-spaced 1, 2, 3 &amp; 4-sharing rooms starting around ₹7,500/month — All-Inclusive stay with electricity (EB) additional.</p>
+            <div class="portal-specs">
+              <span>4-Door Cupboards</span>
+              <span>1–4 Sharing</span>
+              <span>From ₹7,500 Range</span>
+            </div>
           </div>
         </article>
 
@@ -253,7 +288,7 @@
                 </span>
               </button>
 
-              <button type="button" class="tour-pin pin-flip-left" style="left: 48%; top: 29%;" aria-expanded="false">
+              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 48%; top: 29%;" aria-expanded="false">
                 <span class="pin-pulse"></span>
                 <span class="pin-dot"></span>
                 <span class="pin-badge">Wall Vanity Mirror</span>
@@ -268,6 +303,11 @@
             <span class="portal-tag">REAL S-BLOCK PHOTO • CHAPTER 03</span>
             <h2>S-Block Women's PG — Personal Lockers</h2>
             <p>Dedicated lockable wardrobes, central wooden vanity mirrors &amp; secured access in Sholinganallur.</p>
+            <div class="portal-specs">
+              <span>Women's Block</span>
+              <span>24/7 CCTV</span>
+              <span>Individual Keys</span>
+            </div>
           </div>
         </article>
 
@@ -278,7 +318,7 @@
             <div class="portal-vignette"></div>
 
             <div class="tour-hotspots" aria-label="K-Block highlights">
-              <button type="button" class="tour-pin" style="left: 23%; top: 20%;" aria-expanded="false">
+              <button type="button" class="tour-pin pin-flip-down" style="left: 23%; top: 20%;" aria-expanded="false">
                 <span class="pin-pulse"></span>
                 <span class="pin-dot"></span>
                 <span class="pin-badge">Bedside Switchboard</span>
@@ -303,37 +343,17 @@
             <span class="portal-tag">REAL K-BLOCK PHOTO • CHAPTER 04</span>
             <h2>Karapakkam K-Block — Bright New Wing</h2>
             <p>Walnut-headboard cots, sealed cushioned mattresses, personal lockers &amp; attached designer bathrooms near Karapakkam IT hubs.</p>
+            <div class="portal-specs">
+              <span>Karapakkam Wing</span>
+              <span>Lloyd Split AC</span>
+              <span>Designer Baths</span>
+            </div>
           </div>
         </article>
 
         <!-- Glowing Architectural Wipe Seam & Warm Doorway Light Flare -->
         <div class="tour-seam-beam" id="tourSeamBeam" aria-hidden="true"></div>
         <div class="tour-lens-flare" id="tourLensFlare" aria-hidden="true"></div>
-      </div>
-
-      <!-- Top HUD Bar -->
-      <div class="tour-hud-top container">
-        <div class="tour-hud-left">
-          <div class="tour-hud-title">
-            <span class="tour-live-dot"></span>
-            <span>GENUINE ON-SITE PHOTO TOUR</span>
-          </div>
-          <button type="button" class="tour-autoplay-btn" id="tourAutoplayBtn" aria-pressed="false">
-            <span class="play-icon" id="tourPlayIcon">▶</span>
-            <span id="tourAutoplayLabel">Auto Walkthrough</span>
-          </button>
-          <button type="button" class="tour-gallery-trigger open-sblock-gallery-btn" data-gallery="lotus">
-            <span>📷 All 33 Real Photos</span>
-          </button>
-        </div>
-
-        <div class="tour-hud-right">
-          <div class="tour-hud-step" id="tourHudStep">01 / 04 — LOTUS AC SUITES</div>
-          <div class="tour-arrows">
-            <button type="button" class="tour-arrow-btn" id="tourPrevBtn" aria-label="Previous room">‹</button>
-            <button type="button" class="tour-arrow-btn" id="tourNextBtn" aria-label="Next room">›</button>
-          </div>
-        </div>
       </div>
 
       <!-- Bottom Interactive Walkthrough Controls & Progress Rail -->
@@ -608,7 +628,7 @@
           </button>
 
           <button type="button" class="facility-card open-sblock-gallery-btn" data-gallery="lotus" data-photo-idx="3">
-            <img src="assets/lotus-pg/lounge_tv.jpg" alt="Common TV Lounge & Sofas at Lotus PG" />
+            <img src="assets/lotus-pg/lounge_tv.jpg" alt="Common TV Lounge & Sofas at Lotus PG" class="focus-left" />
             <div class="facility-overlay">
               <span class="fac-tag">COMMON AREA • LOTUS PG</span>
               <h4>TV Lounge &amp; Seating</h4>

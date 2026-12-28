@@ -459,7 +459,7 @@ h3, h4 {
 
 .showcase-slide.is-active {
   opacity: 1;
-  transform: scale(1.09);
+  transform: scale(1.04);
   z-index: 1;
 }
 
@@ -676,11 +676,11 @@ h3, h4 {
 }
 
 /* ==========================================================================
-   Cinematic Full-Bleed Architectural Virtual Walkthrough
+   Cinematic Framed 4:3 Architectural Virtual Walkthrough (Desktop + Mobile)
    ========================================================================== */
 .tour-track {
   position: relative;
-  height: 360vh;
+  height: 320vh;
   background: var(--bg-obsidian);
   border-top: 1px solid var(--border-gold);
   border-bottom: 1px solid var(--border-gold);
@@ -697,7 +697,8 @@ h3, h4 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 84px 0 20px;
+  gap: 14px;
+  padding: 86px 0 20px;
   background: var(--bg-obsidian);
 }
 
@@ -845,15 +846,17 @@ h3, h4 {
   color: #081024;
 }
 
-/* Full-Bleed Architectural Stage */
+/* Framed Architectural Stage (Clean 2-Col on Desktop, 4:3 Stacked on Mobile) */
 .tour-viewport {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(1240px, 92%);
+  margin: 0 auto;
+  z-index: 4;
+  border-radius: 24px;
   overflow: hidden;
-  background: var(--bg-obsidian);
+  background: transparent;
 }
 
 .walk-portal {
@@ -861,6 +864,15 @@ h3, h4 {
   inset: 0;
   width: 100%;
   height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: stretch;
+  padding: 16px;
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(12, 22, 48, 0.97), rgba(5, 9, 20, 0.99));
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
   will-change: opacity, clip-path;
   pointer-events: none;
 }
@@ -870,18 +882,21 @@ h3, h4 {
 }
 
 .portal-frame {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
   height: 100%;
+  min-height: 0;
+  border-radius: 16px;
+  border: 1px solid var(--border-gold);
   overflow: hidden;
-  will-change: transform;
+  background: #040711;
 }
 
 .portal-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   will-change: transform;
   transform-origin: center center;
 }
@@ -890,9 +905,7 @@ h3, h4 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(5, 9, 20, 0.62) 0%, rgba(5, 9, 20, 0.08) 28%, rgba(5, 9, 20, 0.14) 58%, rgba(4, 8, 20, 0.88) 100%),
-    radial-gradient(ellipse at 25% 85%, rgba(5, 9, 20, 0.68) 0%, transparent 56%);
+  background: radial-gradient(circle at center, transparent 62%, rgba(5, 9, 20, 0.28) 100%);
 }
 
 /* Glowing Champagne-Gold Architectural Curtain Seam */
@@ -1021,6 +1034,11 @@ h3, h4 {
   right: 0;
 }
 
+.tour-pin.pin-flip-down .pin-card {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
 .tour-pin:hover .pin-card,
 .tour-pin:focus-visible .pin-card,
 .tour-pin.is-open .pin-card {
@@ -1041,21 +1059,24 @@ h3, h4 {
   color: #d6deed;
 }
 
-/* Editorial Room Caption Card (High Contrast & Crisp Transitions) */
+/* Editorial Room Dossier Panel (Clean Side Panel Beside Photo — Zero Overlap) */
 .portal-info {
-  position: absolute;
-  left: max(4%, calc((100% - 1240px) / 2));
-  bottom: 108px;
-  max-width: 530px;
+  position: relative;
+  left: auto;
+  bottom: auto;
+  max-width: none;
+  height: 100%;
   z-index: 8;
-  padding: 20px 24px;
-  border-radius: 20px;
-  background: rgba(5, 9, 20, 0.78);
-  border: 1px solid rgba(224, 180, 92, 0.42);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
-  pointer-events: none;
-  will-change: opacity, transform;
+  padding: 28px 26px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 85% 15%, rgba(224, 180, 92, 0.11), rgba(7, 13, 30, 0.9) 65%);
+  border: 1px solid rgba(224, 180, 92, 0.28);
+  box-shadow: inset 0 1px 0 rgba(243, 210, 131, 0.14);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: auto;
 }
 
 .portal-tag {
@@ -1065,19 +1086,37 @@ h3, h4 {
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--gold-bright);
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .portal-info h2 {
-  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+  line-height: 1.18;
   color: var(--ivory);
-  margin-bottom: 6px;
+  margin-bottom: 0;
 }
 
 .portal-info p {
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: #e0e7f5;
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: #d8e0ef;
+}
+
+.portal-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.portal-specs span {
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(224, 180, 92, 0.1);
+  border: 1px solid rgba(224, 180, 92, 0.28);
+  color: var(--gold-pale);
 }
 
 /* Bottom HUD Controls */
@@ -1235,7 +1274,7 @@ h3, h4 {
 
 .branch-3d-slot {
   perspective: 1400px;
-  height: 430px;
+  height: 458px;
 }
 
 .branch-3d-slot.hidden-card {
@@ -1288,7 +1327,7 @@ h3, h4 {
 
 .branch-photo-head {
   position: relative;
-  height: 152px;
+  height: 178px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-gold);
@@ -1303,7 +1342,7 @@ h3, h4 {
 }
 
 .branch-photo-head img.focus-mid {
-  object-position: center 62%;
+  object-position: center 30%;
 }
 
 .branch-crest-head {
@@ -1524,7 +1563,7 @@ h3, h4 {
 
 .room-photo-box {
   position: relative;
-  height: 175px;
+  height: 196px;
   overflow: hidden;
 }
 
@@ -1536,7 +1575,7 @@ h3, h4 {
 }
 
 .room-photo-box img.focus-mid {
-  object-position: center 42%;
+  object-position: center 12%;
 }
 
 .room-card:hover .room-photo-box img {
@@ -1740,6 +1779,10 @@ h3, h4 {
   height: 100%;
   object-fit: cover;
   transition: transform 0.65s var(--ease-royal);
+}
+
+.facility-card img.focus-left {
+  object-position: 14% center;
 }
 
 .facility-card:hover img {
@@ -2232,6 +2275,15 @@ h3, h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .walk-portal {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+    gap: 16px;
+  }
+
+  .portal-info {
+    padding: 20px;
+  }
+
   .sblock-verified-banner {
     flex-direction: column;
     align-items: flex-start;
@@ -2321,8 +2373,20 @@ h3, h4 {
     display: flex;
   }
 
+  .navbar {
+    padding: 10px 0;
+  }
+
+  .section {
+    padding: 58px 0;
+  }
+
+  .section-head {
+    margin: 0 auto 32px;
+  }
+
   .hero {
-    padding: 96px 0 60px;
+    padding: 86px 0 46px;
   }
 
   .royal-eyebrow {
@@ -2338,6 +2402,7 @@ h3, h4 {
   .hero-cta {
     flex-direction: column;
     width: 100%;
+    margin-bottom: 24px;
   }
 
   .hero-cta .btn {
@@ -2348,13 +2413,32 @@ h3, h4 {
   .royal-metrics {
     width: 100%;
     max-width: 100%;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .metric-sep {
+    display: none;
+  }
+
+  .metric-box {
+    padding: 0 6px;
+  }
+
+  .metric-box:not(:first-child) {
+    border-left: 1px solid var(--border-gold);
   }
 
   .metric-val {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
+  }
+
+  .metric-lbl {
+    font-size: 0.68rem;
+    line-height: 1.25;
   }
 
   .showcase-frame {
@@ -2362,12 +2446,17 @@ h3, h4 {
   }
 
   .showcase-media {
-    height: 265px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .showcase-slide.is-active {
+    transform: none;
   }
 
   .showcase-crest-badge {
-    width: 56px;
-    height: 56px;
+    width: 52px;
+    height: 52px;
     top: 12px;
     left: 12px;
     border-radius: 12px;
@@ -2387,15 +2476,25 @@ h3, h4 {
   }
 
   .tour-track {
-    height: 230vh;
+    height: 240vh;
   }
 
   .tour-sticky {
-    padding: 76px 0 14px;
+    padding: 68px 0 12px;
+    gap: 10px;
+    justify-content: space-between;
   }
 
   .tour-hud-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .tour-hud-left,
+  .tour-hud-right {
     justify-content: space-between;
+    width: 100%;
     gap: 8px;
   }
 
@@ -2404,14 +2503,37 @@ h3, h4 {
   }
 
   .tour-hud-step {
-    font-size: 0.66rem;
-    padding: 5px 10px;
+    font-size: 0.68rem;
+    padding: 5px 11px;
   }
 
   .tour-autoplay-btn,
   .tour-gallery-trigger {
-    padding: 5px 9px;
-    font-size: 0.66rem;
+    padding: 6px 11px;
+    font-size: 0.68rem;
+  }
+
+  .tour-viewport {
+    width: calc(100% - 28px);
+    margin: 0 auto;
+    border-radius: 18px;
+  }
+
+  .walk-portal {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+    border-radius: 18px;
+    align-content: start;
+  }
+
+  .portal-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 36svh;
+    border-radius: 12px;
   }
 
   .sblock-verified-banner {
@@ -2419,6 +2541,30 @@ h3, h4 {
     align-items: flex-start;
     padding: 18px 16px;
     gap: 14px;
+  }
+
+  .verified-btn-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .verified-btn-group .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 0.78rem;
+  }
+
+  .filter-tabs {
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.78rem;
   }
 
   .gallery-modal {
@@ -2430,6 +2576,20 @@ h3, h4 {
     gap: 10px;
     border-radius: 16px;
     max-height: 92vh;
+  }
+
+  .gallery-top {
+    position: relative;
+    padding-right: 42px;
+  }
+
+  .gallery-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
   }
 
   .gallery-stage {
@@ -2470,26 +2630,42 @@ h3, h4 {
   }
 
   .portal-info {
-    left: 12px;
-    right: 12px;
-    bottom: 84px;
-    max-width: none;
-    padding: 13px 15px;
-    border-radius: 14px;
+    position: static;
+    padding: 12px 14px;
+    border-radius: 12px;
+    gap: 6px;
+    height: auto;
+    justify-content: flex-start;
+  }
+
+  .portal-tag {
+    font-size: 0.64rem;
+    margin-bottom: 0;
   }
 
   .portal-info h2 {
-    font-size: 1.28rem;
+    font-size: 1.18rem;
+    line-height: 1.2;
   }
 
   .portal-info p {
-    font-size: 0.79rem;
-    line-height: 1.4;
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+
+  .portal-specs {
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .portal-specs span {
+    font-size: 0.66rem;
+    padding: 3px 8px;
   }
 
   .tour-hud-bottom {
-    gap: 7px;
-    padding-right: 56px;
+    gap: 6px;
+    padding-right: 54px;
     align-items: stretch;
   }
 
@@ -2537,7 +2713,7 @@ h3, h4 {
     -webkit-backface-visibility: visible;
     backdrop-filter: none;
     background: #0d1631;
-    padding: 18px;
+    padding: 16px;
   }
 
   .branch-face.branch-back {
@@ -2554,15 +2730,19 @@ h3, h4 {
   }
 
   .branch-photo-head {
-    height: 175px;
+    height: 205px;
   }
 
   .branch-title {
     min-height: auto;
   }
 
+  .room-photo-box {
+    height: 225px;
+  }
+
   .facility-card {
-    height: 215px;
+    height: 220px;
   }
 
   .branches-grid,
@@ -2574,12 +2754,23 @@ h3, h4 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .branches-grid,
+  .rooms-grid,
+  .facilities-grid {
+    gap: 18px;
+  }
+
   .priv-hero {
     grid-column: span 1;
   }
 
   .concierge-shell {
-    padding: 26px 20px;
+    padding: 24px 18px;
+    gap: 24px;
+  }
+
+  .footer {
+    padding: 46px 0 74px;
   }
 
   .floating-wa {

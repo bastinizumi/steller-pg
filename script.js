@@ -834,12 +834,12 @@ function initWalkthrough3DTour() {
         opacity = isMobile ? 1 - wipe : (wipe >= 0.995 ? 0 : 1);
         zIndex = 6;
         clipRightPct = wipe * 100;
-        imgScale = 1.06 + frac * 0.14 + ambientBreath;
+        imgScale = 1.0 + frac * 0.045 + Math.max(0, ambientBreath * 0.5);
       } else if (idx === seg + 1) {
         opacity = 1;
         zIndex = 4;
         clipRightPct = 0;
-        imgScale = 1.04 + wipe * 0.04 + ambientBreath;
+        imgScale = 1.0 + wipe * 0.02 + Math.max(0, ambientBreath * 0.5);
       }
 
       portal.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible';
@@ -847,30 +847,25 @@ function initWalkthrough3DTour() {
       portal.style.zIndex = String(zIndex);
       portal.classList.toggle('is-active', idx === activeIndex);
 
+      if (isMobile) {
+        portal.style.clipPath = 'none';
+      } else {
+        portal.style.clipPath = clipRightPct > 0.05 ? `inset(0 ${clipRightPct.toFixed(2)}% 0 0)` : 'none';
+      }
+
       if (frame && img) {
-        if (isMobile) {
-          frame.style.clipPath = 'none';
-          frame.style.transform = 'none';
-          img.style.transform = opacity > 0.01 ? `scale(${imgScale.toFixed(3)})` : 'none';
+        frame.style.clipPath = 'none';
+        frame.style.transform = 'none';
+        if (isMobile || prefersReduced || opacity <= 0.01) {
+          img.style.transform = 'none';
         } else {
-          frame.style.clipPath = clipRightPct > 0.05 ? `inset(0 ${clipRightPct.toFixed(2)}% 0 0)` : 'none';
-          if (opacity > 0.01 && !prefersReduced) {
-            const tilt = lookX * 1.3;
-            const rx = -lookY * 0.9;
-            frame.style.transform = `perspective(1400px) rotateY(${tilt.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
-            img.style.transform = `scale(${imgScale.toFixed(3)}) translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0)`;
-          }
+          img.style.transform = `scale(${imgScale.toFixed(3)}) translate3d(${(panX * 0.45).toFixed(1)}px, ${(panY * 0.45).toFixed(1)}px, 0)`;
         }
       }
 
-      // High-contrast crisp editorial card (stays 100% solid inside room view, glides cleanly out right before wipe)
       if (info) {
-        const dInfo = Math.abs(u - idx);
-        const infoOp = idx === activeIndex && dInfo < 0.35
-          ? Math.min(1, Math.max(0, (0.35 - dInfo) / 0.07))
-          : 0;
-        info.style.opacity = infoOp.toFixed(3);
-        info.style.transform = `translate3d(0, ${((1 - infoOp) * 14).toFixed(1)}px, 0)`;
+        info.style.opacity = '1';
+        info.style.transform = 'none';
       }
     });
 
