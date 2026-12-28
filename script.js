@@ -244,14 +244,34 @@ const GALLERIES = {
         caption: 'Close-up of clean quilted Metroflex mattress & solid wooden headboard provided with each cot.'
       },
       {
+        src: 'assets/r-block/room_balcony.jpg',
+        label: 'Private Room Balcony & Ventilation Screen',
+        caption: 'Open room balcony doorway with toughened glass railing, marble flooring & airflow jaali screen.'
+      },
+      {
         src: 'assets/r-block/pastel_wardrobes.jpg',
         label: 'Lockable Pastel Steel Wardrobes',
         caption: 'Full-height individual steel cupboards in pastel blue & pink with key locks for every resident.'
       },
       {
+        src: 'assets/r-block/twin_blue_lockers.jpg',
+        label: 'Numbered Individual Sky-Blue Lockers',
+        caption: 'Dedicated key-locked steel cupboards numbered per resident beside sturdy room doors.'
+      },
+      {
         src: 'assets/r-block/whirlpool_fridge.jpg',
         label: 'Common Whirlpool Refrigerator on Corridor',
         caption: 'Shared double-door Whirlpool fridge placed on bright granite landing outside rooms.'
+      },
+      {
+        src: 'assets/r-block/corridor_3rd_floor.jpg',
+        label: 'Bright Granite Floor Hallway (3rd Floor)',
+        caption: 'Clean multi-storey granite corridor with numbered room doors, LED ceiling lights & sliding windows.'
+      },
+      {
+        src: 'assets/r-block/corridor_eb_meters.jpg',
+        label: 'Daylight Corridor & Individual EB Sub-Meters',
+        caption: 'Cross-ventilated hallway with grilled end window and separate sub-meter board for transparent EB billing.'
       },
       {
         src: 'assets/r-block/balcony_washer.jpg',
@@ -357,13 +377,13 @@ const BRANCHES = [
     image: 'assets/r-block/entrance_porch.jpg',
     imageClass: 'focus-center',
     hasRealPhotos: true,
-    photoCount: 12,
+    photoCount: 16,
     formValue: "Stellar Women's PG, R-Block (Sholinganallur)",
-    landmark: 'Near ELCOT • Fridge, Washer & Geyser',
+    landmark: 'Near ELCOT • Balcony, Fridge & Washer',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: '✓ 12 Real Photos',
+    since: '✓ 16 Real Photos',
     mapUrl: ''
   },
   {
@@ -1260,7 +1280,7 @@ function initSBlockGalleryModal() {
       .map(
         (p, i) => `
         <button type="button" class="gallery-thumb${i === 0 ? ' active' : ''}" data-idx="${i}" aria-label="View ${p.label}">
-          <img src="${p.src}" alt="${p.label}" loading="lazy" />
+          <img src="${p.src}" alt="${p.label}" />
         </button>
       `
       )
