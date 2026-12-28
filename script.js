@@ -479,7 +479,7 @@ function renderBranches() {
 
             <div class="branch-actions">
               <button type="button" class="flip-btn" aria-label="Flip details for ${branch.name}">
-                <span>✦ Block Specs</span>
+                <span>✦ Block Info</span>
               </button>
               ${primaryAction}
             </div>

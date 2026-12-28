@@ -112,6 +112,7 @@ h3, h4 {
 }
 
 .gold-foil {
+  font-style: italic;
   background: linear-gradient(115deg, var(--gold-deep) 0%, var(--gold-bright) 38%, #fff6d9 52%, var(--gold) 78%, var(--gold-deep) 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
@@ -656,11 +657,11 @@ h3, h4 {
 
 .section-kicker {
   display: inline-block;
-  font-family: var(--font-crest);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--gold);
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
   margin-bottom: 10px;
 }
 
@@ -739,8 +740,9 @@ h3, h4 {
   background: rgba(5, 9, 20, 0.72);
   border: 1px solid var(--border-gold);
   backdrop-filter: blur(14px);
-  font-family: var(--font-crest);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--gold-bright);
 }
@@ -1081,7 +1083,7 @@ h3, h4 {
 
 .portal-tag {
   display: inline-block;
-  font-family: var(--font-crest);
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
