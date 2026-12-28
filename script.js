@@ -212,7 +212,76 @@ const GALLERIES = {
       {
         src: 'assets/k-block/washroom.jpg',
         label: 'Clean Attached Western Restroom',
-        caption: 'Brand-new hygienic restroom fitted with flush cistern, stainless health faucet & anti-slip flooring.'
+        caption: 'Hygienic attached restroom fitted with flush cistern, stainless health faucet & anti-slip flooring.'
+      }
+    ]
+  },
+  'r-block': {
+    key: 'r-block',
+    tag: "R-BLOCK WOMEN'S PG",
+    title: "Stellar Women's PG — R-Block, Sholinganallur",
+    branchValue: "Stellar Women's PG, R-Block (Sholinganallur)",
+    ctaLabel: 'Book R-Block Visit',
+    photos: [
+      {
+        src: 'assets/r-block/entrance_porch.jpg',
+        label: 'Entrance Foyer, Ramp & Security Gate',
+        caption: 'Well-lit covered entry compound with checkered tiles, steps, ramp & designer steel gate.'
+      },
+      {
+        src: 'assets/r-block/marble_room_lockers.jpg',
+        label: 'Spacious Marble-Floored Room & Window',
+        caption: 'Bright bedroom featuring UPVC grilled security window, tube lighting & personal pastel lockers.'
+      },
+      {
+        src: 'assets/r-block/cot_blue_locker.jpg',
+        label: 'Single Cot, Mattress & Personal Steel Locker',
+        caption: 'Walnut-headboard cot with striped Metroflex mattress, individual switchboard & sky-blue locker.'
+      },
+      {
+        src: 'assets/r-block/metroflex_bed.jpg',
+        label: 'Metroflex Cushioned Mattress & Headboard',
+        caption: 'Close-up of clean quilted Metroflex mattress & solid wooden headboard provided with each cot.'
+      },
+      {
+        src: 'assets/r-block/pastel_wardrobes.jpg',
+        label: 'Lockable Pastel Steel Wardrobes',
+        caption: 'Full-height individual steel cupboards in pastel blue & pink with key locks for every resident.'
+      },
+      {
+        src: 'assets/r-block/whirlpool_fridge.jpg',
+        label: 'Common Whirlpool Refrigerator on Corridor',
+        caption: 'Shared double-door Whirlpool fridge placed on bright granite landing outside rooms.'
+      },
+      {
+        src: 'assets/r-block/balcony_washer.jpg',
+        label: 'Balcony Utility & Automatic Washing Machine',
+        caption: 'Top-load automatic washing machine installed on ventilated granite utility corner.'
+      },
+      {
+        src: 'assets/r-block/washer_closeup.jpg',
+        label: 'Digital Top-Load Washing Machine',
+        caption: 'Modern digital automatic washing machine ready for regular resident laundry use.'
+      },
+      {
+        src: 'assets/r-block/washer_bay.jpg',
+        label: 'Dedicated Laundry Corner & Water Supply',
+        caption: 'Clean indoor wash bay with dedicated plumbing taps, drainage & plug point.'
+      },
+      {
+        src: 'assets/r-block/drinking_water_stairs.jpg',
+        label: '20L RO Drinking Water & Granite Stairs',
+        caption: 'Regular 20-litre mineral drinking water dispenser beside clean granite staircases with steel railings.'
+      },
+      {
+        src: 'assets/r-block/geyser_bathroom.jpg',
+        label: 'Attached Bathroom with Crompton Storage Geyser',
+        caption: 'Marble-pattern tiled bathroom fitted with Crompton Versa storage geyser, shower & Western cistern.'
+      },
+      {
+        src: 'assets/r-block/main_gate.jpg',
+        label: 'Laser-Cut Steel Main Gate & Tiled Yard',
+        caption: 'Secured wood-finish & stainless laser-cut compound gate for R-Block Women’s PG.'
       }
     ]
   }
@@ -235,7 +304,7 @@ const BRANCHES = [
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Flagship • ✓ 11 Genuine Photos Live',
+    since: 'Flagship • ✓ 11 Real Photos',
     mapUrl: 'https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw'
   },
   {
@@ -251,11 +320,11 @@ const BRANCHES = [
     hasRealPhotos: true,
     photoCount: 8,
     formValue: "Stellar Living Men's PG, D-Block (Sholinganallur)",
-    landmark: 'Close to ELCOT SEZ • Split AC Suites',
+    landmark: 'Close to ELCOT SEZ • Split AC Rooms',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: '✓ 8 Genuine Photos Live',
+    since: '✓ 8 Real Photos',
     mapUrl: ''
   },
   {
@@ -270,11 +339,11 @@ const BRANCHES = [
     hasRealPhotos: true,
     photoCount: 9,
     formValue: 'Stellar Womens PG, S-Block (Sholinganallur)',
-    landmark: `S-Block Desk: ${SBLOCK_ALT_NUMBER} • Near ELCOT`,
+    landmark: `S-Block Contact: ${SBLOCK_ALT_NUMBER} • Near ELCOT`,
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: '✓ 9 Genuine Photos Live',
+    since: '✓ 9 Real Photos',
     mapUrl: ''
   },
   {
@@ -285,14 +354,16 @@ const BRANCHES = [
     areaLabel: 'Sholinganallur',
     gender: 'womens',
     genderLabel: "Women's PG",
-    image: '',
-    hasRealPhotos: false,
+    image: 'assets/r-block/entrance_porch.jpg',
+    imageClass: 'focus-center',
+    hasRealPhotos: true,
+    photoCount: 12,
     formValue: "Stellar Women's PG, R-Block (Sholinganallur)",
-    landmark: 'Easy Access to Sholinganallur IT Corridor',
+    landmark: 'Near ELCOT • Fridge, Washer & Geyser',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: 'Dedicated Women’s Block',
+    since: '✓ 12 Real Photos',
     mapUrl: ''
   },
   {
@@ -307,11 +378,11 @@ const BRANCHES = [
     hasRealPhotos: true,
     photoCount: 5,
     formValue: "Stellar Living Women's PG, K-Block (Karapakkam)",
-    landmark: 'Karapakkam IT Hubs • Split AC Suites',
+    landmark: 'Karapakkam IT Hubs • Split AC Rooms',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
-    since: '✓ 5 Genuine Photos Live',
+    since: '✓ 5 Real Photos',
     mapUrl: ''
   },
   {

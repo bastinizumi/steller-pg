@@ -1345,6 +1345,10 @@ h3, h4 {
   object-position: center 30%;
 }
 
+.branch-photo-head img.focus-center {
+  object-position: center 48%;
+}
+
 .branch-crest-head {
   display: flex;
   align-items: center;
@@ -1783,6 +1787,14 @@ h3, h4 {
 
 .facility-card img.focus-left {
   object-position: 14% center;
+}
+
+.facility-card img.focus-center {
+  object-position: center 46%;
+}
+
+.facility-card img.focus-geyser {
+  object-position: center 24%;
 }
 
 .facility-card:hover img {
@@ -2327,6 +2339,15 @@ h3, h4 {
     gap: 8px;
   }
 
+  .brand {
+    min-width: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
   .brand-crest {
     width: 36px;
     height: 36px;
@@ -2341,6 +2362,8 @@ h3, h4 {
     font-size: 0.5rem;
     letter-spacing: 0.06em;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .nav-links {
@@ -2555,6 +2578,10 @@ h3, h4 {
     justify-content: center;
     padding: 9px 10px;
     font-size: 0.78rem;
+  }
+
+  .verified-btn-group .btn:last-child {
+    grid-column: 1 / -1;
   }
 
   .filter-tabs {
