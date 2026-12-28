@@ -1,14 +1,13 @@
 /* ==========================================================================
-   STELLAR LIVING — Royal WebGL 3D Walkthrough & Real-Life Scroll Engine
+   STELLAR LIVING — Interactive Showcase & Real-Life Scroll Engine
    Official Contact / WhatsApp: +91 90940 86085
-   Client-provided Google Maps links (match 1-to-1 per block once confirmed):
-     1. https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw
-     2. https://maps.app.goo.gl/wkJWe5H5qpvEvbKX6?g_st=aw
-     3. https://maps.app.goo.gl/9pwaGgMhQfX4qtRy5?g_st=awb
-     4. https://maps.app.goo.gl/cPpxPVg9HWbVifsX7?g_st=awb
-     5. https://maps.app.goo.gl/5LULCkNUQHDjjDMFA?g_st=awb
-     6. https://maps.app.goo.gl/oDVz5vyNMmhGV6NS8?g_st=awb
-     7. https://maps.app.goo.gl/U9s9hXemFbMLDzeN6?g_st=awb
+   Client-provided Google Maps links matched 1-to-1 via Google Maps Place URLs:
+     1. Lotus Luxury PG:  https://maps.app.goo.gl/9pwaGgMhQfX4qtRy5?g_st=awb
+     2. D-Block Men's PG: https://maps.app.goo.gl/cPpxPVg9HWbVifsX7?g_st=awb
+     3. S-Block Women's:  https://maps.app.goo.gl/U9s9hXemFbMLDzeN6?g_st=awb
+     4. R-Block Women's:  https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw
+     5. K-Block Women's:  https://maps.app.goo.gl/5LULCkNUQHDjjDMFA?g_st=awb
+     6. M-Block Men's PG: https://maps.app.goo.gl/oDVz5vyNMmhGV6NS8?g_st=awb
    ========================================================================== */
 
 const WHATSAPP_NUMBER = '919094086085';
@@ -314,18 +313,19 @@ const BRANCHES = [
     subtitle: '@ Gents Accommodation',
     area: 'sholinganallur',
     areaLabel: 'Sholinganallur',
+    street: 'Village Rd, 11th Cross St',
     gender: 'mens',
     genderLabel: "Men's PG",
     image: 'assets/lotus-pg/exterior.jpg',
     hasRealPhotos: true,
     photoCount: 11,
     formValue: 'Lotus Luxury PG (Sholinganallur - Gents)',
-    landmark: 'Near ELCOT IT Park • Bike Parking & TV Lounge',
+    landmark: '11th Cross St • Bike Parking & TV Lounge',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: 'Flagship • ✓ 11 Real Photos',
-    mapUrl: 'https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw'
+    mapUrl: 'https://maps.app.goo.gl/9pwaGgMhQfX4qtRy5?g_st=awb'
   },
   {
     id: 'd-block',
@@ -333,6 +333,7 @@ const BRANCHES = [
     subtitle: 'D-Block',
     area: 'sholinganallur',
     areaLabel: 'Sholinganallur',
+    street: 'Devaraj Nagar South, 2nd Main Rd',
     gender: 'mens',
     genderLabel: "Men's PG",
     image: 'assets/d-block/ac_pink_suite.jpg',
@@ -340,12 +341,12 @@ const BRANCHES = [
     hasRealPhotos: true,
     photoCount: 8,
     formValue: "Stellar Living Men's PG, D-Block (Sholinganallur)",
-    landmark: 'Close to ELCOT SEZ • Split AC Rooms',
+    landmark: 'Devaraj Nagar South • Split AC Rooms',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: '✓ 8 Real Photos',
-    mapUrl: ''
+    mapUrl: 'https://maps.app.goo.gl/cPpxPVg9HWbVifsX7?g_st=awb'
   },
   {
     id: 's-block',
@@ -353,6 +354,7 @@ const BRANCHES = [
     subtitle: 'S-Block',
     area: 'sholinganallur',
     areaLabel: 'Sholinganallur',
+    street: '24/1, Sholinganallur (Near ELCOT)',
     gender: 'womens',
     genderLabel: "Women's PG",
     image: 'assets/s-block/triple_suite.jpg',
@@ -364,7 +366,7 @@ const BRANCHES = [
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: '✓ 9 Real Photos',
-    mapUrl: ''
+    mapUrl: 'https://maps.app.goo.gl/U9s9hXemFbMLDzeN6?g_st=awb'
   },
   {
     id: 'r-block',
@@ -372,6 +374,7 @@ const BRANCHES = [
     subtitle: 'R-Block',
     area: 'sholinganallur',
     areaLabel: 'Sholinganallur',
+    street: '21, Sarangapani St, Sholinganallur',
     gender: 'womens',
     genderLabel: "Women's PG",
     image: 'assets/r-block/entrance_porch.jpg',
@@ -379,12 +382,12 @@ const BRANCHES = [
     hasRealPhotos: true,
     photoCount: 16,
     formValue: "Stellar Women's PG, R-Block (Sholinganallur)",
-    landmark: 'Near ELCOT • Balcony, Fridge & Washer',
+    landmark: 'Sarangapani St • Balcony, Fridge & Washer',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: '✓ 16 Real Photos',
-    mapUrl: ''
+    mapUrl: 'https://maps.app.goo.gl/LiLYfgjURjb2qTDP9?g_st=aw'
   },
   {
     id: 'k-block',
@@ -392,18 +395,19 @@ const BRANCHES = [
     subtitle: 'K-Block',
     area: 'karapakkam',
     areaLabel: 'Karapakkam',
+    street: '408, Indira Gandhi St, Karapakkam',
     gender: 'womens',
     genderLabel: "Women's PG",
     image: 'assets/k-block/triple_cots.jpg',
     hasRealPhotos: true,
     photoCount: 5,
     formValue: "Stellar Living Women's PG, K-Block (Karapakkam)",
-    landmark: 'Karapakkam IT Hubs • Split AC Rooms',
+    landmark: 'Indira Gandhi St • Split AC Rooms',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: '✓ 5 Real Photos',
-    mapUrl: ''
+    mapUrl: 'https://maps.app.goo.gl/5LULCkNUQHDjjDMFA?g_st=awb'
   },
   {
     id: 'm-block',
@@ -411,17 +415,18 @@ const BRANCHES = [
     subtitle: 'M-Block',
     area: 'karapakkam',
     areaLabel: 'Karapakkam',
+    street: 'Kaliyamman Koil Beach Main Rd',
     gender: 'mens',
     genderLabel: "Men's PG",
     image: '',
     hasRealPhotos: false,
     formValue: "Stellar Living Men's PG, M-Block (Karapakkam)",
-    landmark: 'Minutes from OMR Tech Parks & Universities',
+    landmark: 'Kaliyamman Koil Rd • Near Tech Parks',
     sharing: '1, 2, 3 & 4 Sharing',
     cooling: 'Mostly AC Rooms',
     priceRange: 'From ₹7,500 range',
     since: 'Karapakkam Men’s Wing',
-    mapUrl: ''
+    mapUrl: 'https://maps.app.goo.gl/oDVz5vyNMmhGV6NS8?g_st=awb'
   }
 ];
 
@@ -492,7 +497,7 @@ function renderBranches() {
                 <button type="button" class="flip-btn" aria-label="Flip back">↩ Back</button>
               </div>
               <ul class="back-specs">
-                <li><span>Location</span><strong>${branch.areaLabel}, OMR</strong></li>
+                <li><span>Address</span><strong>${branch.street}</strong></li>
                 <li><span>Wing</span><strong>${branch.genderLabel}</strong></li>
                 <li><span>Occupancy</span><strong>${branch.sharing}</strong></li>
                 <li><span>Cooling</span><strong>${branch.cooling}</strong></li>
