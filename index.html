@@ -37,10 +37,10 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#tour">Inside Look</a>
         <a href="#branches">The 6 Blocks</a>
         <a href="#rooms">Room Tiers</a>
-        <a href="#amenities">Life &amp; Perks</a>
+        <a href="#tour">Inside Look</a>
+        <a href="#amenities">Facilities</a>
         <a href="#contact">Quick Visit</a>
       </nav>
 
@@ -66,23 +66,22 @@
         </div>
 
         <h1 class="hero-title">
-          Live Easy. <span class="gold-foil">Stay Upgraded</span>
-          Near ELCOT &amp; OMR
+          Men’s &amp; Women’s <span class="gold-foil">PG Stays</span>
+          on OMR
         </h1>
 
         <p class="hero-desc">
-          Move-in ready 1 to 4 sharing spaces across <strong>6 Men’s &amp; Women’s PG blocks</strong> in
-          <strong>Sholinganallur &amp; Karapakkam</strong>. Split AC comfort, lockers, washing machines &amp; more
-          starting around <strong>₹7,500/mo — All-Inclusive (EB Extra)</strong>.
+          <strong>6 blocks</strong> in Sholinganallur &amp; Karapakkam (1–4 sharing, AC rooms) near
+          <strong>ELCOT IT Park &amp; Universities</strong>. From <strong>₹7,500/mo — All-Inclusive (EB Extra)</strong>.
         </p>
 
         <div class="hero-cta">
           <a href="#branches" class="btn btn-royal-gold btn-lg">
-            <span>Find Your Block</span>
+            <span>See All 6 Blocks</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
           <a href="#tour" class="btn btn-gold-outline btn-lg">
-            <span>Take Inside Look</span>
+            <span>Tour Photos</span>
           </a>
         </div>
 
@@ -166,236 +165,22 @@
     </div>
   </div>
 
-  <!-- Section: Cinematic Real-Life Virtual Architecture Walkthrough -->
-  <section class="tour-track" id="tour" aria-label="Interactive Real-Life Residence Walkthrough">
-    <div class="tour-sticky">
-      <!-- Subtle Floating Golden Sunbeam / Dust Overlay (Pure Atmospheric Depth, Zero Grids) -->
-      <canvas id="tourCorridorCanvas" class="tour-corridor-canvas" aria-hidden="true"></canvas>
-
-      <!-- Top HUD Bar (Dedicated Header Above Photo Stage — Zero Overlap) -->
-      <div class="tour-hud-top container">
-        <div class="tour-hud-left">
-          <div class="tour-hud-title">
-            <span class="tour-live-dot"></span>
-            <span>INSIDE LOOK • REAL ROOMS</span>
-          </div>
-          <button type="button" class="tour-autoplay-btn" id="tourAutoplayBtn" aria-pressed="false">
-            <span class="play-icon" id="tourPlayIcon">▶</span>
-            <span id="tourAutoplayLabel">Auto Walkthrough</span>
-          </button>
-          <button type="button" class="tour-gallery-trigger open-sblock-gallery-btn" data-gallery="lotus">
-            <span>📷 All 49 Real Photos</span>
-          </button>
-        </div>
-
-        <div class="tour-hud-right">
-          <div class="tour-hud-step" id="tourHudStep">01 / 04 — LOTUS AC SUITES</div>
-          <div class="tour-arrows">
-            <button type="button" class="tour-arrow-btn" id="tourPrevBtn" aria-label="Previous room">‹</button>
-            <button type="button" class="tour-arrow-btn" id="tourNextBtn" aria-label="Next room">›</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Framed 4:3 Architectural Walkthrough Stage (Desktop 2-Col / Mobile Stacked — Zero Blur & Zero Crop) -->
-      <div class="tour-viewport container" id="tourViewport">
-        <!-- Chapter 01: Flagship Lotus Luxury PG — Split AC Suites -->
-        <article class="walk-portal is-active" data-step="0">
-          <div class="portal-frame">
-            <img src="assets/lotus-pg/ac_room.jpg" alt="Lotus Luxury PG Split AC Shared Room" />
-            <div class="portal-vignette"></div>
-
-            <div class="tour-hotspots" aria-label="Lotus PG AC room features">
-              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 76%; top: 22%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Split AC Comfort</span>
-                <span class="pin-card">
-                  <strong>AC Rooms (EB Sub-Metered)</strong>
-                  <span>Onida split air-conditioning at Lotus Luxury PG — close to ELCOT IT Park.</span>
-                </span>
-              </button>
-
-              <button type="button" class="tour-pin pin-flip-left" style="left: 62%; top: 68%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Ventilated Sliding Window</span>
-                <span class="pin-card">
-                  <strong>Natural Light &amp; Cross Ventilation</strong>
-                  <span>Wide sliding glass windows with open compound airflow across rooms.</span>
-                </span>
-              </button>
-            </div>
-          </div>
-          <div class="portal-info">
-            <span class="portal-tag">REAL LOTUS PG PHOTO • CHAPTER 01</span>
-            <h2>Lotus Luxury PG — Split AC Rooms</h2>
-            <p>Gents PG in Sholinganallur (Est. Dec 5, 2014) featuring Split AC rooms, covered bike parking, balcony breeze &amp; common TV hall.</p>
-            <div class="portal-specs">
-              <span>Split AC Comfort</span>
-              <span>Sholinganallur</span>
-              <span>All-Inclusive • EB Extra</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Chapter 02: Lotus Luxury PG — Triple Sharing & Built-in Wardrobes -->
-        <article class="walk-portal" data-step="1">
-          <div class="portal-frame">
-            <img src="assets/lotus-pg/triple_room.jpg" alt="Lotus Luxury PG Triple Sharing & 4-Door Wardrobe" />
-            <div class="portal-vignette"></div>
-
-            <div class="tour-hotspots" aria-label="Lotus PG storage & power">
-              <button type="button" class="tour-pin" style="left: 44%; top: 54%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">4-Door Wardrobes</span>
-                <span class="pin-card">
-                  <strong>Built-In Lockable Storage</strong>
-                  <span>Full-height four-door cupboard built right beside individual single cots.</span>
-                </span>
-              </button>
-
-              <button type="button" class="tour-pin pin-flip-left" style="left: 82%; top: 44%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Power Strip &amp; Fan</span>
-                <span class="pin-card">
-                  <strong>Individual Charging Points</strong>
-                  <span>Multi-socket power strip on the wall plus ceiling fan &amp; daylight window.</span>
-                </span>
-              </button>
-            </div>
-          </div>
-          <div class="portal-info">
-            <span class="portal-tag">REAL LOTUS PG PHOTO • CHAPTER 02</span>
-            <h2>Built-In Wardrobes &amp; Sharing Rooms</h2>
-            <p>Practical 1, 2, 3 &amp; 4-sharing rooms starting around ₹7,500/month — All-Inclusive stay with electricity (EB) billed separately.</p>
-            <div class="portal-specs">
-              <span>4-Door Cupboards</span>
-              <span>1–4 Sharing</span>
-              <span>From ₹7,500 Range</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Chapter 03: S-Block Women's PG Storage & Mirror -->
-        <article class="walk-portal" data-step="2">
-          <div class="portal-frame">
-            <img src="assets/s-block/wardrobes_mirror.jpg" alt="Stellar Womens PG S-Block Lockable Wardrobes and Vanity Mirror" />
-            <div class="portal-vignette"></div>
-
-            <div class="tour-hotspots" aria-label="S-Block storage highlights">
-              <button type="button" class="tour-pin" style="left: 25%; top: 44%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Personal Wardrobes</span>
-                <span class="pin-card">
-                  <strong>Key-Locked Steel Closets</strong>
-                  <span>Each resident in S-Block gets an individual lockable wardrobe plus dressing mirror.</span>
-                </span>
-              </button>
-
-              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 48%; top: 29%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Wall Vanity Mirror</span>
-                <span class="pin-card">
-                  <strong>Dedicated Women’s Building</strong>
-                  <span>Clean tiled corridors with 24/7 CCTV cameras &amp; granite staircases in Sholinganallur.</span>
-                </span>
-              </button>
-            </div>
-          </div>
-          <div class="portal-info">
-            <span class="portal-tag">REAL S-BLOCK PHOTO • CHAPTER 03</span>
-            <h2>S-Block Women's PG — Personal Lockers</h2>
-            <p>Separate women’s building with individual lockable cupboards, central wall mirror &amp; 24/7 CCTV monitoring.</p>
-            <div class="portal-specs">
-              <span>Women's Block</span>
-              <span>24/7 CCTV</span>
-              <span>Individual Keys</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Chapter 04: Karapakkam K-Block — Cot, Locker & AC Wing -->
-        <article class="walk-portal" data-step="3">
-          <div class="portal-frame">
-            <img src="assets/k-block/cot_locker.jpg" alt="Stellar Living Womens PG K-Block Karapakkam Cot and Locker" />
-            <div class="portal-vignette"></div>
-
-            <div class="tour-hotspots" aria-label="K-Block highlights">
-              <button type="button" class="tour-pin pin-flip-down" style="left: 23%; top: 20%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Bedside Switchboard</span>
-                <span class="pin-card">
-                  <strong>Karapakkam K-Block Women’s PG</strong>
-                  <span>Dedicated plug sockets above every bed plus Lloyd Split AC room options.</span>
-                </span>
-              </button>
-
-              <button type="button" class="tour-pin pin-flip-left" style="left: 81%; top: 52%;" aria-expanded="false">
-                <span class="pin-pulse"></span>
-                <span class="pin-dot"></span>
-                <span class="pin-badge">Lockable Wardrobe</span>
-                <span class="pin-card">
-                  <strong>49 Real Photos Across 5 Blocks</strong>
-                  <span>Click “All 49 Real Photos” above to view rooms, balconies, fridges, washing machines &amp; parking across Lotus, D, S, R &amp; K blocks.</span>
-                </span>
-              </button>
-            </div>
-          </div>
-          <div class="portal-info">
-            <span class="portal-tag">REAL K-BLOCK PHOTO • CHAPTER 04</span>
-            <h2>Karapakkam K-Block — Women's Wing</h2>
-            <p>Wooden headboard cots, cushioned mattresses, personal steel lockers &amp; attached bathrooms near Karapakkam IT hubs.</p>
-            <div class="portal-specs">
-              <span>Karapakkam Wing</span>
-              <span>Lloyd Split AC</span>
-              <span>Attached Baths</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Glowing Architectural Wipe Seam & Warm Doorway Light Flare -->
-        <div class="tour-seam-beam" id="tourSeamBeam" aria-hidden="true"></div>
-        <div class="tour-lens-flare" id="tourLensFlare" aria-hidden="true"></div>
-      </div>
-
-      <!-- Bottom Interactive Walkthrough Controls & Progress Rail -->
-      <div class="tour-hud-bottom container">
-        <div class="tour-chapters" id="tourChapters">
-          <button type="button" class="chapter-btn active" data-target="0">01 Lotus AC</button>
-          <button type="button" class="chapter-btn" data-target="1">02 Wardrobes</button>
-          <button type="button" class="chapter-btn" data-target="2">03 S-Block</button>
-          <button type="button" class="chapter-btn" data-target="3">04 K-Block</button>
-        </div>
-        <div class="tour-progress-bar">
-          <div class="tour-progress-fill" id="tourProgressFill"></div>
-        </div>
-        <span class="tour-disclaimer">49 unedited photos across Lotus (11), D-Block (8), S-Block (9), R-Block (16) &amp; K-Block (5)</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section: 6 PG Blocks -->
+  <!-- Section 1: 6 PG Blocks Immediately Clear Below Hero -->
   <section class="section" id="branches">
     <div class="container">
       <div class="section-head scroll-rise">
-        <span class="section-kicker">SIX OMR ADDRESSES</span>
-        <h2 class="section-title">Pick Your <span class="gold-foil">Next Stay</span></h2>
+        <span class="section-kicker">6 OMR LOCATIONS</span>
+        <h2 class="section-title">Choose Your <span class="gold-foil">PG Block</span></h2>
         <p class="section-subtitle">
-          Dedicated Gents &amp; Ladies wings across Sholinganallur and Karapakkam. Unfiltered on-site photos for <strong>Lotus PG</strong>, <strong>D-Block</strong>, <strong>S-Block</strong>, <strong>R-Block</strong> &amp; <strong>K-Block</strong> are live right here.
+          4 blocks in Sholinganallur · 2 in Karapakkam · Near ELCOT &amp; Universities.
         </p>
       </div>
 
       <div class="sblock-verified-banner scroll-rise">
         <div>
-          <span class="verified-pill">✓ 49 REAL ON-SITE PHOTOS LIVE</span>
-          <h3>Lotus PG (11), D-Block (8), S-Block (9), R-Block (16) &amp; K-Block (5)</h3>
-          <p>Check actual rooms, balconies, Split AC units, washing machines, refrigerators, steel wardrobes, RO water cans, geyser bathrooms &amp; parking.</p>
+          <span class="verified-pill">✓ 49 REAL PHOTOS LIVE</span>
+          <h3>Inspect All 5 Photographed Blocks</h3>
+          <p>Rooms, Split AC, washers, Whirlpool fridge, wardrobes, RO water &amp; parking.</p>
         </div>
         <div class="verified-btn-group">
           <button type="button" class="btn btn-royal-gold btn-md open-sblock-gallery-btn" data-gallery="lotus">
@@ -428,14 +213,14 @@
     </div>
   </section>
 
-  <!-- Section: Room Sharing Options -->
+  <!-- Section 2: Concise Room Sharing Options -->
   <section class="section section-velvet" id="rooms">
     <div class="container">
       <div class="section-head scroll-rise">
-        <span class="section-kicker">PICK YOUR SPACE</span>
-        <h2 class="section-title">Flexible Sharing, <span class="gold-foil">Split AC Comfort</span></h2>
+        <span class="section-kicker">ROOM TIERS</span>
+        <h2 class="section-title">1, 2, 3 &amp; 4 Sharing <span class="gold-foil">AC Rooms</span></h2>
         <p class="section-subtitle">
-          Starting around <strong>₹7,500/month</strong> — <strong>All-Inclusive</strong> stay with only individual electricity (<strong>EB</strong>) billed extra.
+          Starting around <strong>₹7,500/mo</strong> • All-Inclusive stay (EB billed extra).
         </p>
       </div>
 
@@ -449,11 +234,11 @@
           </div>
           <div class="room-body">
             <h3>Solo Room (1-Share)</h3>
-            <p>Your own private space with solid wooden cot, clean mattress &amp; bedside socket.</p>
+            <p>Private cot, mattress, locker &amp; bedside socket.</p>
             <ul class="room-list">
               <li>AC &amp; Non-AC Options</li>
-              <li>Lockable Wardrobe &amp; Power Point</li>
-              <li>All-Inclusive (EB Additional)</li>
+              <li>Lockable Wardrobe</li>
+              <li>All-Inclusive (EB Extra)</li>
             </ul>
             <div class="room-foot">
               <div>
@@ -470,15 +255,15 @@
           <div class="gold-sheen"></div>
           <div class="room-photo-box">
             <img src="assets/lotus-pg/ac_room.jpg" alt="Lotus Luxury PG Split AC Twin Sharing Room" />
-            <span class="room-badge gold">2-Share AC • Popular Pick</span>
+            <span class="room-badge gold">2-Share AC • Popular</span>
           </div>
           <div class="room-body">
             <h3>Duo Suite (2-Share)</h3>
-            <p>Balanced two-bed layout with personal lockable closets &amp; clean tiled flooring.</p>
+            <p>Two cots, personal lockers &amp; Split AC option.</p>
             <ul class="room-list">
               <li>Mostly Split AC Rooms</li>
-              <li>Individual Cupboard &amp; Cot</li>
-              <li>All-Inclusive (EB Additional)</li>
+              <li>Separate Cupboards</li>
+              <li>All-Inclusive (EB Extra)</li>
             </ul>
             <div class="room-foot">
               <div>
@@ -495,15 +280,15 @@
           <div class="gold-sheen"></div>
           <div class="room-photo-box">
             <img src="assets/k-block/triple_cots.jpg" alt="Triple Sharing Room — K-Block Karapakkam" />
-            <span class="room-badge">3-Share • K-Block Photo</span>
+            <span class="room-badge">3-Share • K-Block</span>
           </div>
           <div class="room-body">
             <h3>Triple Share (3-Share)</h3>
-            <p>Roomy three-cot setup with bright lighting, natural airflow &amp; personal charging sockets.</p>
+            <p>Spacious 3-cot room close to ELCOT IT Park.</p>
             <ul class="room-list">
               <li>AC &amp; Non-AC Available</li>
-              <li>Near ELCOT &amp; Universities</li>
-              <li>All-Inclusive (EB Additional)</li>
+              <li>Individual Plug Points</li>
+              <li>All-Inclusive (EB Extra)</li>
             </ul>
             <div class="room-foot">
               <div>
@@ -520,15 +305,15 @@
           <div class="gold-sheen"></div>
           <div class="room-photo-box">
             <img src="assets/lotus-pg/triple_room.jpg" alt="Lotus Luxury PG Built-In Wardrobes & Beds" />
-            <span class="room-badge">4-Share • Smart Value</span>
+            <span class="room-badge">4-Share • Value</span>
           </div>
           <div class="room-body">
             <h3>Squad Share (4-Share)</h3>
-            <p>Budget-smart sharing option near ELCOT IT Park without cutting daily comfort.</p>
+            <p>Budget-friendly 4-sharing near OMR offices &amp; campuses.</p>
             <ul class="room-list">
               <li>AC &amp; Non-AC Options</li>
-              <li>Individual Cot &amp; Locker</li>
-              <li>All-Inclusive (EB Additional)</li>
+              <li>Personal Cot &amp; Locker</li>
+              <li>All-Inclusive (EB Extra)</li>
             </ul>
             <div class="room-foot">
               <div>
@@ -543,14 +328,228 @@
     </div>
   </section>
 
-  <!-- Section: Life, Perks & Real Facilities -->
+  <!-- Section 3: Compact Interactive Inside Photo Tour -->
+  <section class="tour-track" id="tour" aria-label="Interactive Real-Life Residence Walkthrough">
+    <div class="tour-sticky">
+      <!-- Subtle Floating Golden Sunbeam / Dust Overlay (Pure Atmospheric Depth, Zero Grids) -->
+      <canvas id="tourCorridorCanvas" class="tour-corridor-canvas" aria-hidden="true"></canvas>
+
+      <!-- Top HUD Bar (Dedicated Header Above Photo Stage — Zero Overlap) -->
+      <div class="tour-hud-top container">
+        <div class="tour-hud-left">
+          <div class="tour-hud-title">
+            <span class="tour-live-dot"></span>
+            <span>INSIDE LOOK • REAL ROOMS</span>
+          </div>
+          <button type="button" class="tour-autoplay-btn" id="tourAutoplayBtn" aria-pressed="false">
+            <span class="play-icon" id="tourPlayIcon">▶</span>
+            <span id="tourAutoplayLabel">Auto Walkthrough</span>
+          </button>
+          <button type="button" class="tour-gallery-trigger open-sblock-gallery-btn" data-gallery="lotus">
+            <span>📷 All 49 Real Photos</span>
+          </button>
+        </div>
+
+        <div class="tour-hud-right">
+          <div class="tour-hud-step" id="tourHudStep">01 / 04 — LOTUS AC SUITES</div>
+          <div class="tour-arrows">
+            <button type="button" class="tour-arrow-btn" id="tourPrevBtn" aria-label="Previous room">‹</button>
+            <button type="button" class="tour-arrow-btn" id="tourNextBtn" aria-label="Next room">›</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Framed 4:3 Walkthrough Stage -->
+      <div class="tour-viewport container" id="tourViewport">
+        <!-- Chapter 01 -->
+        <article class="walk-portal is-active" data-step="0">
+          <div class="portal-frame">
+            <img src="assets/lotus-pg/ac_room.jpg" alt="Lotus Luxury PG Split AC Shared Room" />
+            <div class="portal-vignette"></div>
+
+            <div class="tour-hotspots" aria-label="Lotus PG AC room features">
+              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 76%; top: 22%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Split AC Comfort</span>
+                <span class="pin-card">
+                  <strong>Onida Split AC</strong>
+                  <span>Metered cooling in Gents suites near ELCOT.</span>
+                </span>
+              </button>
+
+              <button type="button" class="tour-pin pin-flip-left" style="left: 62%; top: 68%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Sliding Window</span>
+                <span class="pin-card">
+                  <strong>Bright Airflow</strong>
+                  <span>Wide glass windows &amp; compound ventilation.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="portal-info">
+            <span class="portal-tag">LOTUS PG • CHAPTER 01</span>
+            <h2>Lotus PG — Split AC Rooms</h2>
+            <p>Gents PG in Sholinganallur (Est. Dec 2014) with Split AC, bike parking &amp; TV lounge.</p>
+            <div class="portal-specs">
+              <span>Split AC</span>
+              <span>Sholinganallur</span>
+              <span>EB Extra</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 02 -->
+        <article class="walk-portal" data-step="1">
+          <div class="portal-frame">
+            <img src="assets/lotus-pg/triple_room.jpg" alt="Lotus Luxury PG Triple Sharing & 4-Door Wardrobe" />
+            <div class="portal-vignette"></div>
+
+            <div class="tour-hotspots" aria-label="Lotus PG storage & power">
+              <button type="button" class="tour-pin" style="left: 44%; top: 54%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">4-Door Wardrobes</span>
+                <span class="pin-card">
+                  <strong>Lockable Cupboards</strong>
+                  <span>Full-height 4-door wardrobe beside cots.</span>
+                </span>
+              </button>
+
+              <button type="button" class="tour-pin pin-flip-left" style="left: 82%; top: 44%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Sockets &amp; Fan</span>
+                <span class="pin-card">
+                  <strong>Charging Points</strong>
+                  <span>Dedicated wall sockets beside every bed.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="portal-info">
+            <span class="portal-tag">LOTUS PG • CHAPTER 02</span>
+            <h2>4-Door Storage &amp; Group Suites</h2>
+            <p>Clean 1–4 sharing stays from ₹7,500/mo — All-Inclusive rent, only EB additional.</p>
+            <div class="portal-specs">
+              <span>4-Door Lockers</span>
+              <span>1–4 Sharing</span>
+              <span>~₹7.5K Range</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 03 -->
+        <article class="walk-portal" data-step="2">
+          <div class="portal-frame">
+            <img src="assets/s-block/wardrobes_mirror.jpg" alt="Stellar Womens PG S-Block Lockable Wardrobes and Vanity Mirror" />
+            <div class="portal-vignette"></div>
+
+            <div class="tour-hotspots" aria-label="S-Block storage highlights">
+              <button type="button" class="tour-pin" style="left: 25%; top: 44%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Personal Wardrobes</span>
+                <span class="pin-card">
+                  <strong>Key-Locked Steel Closets</strong>
+                  <span>Individual steel cupboard for each guest.</span>
+                </span>
+              </button>
+
+              <button type="button" class="tour-pin pin-flip-left pin-flip-down" style="left: 48%; top: 29%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Wall Vanity Mirror</span>
+                <span class="pin-card">
+                  <strong>Women’s Block Security</strong>
+                  <span>Clean corridors with 24/7 CCTV surveillance.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="portal-info">
+            <span class="portal-tag">S-BLOCK • CHAPTER 03</span>
+            <h2>S-Block Ladies Wing — Private Lockers</h2>
+            <p>Dedicated Women’s building in Sholinganallur with steel closets, mirror &amp; CCTV.</p>
+            <div class="portal-specs">
+              <span>Women's Block</span>
+              <span>24/7 CCTV</span>
+              <span>Personal Keys</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 04 -->
+        <article class="walk-portal" data-step="3">
+          <div class="portal-frame">
+            <img src="assets/k-block/cot_locker.jpg" alt="Stellar Living Womens PG K-Block Karapakkam Cot and Locker" />
+            <div class="portal-vignette"></div>
+
+            <div class="tour-hotspots" aria-label="K-Block highlights">
+              <button type="button" class="tour-pin pin-flip-down" style="left: 23%; top: 20%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Bedside Switchboard</span>
+                <span class="pin-card">
+                  <strong>Karapakkam K-Block</strong>
+                  <span>Plugs above every bed + Lloyd Split AC.</span>
+                </span>
+              </button>
+
+              <button type="button" class="tour-pin pin-flip-left" style="left: 81%; top: 52%;" aria-expanded="false">
+                <span class="pin-pulse"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-badge">Lockable Wardrobe</span>
+                <span class="pin-card">
+                  <strong>49 Real Photos Live</strong>
+                  <span>Tap “All 49 Real Photos” above to browse all 5 blocks.</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <div class="portal-info">
+            <span class="portal-tag">K-BLOCK • CHAPTER 04</span>
+            <h2>Karapakkam K-Block — Fresh Wing</h2>
+            <p>Walnut cots, cushioned mattresses, personal lockers &amp; attached bathrooms near IT hubs.</p>
+            <div class="portal-specs">
+              <span>Karapakkam</span>
+              <span>Lloyd Split AC</span>
+              <span>Attached Baths</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Glowing Architectural Wipe Seam & Warm Doorway Light Flare -->
+        <div class="tour-seam-beam" id="tourSeamBeam" aria-hidden="true"></div>
+        <div class="tour-lens-flare" id="tourLensFlare" aria-hidden="true"></div>
+      </div>
+
+      <!-- Bottom Interactive Walkthrough Controls & Progress Rail -->
+      <div class="tour-hud-bottom container">
+        <div class="tour-chapters" id="tourChapters">
+          <button type="button" class="chapter-btn active" data-target="0">01 Lotus AC</button>
+          <button type="button" class="chapter-btn" data-target="1">02 Wardrobes</button>
+          <button type="button" class="chapter-btn" data-target="2">03 S-Block</button>
+          <button type="button" class="chapter-btn" data-target="3">04 K-Block</button>
+        </div>
+        <div class="tour-progress-bar">
+          <div class="tour-progress-fill" id="tourProgressFill"></div>
+        </div>
+        <span class="tour-disclaimer">49 unedited photos across Lotus (11), D (8), S (9), R (16) &amp; K (5)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Highlights & Facilities -->
   <section class="section" id="amenities">
     <div class="container">
       <div class="section-head scroll-rise">
-        <span class="section-kicker">WHY STELLAR LIVING</span>
-        <h2 class="section-title">Twelve Years of <span class="gold-foil">Keeping It Real</span></h2>
+        <span class="section-kicker">SINCE DEC 2014</span>
+        <h2 class="section-title">Why <span class="gold-foil">Stellar Living</span></h2>
         <p class="section-subtitle">
-          Built on direct management and straight-up monthly terms for OMR’s tech workforce and students.
+          Direct management and simple monthly terms across 6 OMR blocks.
         </p>
       </div>
 
@@ -558,55 +557,54 @@
         <div class="priv-card priv-hero tilt-card scroll-rise">
           <div class="gold-sheen"></div>
           <span class="priv-tag">EST. DEC 5, 2014</span>
-          <h3>One Flagship Block to 6 OMR Addresses</h3>
+          <h3>1 Flagship Block to 6 OMR Addresses</h3>
           <p>
-            Starting with <strong>Lotus Luxury PG</strong> in December 2014, we’ve expanded into 6 dedicated Men’s &amp; Women’s buildings
-            (Lotus, D, S, R, K &amp; M) — focused on everyday reliability, clean rooms &amp; transparent billing.
+            Started in 2014 with <strong>Lotus Luxury PG</strong> — now 6 blocks across Sholinganallur &amp; Karapakkam with clear, honest billing.
           </p>
           <div class="priv-badges">
-            <span>All-Inclusive Plans</span>
-            <span>EB Charged Extra</span>
-            <span>Mostly AC Rooms</span>
+            <span>All-Inclusive Rent</span>
+            <span>Only EB Extra</span>
+            <span>Mostly AC</span>
           </div>
         </div>
 
         <div class="priv-card tilt-card scroll-rise">
           <div class="gold-sheen"></div>
           <div class="priv-num">01</div>
-          <h3>AC-First Comfort</h3>
-          <p>Air-conditioned 1 to 4 sharing rooms built for Chennai heat, with Non-AC choices too.</p>
+          <h3>Mostly AC Rooms</h3>
+          <p>Split AC &amp; Non-AC across 1 to 4 sharing.</p>
         </div>
 
         <div class="priv-card tilt-card scroll-rise">
           <div class="gold-sheen"></div>
           <div class="priv-num">02</div>
-          <h3>5 Mins to ELCOT SEZ</h3>
-          <p>Cut daily commute stress with direct access to ELCOT IT Park &amp; Sholinganallur junction.</p>
+          <h3>Near ELCOT SEZ</h3>
+          <p>Quick commute to ELCOT IT Park &amp; OMR.</p>
         </div>
 
         <div class="priv-card tilt-card scroll-rise">
           <div class="gold-sheen"></div>
           <div class="priv-num">03</div>
-          <h3>Near Top Campuses</h3>
-          <p>Well-connected blocks close to major OMR engineering colleges and universities.</p>
+          <h3>Near Universities</h3>
+          <p>Easy access to major OMR campuses.</p>
         </div>
 
         <div class="priv-card tilt-card scroll-rise">
           <div class="gold-sheen"></div>
           <div class="priv-num">04</div>
-          <h3>Zero Hidden Costs</h3>
-          <p>All stay essentials included up front — only individual EB meter reading billed separately.</p>
+          <h3>No Hidden Charges</h3>
+          <p>All stay essentials covered; EB metered extra.</p>
         </div>
       </div>
 
-      <!-- On-Site Living Highlights: 9 Clickable Real-Photo Facility Cards -->
+      <!-- On-Site Highlights: 9 Concise Real-Photo Facility Cards -->
       <div class="facilities-wrap scroll-rise" id="facilities">
         <div class="facilities-head">
           <div>
-            <span class="section-kicker">UNFILTERED CAMPUS VIEW</span>
-            <h3>Real Spaces &amp; <span class="gold-foil">Everyday Essentials</span></h3>
+            <span class="section-kicker">ESSENTIALS INCLUDED</span>
+            <h3>Real Rooms &amp; <span class="gold-foil">Facilities</span></h3>
           </div>
-          <span class="facilities-hint">Tap any card to view full-size gallery</span>
+          <span class="facilities-hint">Tap any card for full photos</span>
         </div>
 
         <div class="facilities-grid">
@@ -615,7 +613,7 @@
             <div class="facility-overlay">
               <span class="fac-tag">COOLING • LOTUS / D / K</span>
               <h4>Split AC Rooms</h4>
-              <p>Onida &amp; Lloyd split AC rooms with ventilated windows &amp; individual meters.</p>
+              <p>Onida &amp; Lloyd AC with ventilated windows.</p>
             </div>
           </button>
 
@@ -623,26 +621,26 @@
             <img src="assets/s-block/wardrobes_mirror.jpg" alt="Personal Lockable Wardrobes & Vanity Mirror" />
             <div class="facility-overlay">
               <span class="fac-tag">STORAGE • S-BLOCK / R-BLOCK</span>
-              <h4>Personal Steel Wardrobes</h4>
-              <p>Full-height key-locked cupboards in every room plus dressing mirrors.</p>
+              <h4>Personal Wardrobes</h4>
+              <p>Individual key-locked steel cupboards &amp; mirrors.</p>
             </div>
           </button>
 
           <button type="button" class="facility-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="10">
             <img src="assets/r-block/balcony_washer.jpg" alt="Automatic Top-Load Washing Machine at R-Block" class="focus-center" />
             <div class="facility-overlay">
-              <span class="fac-tag">LAUNDRY • R-BLOCK WOMEN'S</span>
-              <h4>Automatic Washing Machines</h4>
-              <p>Top-load automatic washers set up in tiled utility &amp; balcony laundry bays.</p>
+              <span class="fac-tag">LAUNDRY • R-BLOCK</span>
+              <h4>Washing Machines</h4>
+              <p>Automatic top-load washers on granite bays.</p>
             </div>
           </button>
 
           <button type="button" class="facility-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="7">
             <img src="assets/r-block/whirlpool_fridge.jpg" alt="Shared Whirlpool Refrigerator at R-Block" class="focus-center" />
             <div class="facility-overlay">
-              <span class="fac-tag">APPLIANCES • R-BLOCK WOMEN'S</span>
-              <h4>Common Refrigerator</h4>
-              <p>Shared Whirlpool refrigerator conveniently placed along bright granite landings.</p>
+              <span class="fac-tag">APPLIANCES • R-BLOCK</span>
+              <h4>Common Fridge</h4>
+              <p>Shared Whirlpool fridge on corridor landings.</p>
             </div>
           </button>
 
@@ -650,8 +648,8 @@
             <img src="assets/lotus-pg/lounge_tv.jpg" alt="Common TV Lounge & Sofas at Lotus PG" class="focus-left" />
             <div class="facility-overlay">
               <span class="fac-tag">COMMON AREA • LOTUS PG</span>
-              <h4>TV Lounge &amp; Seating</h4>
-              <p>Shared indoor hall with twin sofas, wall-mounted TV &amp; common basin.</p>
+              <h4>TV Lounge &amp; Sofas</h4>
+              <p>Shared hall with sofas, wall TV &amp; basin.</p>
             </div>
           </button>
 
@@ -659,8 +657,8 @@
             <img src="assets/r-block/geyser_bathroom.jpg" alt="Attached Geyser Bathroom at R-Block" class="focus-geyser" />
             <div class="facility-overlay">
               <span class="fac-tag">BATHROOMS • ALL BLOCKS</span>
-              <h4>Hot Water Geyser Baths</h4>
-              <p>Clean tiled attached restrooms equipped with Crompton storage geysers &amp; mixers.</p>
+              <h4>Geyser Bathrooms</h4>
+              <p>Crompton storage geysers &amp; tiled washrooms.</p>
             </div>
           </button>
 
@@ -668,26 +666,26 @@
             <img src="assets/lotus-pg/bike_parking.jpg" alt="Covered & Open Two-Wheeler Parking Yard" />
             <div class="facility-overlay">
               <span class="fac-tag">PARKING • LOTUS / D-BLOCK</span>
-              <h4>Two-Wheeler Parking &amp; Gates</h4>
-              <p>Gated interlocking-paver compounds with shaded bike parking inside premises.</p>
+              <h4>Two-Wheeler Parking</h4>
+              <p>Gated compound with shaded bike parking.</p>
             </div>
           </button>
 
           <button type="button" class="facility-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="13">
             <img src="assets/r-block/drinking_water_stairs.jpg" alt="RO Drinking Water Cans & Granite Stairs at R-Block" class="focus-center" />
             <div class="facility-overlay">
-              <span class="fac-tag">DRINKING WATER • R-BLOCK</span>
-              <h4>20L Drinking Water &amp; Stairs</h4>
-              <p>Clean RO water can stations along tiled hallways with stainless stair railings.</p>
+              <span class="fac-tag">WATER • R-BLOCK</span>
+              <h4>20L Drinking Water</h4>
+              <p>RO water cans &amp; clean granite staircases.</p>
             </div>
           </button>
 
           <button type="button" class="facility-card open-sblock-gallery-btn" data-gallery="s-block" data-photo-idx="5">
             <img src="assets/s-block/corridor.jpg" alt="Marble Corridors with 24/7 CCTV Surveillance" />
             <div class="facility-overlay">
-              <span class="fac-tag">SECURITY • S-BLOCK / R-BLOCK</span>
-              <h4>CCTV Corridors &amp; Secured Gates</h4>
-              <p>24/7 CCTV corridor cameras and locked steel entry gates across women’s blocks.</p>
+              <span class="fac-tag">SECURITY • WOMEN'S BLOCKS</span>
+              <h4>24/7 CCTV &amp; Gates</h4>
+              <p>Monitored corridors &amp; steel main gates.</p>
             </div>
           </button>
         </div>
@@ -695,15 +693,15 @@
     </div>
   </section>
 
-  <!-- Section: Quick Visit & WhatsApp Connect -->
+  <!-- Section 5: Quick Visit & WhatsApp -->
   <section class="section section-velvet" id="contact">
     <div class="container">
       <div class="concierge-shell scroll-rise">
         <div class="concierge-info">
-          <span class="section-kicker">NO BROKERS • DIRECT DESK</span>
-          <h2 class="section-title">Drop In &amp; <span class="gold-foil">See It Live</span></h2>
+          <span class="section-kicker">DIRECT CONTACT • NO BROKERS</span>
+          <h2 class="section-title">Book a <span class="gold-foil">Quick Visit</span></h2>
           <p>
-            Pick your preferred block and sharing tier. Your request connects directly with our block manager on WhatsApp for live bed vacancy, rent details &amp; Google Maps directions.
+            Choose your block &amp; sharing plan to check live vacancy on WhatsApp.
           </p>
 
           <div class="concierge-contacts">
