@@ -98,7 +98,7 @@ const GALLERIES = {
       {
         src: 'assets/s-block/wardrobes_mirror.jpg',
         label: 'Personal Lockable Wardrobes & Vanity Mirror',
-        caption: 'Dedicated full-height key-locked steel wardrobe for each resident with a central wooden dressing mirror.'
+        caption: 'Dedicated full-height key-locked wooden wardrobe for each resident with a central wooden dressing mirror.'
       },
       {
         src: 'assets/s-block/triple_wardrobes.jpg',
@@ -162,7 +162,7 @@ const GALLERIES = {
       {
         src: 'assets/d-block/single_cot_window.jpg',
         label: 'Brand-New Cot & Sliding Frosted Window',
-        caption: 'Walnut-headboard cot with sealed Metroflex mattress, personal steel locker & sliding frosted glass window.'
+        caption: 'Walnut-headboard cot with sealed Metroflex mattress, personal wooden locker & sliding frosted glass window.'
       },
       {
         src: 'assets/d-block/cot_drapes_view.jpg',
@@ -196,7 +196,7 @@ const GALLERIES = {
       {
         src: 'assets/k-block/cot_locker.jpg',
         label: 'Single Cot + Personal Wardrobe & Sockets',
-        caption: 'Dedicated bed with individual multi-plug switchboard right beside it & dual-tone lockable personal steel wardrobe.'
+        caption: 'Dedicated bed with individual multi-plug switchboard right beside it & dual-tone lockable personal wooden wardrobe.'
       },
       {
         src: 'assets/k-block/ac_window.jpg',
@@ -234,8 +234,8 @@ const GALLERIES = {
       },
       {
         src: 'assets/r-block/cot_blue_locker.jpg',
-        label: 'Single Cot, Mattress & Personal Steel Locker',
-        caption: 'Walnut-headboard cot with striped Metroflex mattress, individual switchboard & sky-blue locker.'
+        label: 'Single Cot, Mattress & Personal Wooden Locker',
+        caption: 'Walnut-headboard cot with striped Metroflex mattress, individual switchboard & sky-blue wooden locker.'
       },
       {
         src: 'assets/r-block/metroflex_bed.jpg',
@@ -249,13 +249,13 @@ const GALLERIES = {
       },
       {
         src: 'assets/r-block/pastel_wardrobes.jpg',
-        label: 'Lockable Pastel Steel Wardrobes',
-        caption: 'Full-height individual steel cupboards in pastel blue & pink with key locks for every resident.'
+        label: 'Lockable Pastel Wooden Wardrobes',
+        caption: 'Full-height individual wooden cupboards in pastel blue & pink with key locks for every resident.'
       },
       {
         src: 'assets/r-block/twin_blue_lockers.jpg',
         label: 'Numbered Individual Sky-Blue Lockers',
-        caption: 'Dedicated key-locked steel cupboards numbered per resident beside sturdy room doors.'
+        caption: 'Dedicated key-locked wooden cupboards numbered per resident beside sturdy room doors.'
       },
       {
         src: 'assets/r-block/whirlpool_fridge.jpg',
