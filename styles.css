@@ -314,11 +314,131 @@ h3, h4 {
 }
 
 /* ==========================================================================
-   Hero Section & Live Architectural Showcase
+   Hero Section & Compact Subpage Header
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 108px 0 60px;
+  padding: 96px 0 46px;
+}
+
+.hero-brief .showcase-media {
+  height: 390px;
+}
+
+.subpage-hero {
+  padding: 100px 0 40px;
+}
+
+.subpage-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subpage-top-bar .section-kicker {
+  margin-bottom: 0;
+}
+
+.subpage-title {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.subpage-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.brief-page2-bar {
+  margin-top: 30px;
+  padding: 18px 24px;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  border: 1px solid var(--border-gold-strong);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brief-bar-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.brief-bar-copy p {
+  font-size: 0.92rem;
+  color: var(--ivory);
+  font-weight: 500;
+}
+
+.footer.footer-slim {
+  padding: 28px 0;
+}
+
+.footer-slim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-slim-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold-strong);
+}
+
+.footer-slim-brand strong {
+  display: block;
+  font-family: var(--font-crest);
+  font-size: 0.92rem;
+  color: var(--ivory);
+  letter-spacing: 0.08em;
+}
+
+.footer-slim-brand span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-slim-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.footer-slim-links a:hover {
+  color: var(--gold-deep);
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--text-dim);
 }
 
 .hero-layout {
@@ -638,7 +758,7 @@ h3, h4 {
    Sections & Headings
    ========================================================================== */
 .section {
-  padding: 74px 0;
+  padding: 58px 0;
   position: relative;
   scroll-margin-top: 82px;
 }
@@ -701,6 +821,37 @@ h3, h4 {
   gap: 14px;
   padding: 86px 0 20px;
   background: #f7f9fc;
+}
+
+.tour-track.tour-compact {
+  height: auto;
+  padding: 36px 0;
+  scroll-margin-top: 84px;
+}
+
+.tour-track.tour-compact .tour-sticky {
+  position: relative;
+  top: auto;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  gap: 14px;
+}
+
+.tour-track.tour-compact .tour-viewport {
+  flex: none;
+  height: 450px;
+}
+
+.tour-track.tour-compact .walk-portal {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+}
+
+.tour-track.tour-compact .walk-portal.is-active {
+  opacity: 1;
+  visibility: visible;
 }
 
 .tour-corridor-canvas {
@@ -1261,7 +1412,7 @@ h3, h4 {
 
 .branch-3d-slot {
   perspective: 1400px;
-  height: 458px;
+  height: 426px;
 }
 
 .branch-3d-slot.hidden-card {
@@ -1313,7 +1464,7 @@ h3, h4 {
 
 .branch-photo-head {
   position: relative;
-  height: 178px;
+  height: 158px;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid rgba(15, 23, 42, 0.1);
@@ -2410,7 +2561,61 @@ h3, h4 {
   }
 
   .hero {
-    padding: 86px 0 46px;
+    padding: 78px 0 34px;
+  }
+
+  .hero-brief .showcase-media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .subpage-hero {
+    padding: 80px 0 28px;
+  }
+
+  .subpage-title {
+    font-size: clamp(1.7rem, 7.2vw, 2.3rem);
+  }
+
+  .brief-page2-bar {
+    padding: 16px;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .brief-page2-bar .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tour-track.tour-compact {
+    padding: 28px 0;
+    scroll-margin-top: 72px;
+  }
+
+  .tour-track.tour-compact .tour-viewport {
+    height: auto;
+  }
+
+  .tour-track.tour-compact .walk-portal {
+    position: relative;
+    inset: auto;
+    height: auto;
+    display: none;
+  }
+
+  .tour-track.tour-compact .walk-portal.is-active {
+    display: grid;
+  }
+
+  .footer.footer-slim {
+    padding: 24px 0 74px;
+  }
+
+  .footer-slim-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .royal-eyebrow {

@@ -672,6 +672,88 @@ function initWalkthrough3DTour() {
     '04 / 04 — K-BLOCK KARAPAKKAM'
   ];
 
+  // Interactive Hotspot Pins toggle (desktop tap/hover + mobile tap)
+  document.querySelectorAll('.tour-pin').forEach((pin) => {
+    pin.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasOpen = pin.classList.contains('is-open');
+      document.querySelectorAll('.tour-pin.is-open').forEach((other) => {
+        other.classList.remove('is-open');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        pin.classList.add('is-open');
+        pin.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.tour-pin.is-open').forEach((pin) => {
+      pin.classList.remove('is-open');
+      pin.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  if (track.classList.contains('tour-compact')) {
+    let cur = 0;
+    let compactAutoTimer = null;
+
+    function setCompactAutoUI(playing) {
+      if (!autoplayBtn) return;
+      autoplayBtn.classList.toggle('is-playing', playing);
+      autoplayBtn.setAttribute('aria-pressed', String(playing));
+      if (playIcon) playIcon.textContent = playing ? '❚❚' : '▶';
+      if (autoplayLabel) autoplayLabel.textContent = playing ? 'Pause Tour' : 'Auto Walkthrough';
+    }
+
+    function stopCompactAuto() {
+      if (compactAutoTimer) {
+        clearInterval(compactAutoTimer);
+        compactAutoTimer = null;
+      }
+      setCompactAutoUI(false);
+    }
+
+    function showCompactChapter(nextIdx) {
+      cur = ((nextIdx % portals.length) + portals.length) % portals.length;
+      portals.forEach((p, idx) => {
+        const active = idx === cur;
+        p.classList.toggle('is-active', active);
+        p.style.visibility = active ? 'visible' : 'hidden';
+        p.style.opacity = active ? '1' : '0';
+        p.style.zIndex = active ? '6' : '1';
+      });
+      chapterBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === cur));
+      if (hudStep) hudStep.textContent = STEP_LABELS[cur];
+      if (progressFill) progressFill.style.width = `${((cur / (portals.length - 1)) * 100).toFixed(1)}%`;
+    }
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopCompactAuto();
+        showCompactChapter(Number(btn.dataset.target));
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { stopCompactAuto(); showCompactChapter(cur - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { stopCompactAuto(); showCompactChapter(cur + 1); });
+
+    if (autoplayBtn) {
+      autoplayBtn.addEventListener('click', () => {
+        if (compactAutoTimer) {
+          stopCompactAuto();
+          return;
+        }
+        setCompactAutoUI(true);
+        compactAutoTimer = setInterval(() => showCompactChapter(cur + 1), 3200);
+      });
+    }
+
+    showCompactChapter(0);
+    return;
+  }
+
   // Subtle Floating Warm Sun-Motes Overlay (Replaces Empty Wireframe Grids)
   let moteRenderer = null;
   let moteScene = null;
@@ -724,34 +806,6 @@ function initWalkthrough3DTour() {
   let lookY = 0;
   let targetLookX = 0;
   let targetLookY = 0;
-
-  // Interactive Hotspot Pins toggle (desktop tap/hover + mobile tap)
-  document.querySelectorAll('.tour-pin').forEach((pin) => {
-    pin.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const wasOpen = pin.classList.contains('is-open');
-      document.querySelectorAll('.tour-pin.is-open').forEach((other) => {
-        other.classList.remove('is-open');
-        other.setAttribute('aria-expanded', 'false');
-      });
-      if (!wasOpen) {
-        pin.classList.add('is-open');
-        pin.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.tour-pin.is-open').forEach((pin) => {
-      pin.classList.remove('is-open');
-      pin.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  window.addEventListener('mousemove', (e) => {
-    targetLookX = (e.clientX / window.innerWidth - 0.5) * 2;
-    targetLookY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
 
   window.addEventListener('resize', () => {
     if (moteRenderer && moteCamera && bokehCanvas) {
@@ -1154,9 +1208,18 @@ function jumpToBooking({ branch, room }) {
   const sharingSelect = document.getElementById('sharingSelect');
   const contact = document.getElementById('contact');
 
+  if (!contact) {
+    const params = new URLSearchParams();
+    if (branch) params.set('branch', branch);
+    if (room) params.set('room', room);
+    const qs = params.toString();
+    window.location.href = `index.html${qs ? `?${qs}` : ''}#contact`;
+    return;
+  }
+
   if (branch && branchSelect) branchSelect.value = branch;
   if (room && sharingSelect) sharingSelect.value = room;
-  if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+  contact.scrollIntoView({ behavior: 'smooth' });
 }
 
 function initBooking() {
@@ -1165,6 +1228,23 @@ function initBooking() {
       jumpToBooking({ room: btn.dataset.room });
     });
   });
+
+  const params = new URLSearchParams(window.location.search);
+  const branchParam = params.get('branch');
+  const roomParam = params.get('room');
+  const branchSelect = document.getElementById('branchSelect');
+  const sharingSelect = document.getElementById('sharingSelect');
+
+  if (branchParam && branchSelect) {
+    if (Array.from(branchSelect.options).some((o) => o.value === branchParam)) {
+      branchSelect.value = branchParam;
+    }
+  }
+  if (roomParam && sharingSelect) {
+    if (Array.from(sharingSelect.options).some((o) => o.value === roomParam)) {
+      sharingSelect.value = roomParam;
+    }
+  }
 
   const form = document.getElementById('bookingForm');
   const status = document.getElementById('formStatus');
