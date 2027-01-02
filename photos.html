@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#080d1a" />
   <title>Photo Archive, Room Tiers &amp; Facilities | STELLAR LIVING OMR</title>
   <meta name="description" content="Explore 49 unedited photos across Stellar Living's OMR PG blocks: 1–4 sharing AC suites, key-locked wooden cupboards, washing machines, fridge, RO water, geysers & CCTV." />
   <link rel="icon" type="image/png" href="assets/stellar_official_logo.png" />
@@ -15,22 +15,35 @@
   <script>
     (function(){
       var t = localStorage.getItem('stellar_theme');
-      if (t && (t === 'alabaster' || t === 'emerald')) document.documentElement.setAttribute('data-theme', t);
-      if (sessionStorage.getItem('stellar_curtain_label')) document.documentElement.classList.add('has-curtain-enter');
+      if (t && (t === 'ivory' || t === 'emerald')) document.documentElement.setAttribute('data-theme', t);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-preloading');
+      }
     })();
   </script>
 </head>
 <body>
   <div class="label-curtain" id="labelCurtain" aria-hidden="true">
+    <div class="curtain-shutter curtain-shutter-left"></div>
+    <div class="curtain-shutter curtain-shutter-right"></div>
     <div class="curtain-inner">
-      <svg class="curtain-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--jewel-accent)"/>
-        <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--jewel-bg)"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="#ffffff"/>
-      </svg>
+      <div class="loader-emblem-stage">
+        <svg class="loader-ring" viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="loader-ring-track" cx="40" cy="40" r="36" />
+          <circle class="loader-ring-progress" id="loaderRingProgress" cx="40" cy="40" r="36" />
+        </svg>
+        <svg class="curtain-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--jewel-accent)"/>
+          <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--jewel-bg)"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="#ffffff"/>
+        </svg>
+      </div>
       <div class="curtain-meta">
-        <span class="curtain-brand">STELLAR LIVING · OMR</span>
-        <div class="curtain-rule"></div>
+        <div class="curtain-brand-row">
+          <span class="curtain-brand">STELLAR LIVING · OMR</span>
+          <span class="loader-percent" id="loaderPercent">00%</span>
+        </div>
+        <div class="curtain-laser"></div>
         <div class="curtain-label-mask">
           <span class="curtain-page-label" id="curtainPageLabel">02 · Photo Archive</span>
         </div>
@@ -81,8 +94,8 @@
       <div class="subpage-top-bar">
         <a href="index.html" class="btn btn-gold-outline btn-sm">← Back to Residences</a>
         <div class="theme-switcher" role="group" aria-label="Select Color Theme">
-          <button type="button" class="theme-chip active" data-theme-set="brand"><span class="theme-swatch swatch-brand"></span><span>Navy &amp; Flame</span></button>
-          <button type="button" class="theme-chip" data-theme-set="alabaster"><span class="theme-swatch swatch-alabaster"></span><span>Ivory</span></button>
+          <button type="button" class="theme-chip active" data-theme-set="brand"><span class="theme-swatch swatch-brand"></span><span>Midnight</span></button>
+          <button type="button" class="theme-chip" data-theme-set="ivory"><span class="theme-swatch swatch-ivory"></span><span>Ivory Light</span></button>
           <button type="button" class="theme-chip" data-theme-set="emerald"><span class="theme-swatch swatch-emerald"></span><span>Emerald</span></button>
         </div>
       </div>

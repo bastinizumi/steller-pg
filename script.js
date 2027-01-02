@@ -449,7 +449,11 @@ function renderBranches() {
 
     const mediaMarkup = branch.hasRealPhotos
       ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" />`
-      : `<img src="assets/stellar_pin_mark.svg" alt="${branch.name} Logo" class="crest-placeholder" />`;
+      : `<svg viewBox="0 0 100 100" fill="none" class="crest-placeholder" aria-label="${branch.name} Emblem">
+          <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--brass)"/>
+          <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--surface-stone)"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="var(--ink)"/>
+        </svg>`;
 
     const primaryAction = branch.hasRealPhotos
       ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">${branch.photoCount} Photos →</button>`
@@ -1163,16 +1167,27 @@ function initScrollAndNav() {
    Booking & WhatsApp Concierge
    -------------------------------------------------------------------------- */
 /* --------------------------------------------------------------------------
-   #5 Label Curtain Page Transition (Smooth Page-to-Page Brand Curtain)
+   Split Architectural Shutter Doors + Pin-Drop & Ring Preloader
    -------------------------------------------------------------------------- */
 let curtainNavLock = false;
 
+function setLoaderProgress(pct) {
+  const numEl = document.getElementById('loaderPercent');
+  const ring = document.getElementById('loaderRingProgress');
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  if (numEl) numEl.textContent = `${String(clamped).padStart(2, '0')}%`;
+  if (ring) {
+    const circ = 226;
+    ring.style.strokeDashoffset = (circ * (1 - clamped / 100)).toFixed(1);
+  }
+}
+
 function resetLabelCurtain() {
   curtainNavLock = false;
-  document.documentElement.classList.remove('has-curtain-enter');
+  document.documentElement.classList.remove('is-preloading', 'has-curtain-enter');
   const curtain = document.getElementById('labelCurtain');
   if (curtain) {
-    curtain.classList.remove('is-covering', 'is-leaving');
+    curtain.classList.remove('is-covering', 'is-leaving', 'is-ready');
   }
 }
 
@@ -1198,19 +1213,26 @@ function navigateWithCurtain(url, customLabel) {
   curtainNavLock = true;
 
   if (labelEl) labelEl.textContent = nextLabel;
+  setLoaderProgress(18);
   try {
     sessionStorage.setItem('stellar_curtain_label', nextLabel);
   } catch (err) {
     /* ignore storage limits */
   }
 
-  curtain.classList.remove('is-leaving');
+  curtain.classList.remove('is-leaving', 'is-ready');
   void curtain.offsetWidth;
   curtain.classList.add('is-covering');
 
   setTimeout(() => {
+    setLoaderProgress(92);
+    curtain.classList.add('is-ready');
+  }, 360);
+
+  setTimeout(() => {
+    setLoaderProgress(100);
     window.location.href = url;
-  }, 500);
+  }, 660);
 }
 
 function initLabelCurtainTransition() {
@@ -1226,19 +1248,24 @@ function initLabelCurtainTransition() {
     storedLabel = '';
   }
 
-  if (curtain && document.documentElement.classList.contains('has-curtain-enter')) {
+  if (curtain && document.documentElement.classList.contains('is-preloading') && !prefersReduced) {
     if (storedLabel && labelEl) labelEl.textContent = storedLabel;
-    if (prefersReduced) {
-      resetLabelCurtain();
-    } else {
-      requestAnimationFrame(() => {
+    const isRouteSwap = Boolean(storedLabel);
+    let pct = isRouteSwap ? 72 : 12;
+    setLoaderProgress(pct);
+
+    const stepTick = setInterval(() => {
+      pct = Math.min(100, pct + (isRouteSwap ? 14 : 22));
+      setLoaderProgress(pct);
+      if (pct >= 100) {
+        clearInterval(stepTick);
+        curtain.classList.add('is-ready');
         setTimeout(() => {
-          document.documentElement.classList.remove('has-curtain-enter');
           curtain.classList.add('is-leaving');
-          setTimeout(resetLabelCurtain, 640);
-        }, 140);
-      });
-    }
+          setTimeout(resetLabelCurtain, 820);
+        }, 120);
+      }
+    }, isRouteSwap ? 45 : 70);
   } else {
     resetLabelCurtain();
   }
@@ -1507,9 +1534,9 @@ function initSBlockGalleryModal() {
    3-Palette Luxury Theme Switcher, Stay Guide Directory & FAQ Accordion
    -------------------------------------------------------------------------- */
 const THEME_META_COLORS = {
-  brand: '#ffffff',
-  alabaster: '#fcfaf7',
-  emerald: '#f5f9f7'
+  brand: '#080d1a',
+  ivory: '#ffffff',
+  emerald: '#061812'
 };
 
 function applyTheme(themeKey) {

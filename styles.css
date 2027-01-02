@@ -1,10 +1,43 @@
 /* ==========================================================================
-   STELLAR LIVING — Signature Brand Navy, Terracotta & White Luxury Theme
-   Default Palette: Pure White (#FFFFFF) | Midnight Navy (#0D172E) | Terracotta Flame (#E05309)
+   STELLAR LIVING — Dark Midnight Luxury & Multi-Theme Architectural Palette
+   Default Palette: Deep Obsidian Navy (#080D1A) | Satin Navy (#0F172B) | Flame Terracotta (#F3661D)
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
+  --canvas: #080d1a;
+  --canvas-glow: radial-gradient(ellipse 75% 42% at 86% 0%, rgba(243, 102, 29, 0.1), transparent 62%);
+  --surface: #0f172b;
+  --surface-stone: #162240;
+  --ink: #f8fafc;
+  --ink-soft: #b9c4db;
+  --ink-dim: #8a98b6;
+  --brass: #f3661d;
+  --brass-dark: #ff8547;
+  --hairline: rgba(248, 250, 252, 0.11);
+  --hairline-strong: rgba(248, 250, 252, 0.24);
+  --jewel-bg: #050914;
+  --jewel-surface: #121c38;
+  --jewel-text: #ffffff;
+  --jewel-accent: #ff7c38;
+  --nav-bg: rgba(8, 13, 26, 0.88);
+  --nav-bg-scroll: rgba(8, 13, 26, 0.96);
+  --btn-pri-bg: #ffffff;
+  --btn-pri-ink: #080d1a;
+  --btn-pri-hover: #f3661d;
+  --btn-pri-hover-ink: #ffffff;
+
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+[data-theme="ivory"] {
+  color-scheme: light;
   --canvas: #ffffff;
+  --canvas-glow: none;
   --surface: #ffffff;
   --surface-stone: #f4f6fa;
   --ink: #0d172e;
@@ -18,46 +51,37 @@
   --jewel-surface: #162447;
   --jewel-text: #ffffff;
   --jewel-accent: #ff7a33;
-
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-sm: 3px;
-  --radius-md: 6px;
-}
-
-[data-theme="alabaster"] {
-  --canvas: #fcfaf7;
-  --surface: #ffffff;
-  --surface-stone: #f4efe6;
-  --ink: #171614;
-  --ink-soft: #59554e;
-  --ink-dim: #847e75;
-  --brass: #96723b;
-  --brass-dark: #755729;
-  --hairline: rgba(23, 22, 20, 0.11);
-  --hairline-strong: rgba(23, 22, 20, 0.25);
-  --jewel-bg: #171614;
-  --jewel-surface: #211f1c;
-  --jewel-text: #fcfaf7;
-  --jewel-accent: #d3b178;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-bg-scroll: rgba(255, 255, 255, 0.98);
+  --btn-pri-bg: #0d172e;
+  --btn-pri-ink: #ffffff;
+  --btn-pri-hover: #e05309;
+  --btn-pri-hover-ink: #ffffff;
 }
 
 [data-theme="emerald"] {
-  --canvas: #f5f9f7;
-  --surface: #ffffff;
-  --surface-stone: #e7efe9;
-  --ink: #0e2e24;
-  --ink-soft: #3a574d;
-  --ink-dim: #627a71;
-  --brass: #b08435;
-  --brass-dark: #85611f;
-  --hairline: rgba(14, 46, 36, 0.12);
-  --hairline-strong: rgba(14, 46, 36, 0.28);
-  --jewel-bg: #0f3a2e;
-  --jewel-surface: #15493b;
-  --jewel-text: #f5f9f7;
-  --jewel-accent: #dfc183;
+  color-scheme: dark;
+  --canvas: #061812;
+  --canvas-glow: radial-gradient(ellipse 75% 42% at 86% 0%, rgba(224, 178, 84, 0.1), transparent 62%);
+  --surface: #0b261d;
+  --surface-stone: #113529;
+  --ink: #f3f9f6;
+  --ink-soft: #b2ccc1;
+  --ink-dim: #7fa394;
+  --brass: #e0b254;
+  --brass-dark: #f0ca78;
+  --hairline: rgba(243, 249, 246, 0.12);
+  --hairline-strong: rgba(243, 249, 246, 0.26);
+  --jewel-bg: #04100c;
+  --jewel-surface: #0d2b21;
+  --jewel-text: #f3f9f6;
+  --jewel-accent: #f0ca78;
+  --nav-bg: rgba(6, 24, 18, 0.88);
+  --nav-bg-scroll: rgba(6, 24, 18, 0.96);
+  --btn-pri-bg: #f3f9f6;
+  --btn-pri-ink: #061812;
+  --btn-pri-hover: #dfb056;
+  --btn-pri-hover-ink: #061812;
 }
 
 *,
@@ -85,6 +109,7 @@ body {
   overflow-x: clip;
   line-height: 1.62;
   background-color: var(--canvas);
+  background-image: var(--canvas-glow);
   color: var(--ink);
 }
 
@@ -117,79 +142,187 @@ img {
 }
 
 /* ==========================================================================
-   #5 Label Curtain Page Transition (Editorial Screen Sweep)
+   Split Architectural Shutter Doors + Pin Drop & Ring Preloader
    ========================================================================== */
 .label-curtain {
   position: fixed;
   inset: 0;
   z-index: 9500;
-  background: var(--jewel-bg);
   color: var(--jewel-text);
   display: grid;
   place-items: center;
   padding: 24px;
   visibility: hidden;
   pointer-events: none;
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  overflow: hidden;
 }
 
+.curtain-shutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--jewel-bg);
+  will-change: transform;
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.curtain-shutter-left {
+  left: 0;
+  transform: translateX(-102%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.curtain-shutter-right {
+  right: 0;
+  transform: translateX(102%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.is-preloading .label-curtain,
 .label-curtain.is-covering {
   visibility: visible;
   pointer-events: auto;
-  clip-path: inset(0% 0 0 0);
-  transition: clip-path 0.48s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.has-curtain-enter .label-curtain {
-  visibility: visible;
-  pointer-events: auto;
-  clip-path: inset(0% 0 0 0);
-  transition: none;
+.is-preloading .label-curtain .curtain-shutter,
+.label-curtain.is-covering .curtain-shutter {
+  transform: translateX(0%);
 }
 
+.is-preloading .label-curtain.is-leaving,
 .label-curtain.is-leaving {
   visibility: visible;
   pointer-events: none;
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.is-preloading .label-curtain.is-leaving .curtain-shutter-left,
+.label-curtain.is-leaving .curtain-shutter-left {
+  transform: translateX(-102%);
+  transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1) 0.14s;
+}
+
+.is-preloading .label-curtain.is-leaving .curtain-shutter-right,
+.label-curtain.is-leaving .curtain-shutter-right {
+  transform: translateX(102%);
+  transition: transform 0.62s cubic-bezier(0.77, 0, 0.175, 1) 0.14s;
 }
 
 .curtain-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 18px;
+  gap: 16px;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.24s ease, transform 0.3s var(--ease-arch);
+}
+
+.is-preloading .label-curtain .curtain-inner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.label-curtain.is-covering .curtain-inner {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.26s ease 0.28s, transform 0.36s var(--ease-arch) 0.28s;
+}
+
+.is-preloading .label-curtain.is-leaving .curtain-inner,
+.label-curtain.is-leaving .curtain-inner {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-arch);
+}
+
+.loader-emblem-stage {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+}
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.loader-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 2;
+}
+
+.loader-ring-progress {
+  fill: none;
+  stroke: var(--jewel-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  transition: stroke-dashoffset 0.18s linear;
 }
 
 .curtain-emblem {
-  width: 56px;
-  height: 56px;
-  opacity: 0;
-  transform: translateY(14px) scale(0.92);
-  transition: opacity 0.36s var(--ease-arch) 0.1s, transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+  animation: pinBounceDrop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes pinBounceDrop {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.82); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .curtain-meta {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.curtain-brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .curtain-brand {
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--jewel-accent);
 }
 
-.curtain-rule {
-  width: 44px;
-  height: 1px;
-  background: rgba(200, 164, 104, 0.45);
+.loader-percent {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.curtain-laser {
+  width: min(260px, 68vw);
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--jewel-accent), transparent);
+  transform: scaleX(0.35);
+  transition: transform 0.45s var(--ease-arch);
+}
+
+.label-curtain.is-ready .curtain-laser,
+.label-curtain.is-covering .curtain-laser {
+  transform: scaleX(1);
 }
 
 .curtain-label-mask {
@@ -199,30 +332,10 @@ img {
 .curtain-page-label {
   display: block;
   font-family: var(--font-editorial);
-  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  font-size: clamp(1.65rem, 4.2vw, 2.65rem);
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: var(--canvas);
-  transform: translateY(105%);
-  transition: transform 0.44s var(--ease-arch) 0.12s;
-}
-
-.label-curtain.is-covering .curtain-emblem,
-.has-curtain-enter .label-curtain .curtain-emblem {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.label-curtain.is-covering .curtain-page-label,
-.has-curtain-enter .label-curtain .curtain-page-label {
-  transform: translateY(0);
-}
-
-.label-curtain.is-leaving .curtain-emblem,
-.label-curtain.is-leaving .curtain-page-label {
-  opacity: 0;
-  transform: translateY(-16%);
-  transition: opacity 0.28s ease, transform 0.34s var(--ease-arch);
+  color: var(--jewel-text);
 }
 
 /* Typography Hierarchy */
@@ -321,21 +434,21 @@ h3, h4 {
 }
 
 .btn-royal-gold {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
-  box-shadow: 0 8px 20px rgba(13, 23, 46, 0.14);
+  background: var(--btn-pri-bg);
+  color: var(--btn-pri-ink);
+  border-color: var(--btn-pri-bg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
 }
 
 .btn-royal-gold::before {
-  background: var(--brass);
+  background: var(--btn-pri-hover);
 }
 
 .btn-royal-gold:hover {
-  border-color: var(--brass);
-  color: #ffffff;
+  border-color: var(--btn-pri-hover);
+  color: var(--btn-pri-hover-ink);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(224, 83, 9, 0.28);
+  box-shadow: 0 14px 30px rgba(243, 102, 29, 0.32);
 }
 
 .hero-cta .btn-royal-gold::after,
@@ -388,7 +501,7 @@ h3, h4 {
   width: 100%;
   z-index: 1000;
   padding: 14px 0;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hairline);
   transition: padding 0.3s var(--ease-arch), background-color 0.3s ease;
@@ -396,7 +509,7 @@ h3, h4 {
 
 .navbar.scrolled {
   padding: 11px 0;
-  background: rgba(255, 255, 255, 0.98);
+  background: var(--nav-bg-scroll);
   border-bottom-color: var(--hairline-strong);
 }
 
@@ -689,12 +802,14 @@ h3, h4 {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.9s var(--ease-arch), transform 6s var(--ease-arch);
+  clip-path: inset(0 0 0 100%);
+  transform: scale(1.08);
+  transition: clip-path 0.85s var(--ease-arch), opacity 0.65s var(--ease-arch), transform 5.8s var(--ease-arch);
 }
 
 .showcase-slide.is-active {
   opacity: 1;
+  clip-path: inset(0 0 0 0);
   transform: scale(1);
   z-index: 1;
 }
@@ -766,9 +881,9 @@ h3, h4 {
 .cap-pill {
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  background: rgba(252, 250, 247, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  color: var(--ink);
+  background: rgba(252, 250, 247, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #0d172e;
   font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 600;
@@ -894,9 +1009,9 @@ h3, h4 {
 }
 
 .filter-btn.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--canvas);
+  background: var(--btn-pri-bg);
+  border-color: var(--btn-pri-bg);
+  color: var(--btn-pri-ink);
 }
 
 /* ==========================================================================
@@ -996,14 +1111,15 @@ h3, h4 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(155deg, #fbf9f5 0%, #f1ece2 100%);
+  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-stone) 100%);
 }
 
-.branch-crest-head .crest-placeholder {
-  width: 68px;
-  height: 68px;
+.branch-crest-head .crest-placeholder,
+.branch-crest-head svg {
+  width: 72px;
+  height: 72px;
   object-fit: contain;
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .branch-photo-scrim {
@@ -1041,8 +1157,8 @@ h3, h4 {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(252, 250, 247, 0.94);
-  color: var(--ink);
+  background: rgba(252, 250, 247, 0.95);
+  color: #0d172e;
 }
 
 .visual-sub-note {
@@ -1503,13 +1619,15 @@ h3, h4 {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.42s var(--ease-arch);
+  transform: translateX(22px);
+  transition: opacity 0.45s var(--ease-arch), transform 0.55s var(--ease-arch);
 }
 
 .walk-portal.is-active {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: translateX(0);
 }
 
 .portal-frame {
@@ -1699,9 +1817,9 @@ h3, h4 {
 }
 
 .chapter-btn.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--canvas);
+  background: var(--btn-pri-bg);
+  border-color: var(--btn-pri-bg);
+  color: var(--btn-pri-ink);
 }
 
 .tour-progress-bar {
@@ -1925,6 +2043,11 @@ h3, h4 {
   border-color: var(--ink);
 }
 
+.field select option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
 .hp-field {
   position: absolute;
   left: -9999px;
@@ -2115,9 +2238,9 @@ h3, h4 {
 }
 
 .gal-tab.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--canvas);
+  background: var(--btn-pri-bg);
+  border-color: var(--btn-pri-bg);
+  color: var(--btn-pri-ink);
 }
 
 .gallery-kicker {
@@ -2286,9 +2409,9 @@ h3, h4 {
   flex-shrink: 0;
 }
 
-.swatch-brand { background: linear-gradient(135deg, #0d172e 55%, #e05309 45%); }
-.swatch-alabaster { background: linear-gradient(135deg, #171614 55%, #96723b 45%); }
-.swatch-emerald { background: linear-gradient(135deg, #0f3a2e 55%, #b08435 45%); }
+.swatch-brand { background: linear-gradient(135deg, #080d1a 55%, #f3661d 45%); }
+.swatch-ivory { background: linear-gradient(135deg, #ffffff 55%, #0d172e 45%); }
+.swatch-emerald { background: linear-gradient(135deg, #061812 55%, #e0b254 45%); }
 
 /* Jewel Tone Signature Accent Band */
 .jewel-signature-band {
@@ -2941,6 +3064,7 @@ h3, h4 {
 
   .walk-portal.is-active {
     display: grid;
+    transform: none;
   }
 
   .portal-frame {
