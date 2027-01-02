@@ -449,7 +449,7 @@ function renderBranches() {
 
     const mediaMarkup = branch.hasRealPhotos
       ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" />`
-      : `<img src="assets/stellar_mark.svg" alt="${branch.name} Emblem" class="crest-placeholder" />`;
+      : `<img src="assets/stellar_pin_mark.svg" alt="${branch.name} Logo" class="crest-placeholder" />`;
 
     const primaryAction = branch.hasRealPhotos
       ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">${branch.photoCount} Photos →</button>`
@@ -1507,14 +1507,14 @@ function initSBlockGalleryModal() {
    3-Palette Luxury Theme Switcher, Stay Guide Directory & FAQ Accordion
    -------------------------------------------------------------------------- */
 const THEME_META_COLORS = {
+  brand: '#ffffff',
   alabaster: '#fcfaf7',
-  emerald: '#f5f9f7',
-  sapphire: '#f5f7fc'
+  emerald: '#f5f9f7'
 };
 
 function applyTheme(themeKey) {
-  const key = THEME_META_COLORS[themeKey] ? themeKey : 'alabaster';
-  if (key === 'alabaster') {
+  const key = THEME_META_COLORS[themeKey] ? themeKey : 'brand';
+  if (key === 'brand') {
     document.documentElement.removeAttribute('data-theme');
   } else {
     document.documentElement.setAttribute('data-theme', key);
@@ -1532,11 +1532,11 @@ function applyTheme(themeKey) {
 }
 
 function initThemeSwitcher() {
-  let saved = 'alabaster';
+  let saved = 'brand';
   try {
-    saved = localStorage.getItem('stellar_theme') || 'alabaster';
+    saved = localStorage.getItem('stellar_theme') || 'brand';
   } catch (err) {
-    saved = 'alabaster';
+    saved = 'brand';
   }
   applyTheme(saved);
   document.querySelectorAll('.theme-chip').forEach((btn) => {

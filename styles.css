@@ -1,9 +1,32 @@
 /* ==========================================================================
-   STELLAR LIVING — Editorial Architectural Hospitality Theme
-   Palette: Museum Alabaster (#FCFAF7) | Porcelain (#FFFFFF) | Espresso Ink (#171614) | Satin Brass (#96723B)
+   STELLAR LIVING — Signature Brand Navy, Terracotta & White Luxury Theme
+   Default Palette: Pure White (#FFFFFF) | Midnight Navy (#0D172E) | Terracotta Flame (#E05309)
    ========================================================================== */
 
 :root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-stone: #f4f6fa;
+  --ink: #0d172e;
+  --ink-soft: #43506c;
+  --ink-dim: #6c7993;
+  --brass: #e05309;
+  --brass-dark: #c44304;
+  --hairline: rgba(13, 23, 46, 0.11);
+  --hairline-strong: rgba(13, 23, 46, 0.25);
+  --jewel-bg: #0d172e;
+  --jewel-surface: #162447;
+  --jewel-text: #ffffff;
+  --jewel-accent: #ff7a33;
+
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+[data-theme="alabaster"] {
   --canvas: #fcfaf7;
   --surface: #ffffff;
   --surface-stone: #f4efe6;
@@ -18,12 +41,6 @@
   --jewel-surface: #211f1c;
   --jewel-text: #fcfaf7;
   --jewel-accent: #d3b178;
-
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-sm: 3px;
-  --radius-md: 6px;
 }
 
 [data-theme="emerald"] {
@@ -41,23 +58,6 @@
   --jewel-surface: #15493b;
   --jewel-text: #f5f9f7;
   --jewel-accent: #dfc183;
-}
-
-[data-theme="sapphire"] {
-  --canvas: #f5f7fc;
-  --surface: #ffffff;
-  --surface-stone: #e8edf7;
-  --ink: #13254b;
-  --ink-soft: #435375;
-  --ink-dim: #687694;
-  --brass: #a87e34;
-  --brass-dark: #805c1d;
-  --hairline: rgba(19, 37, 75, 0.12);
-  --hairline-strong: rgba(19, 37, 75, 0.28);
-  --jewel-bg: #13254b;
-  --jewel-surface: #1b3263;
-  --jewel-text: #f5f7fc;
-  --jewel-accent: #e5c685;
 }
 
 *,
@@ -164,11 +164,11 @@ img {
 }
 
 .curtain-emblem {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.36s var(--ease-arch) 0.1s, transform 0.42s var(--ease-arch) 0.1s;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 0.36s var(--ease-arch) 0.1s, transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
 }
 
 .curtain-meta {
@@ -252,9 +252,11 @@ h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural Buttons — Crisp Geometry, Zero Generic Pill Cliché */
+/* Bespoke Animated Buttons — Curtain Wipe Fill, Glint & Kinetic Arrows */
 .btn {
   position: relative;
+  z-index: 1;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +270,34 @@ h3, h4 {
   border: 1px solid transparent;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.32s var(--ease-arch), color 0.32s var(--ease-arch), border-color 0.32s var(--ease-arch), transform 0.32s var(--ease-arch);
+  transition: color 0.35s var(--ease-arch), border-color 0.35s var(--ease-arch), transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s var(--ease-arch);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(102%);
+  transition: transform 0.42s var(--ease-arch);
+}
+
+.btn:hover::before {
+  transform: translateY(0%);
+}
+
+.btn:active {
+  transform: scale(0.97) !important;
+}
+
+.btn > span[aria-hidden="true"],
+.flip-btn span {
+  display: inline-block;
+  transition: transform 0.32s var(--ease-arch);
+}
+
+.btn:hover > span[aria-hidden="true"] {
+  transform: translateX(4px);
 }
 
 .btn-sm {
@@ -293,26 +322,60 @@ h3, h4 {
 
 .btn-royal-gold {
   background: var(--ink);
-  color: var(--canvas);
+  color: #ffffff;
   border-color: var(--ink);
+  box-shadow: 0 8px 20px rgba(13, 23, 46, 0.14);
+}
+
+.btn-royal-gold::before {
+  background: var(--brass);
 }
 
 .btn-royal-gold:hover {
-  background: var(--brass);
   border-color: var(--brass);
   color: #ffffff;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(224, 83, 9, 0.28);
+}
+
+.hero-cta .btn-royal-gold::after,
+.booking-form .btn-royal-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: skewX(-18deg);
+  animation: ctaGlint 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ctaGlint {
+  0%, 62% { left: -120%; }
+  100% { left: 165%; }
 }
 
 .btn-gold-outline {
-  background: transparent;
+  background: var(--surface);
   border-color: var(--hairline-strong);
   color: var(--ink);
 }
 
-.btn-gold-outline:hover {
+.btn-gold-outline::before {
   background: var(--surface-stone);
-  border-color: var(--ink);
+  transform: translateX(-102%);
+}
+
+.btn-gold-outline:hover::before {
+  transform: translateX(0%);
+}
+
+.btn-gold-outline:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -325,7 +388,7 @@ h3, h4 {
   width: 100%;
   z-index: 1000;
   padding: 14px 0;
-  background: rgba(252, 250, 247, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--hairline);
   transition: padding 0.3s var(--ease-arch), background-color 0.3s ease;
@@ -333,7 +396,7 @@ h3, h4 {
 
 .navbar.scrolled {
   padding: 11px 0;
-  background: rgba(252, 250, 247, 0.98);
+  background: rgba(255, 255, 255, 0.98);
   border-bottom-color: var(--hairline-strong);
 }
 
@@ -1038,6 +1101,8 @@ h3, h4 {
 }
 
 .flip-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1053,12 +1118,16 @@ h3, h4 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
 }
 
 .flip-btn:hover {
   background: var(--surface-stone);
-  border-color: var(--ink);
+  border-color: var(--brass);
+}
+
+.flip-btn:hover span {
+  transform: translateX(2px);
 }
 
 .back-header {
@@ -2217,9 +2286,9 @@ h3, h4 {
   flex-shrink: 0;
 }
 
+.swatch-brand { background: linear-gradient(135deg, #0d172e 55%, #e05309 45%); }
 .swatch-alabaster { background: linear-gradient(135deg, #171614 55%, #96723b 45%); }
-.swatch-emerald { background: linear-gradient(135deg, #0f3a2e 55%, #c29340 45%); }
-.swatch-sapphire { background: linear-gradient(135deg, #13254b 55%, #b98d3b 45%); }
+.swatch-emerald { background: linear-gradient(135deg, #0f3a2e 55%, #b08435 45%); }
 
 /* Jewel Tone Signature Accent Band */
 .jewel-signature-band {
@@ -2238,7 +2307,7 @@ h3, h4 {
 
 .jewel-fact {
   padding-left: 16px;
-  border-left: 1px solid rgba(223, 193, 131, 0.32);
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .jewel-fact-num {

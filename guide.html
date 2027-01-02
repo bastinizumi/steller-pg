@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fcfaf7" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Stay Guide, Map Directory &amp; Commute | STELLAR LIVING OMR</title>
   <meta name="description" content="Complete OMR PG directory for Stellar Living: Sholinganallur & Karapakkam addresses, direct Google Maps links, proximity to ELCOT & Universities, wooden wardrobe specs, and resident FAQ." />
-  <link rel="icon" type="image/jpeg" href="assets/stellar_2d_logo.jpg" />
-  <link rel="apple-touch-icon" href="assets/stellar_2d_logo.jpg" />
+  <link rel="icon" type="image/png" href="assets/stellar_official_logo.png" />
+  <link rel="apple-touch-icon" href="assets/stellar_official_logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,7 +15,7 @@
   <script>
     (function(){
       var t = localStorage.getItem('stellar_theme');
-      if (t && (t === 'emerald' || t === 'sapphire')) document.documentElement.setAttribute('data-theme', t);
+      if (t && (t === 'alabaster' || t === 'emerald')) document.documentElement.setAttribute('data-theme', t);
       if (sessionStorage.getItem('stellar_curtain_label')) document.documentElement.classList.add('has-curtain-enter');
     })();
   </script>
@@ -23,12 +23,10 @@
 <body>
   <div class="label-curtain" id="labelCurtain" aria-hidden="true">
     <div class="curtain-inner">
-      <svg class="curtain-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M9 27L32 10L55 27" stroke="#fcfaf7" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
-        <path d="M21 24L32 16.5L43 24" stroke="#c8a468" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-        <path d="M44 29V26.5L32 20L20 26.5V34L44 43.5V50L32 56.5L20 50V44.5" stroke="#fcfaf7" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
-        <path d="M20 34L44 43.5" stroke="#c8a468" stroke-width="2.6" stroke-linecap="square"/>
-        <path d="M48 6L49.4 10.6L54 12L49.4 13.4L48 18L46.6 13.4L42 12L46.6 10.6L48 6Z" fill="#c8a468"/>
+      <svg class="curtain-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--jewel-accent)"/>
+        <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--jewel-bg)"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="#ffffff"/>
       </svg>
       <div class="curtain-meta">
         <span class="curtain-brand">STELLAR LIVING · OMR</span>
@@ -46,7 +44,11 @@
     <div class="container nav-inner">
       <a href="index.html" class="brand" aria-label="Stellar Living Home">
         <span class="brand-crest">
-          <img src="assets/stellar_mark.svg" alt="Stellar Living 2D Logo" />
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--brass)"/>
+            <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--surface)"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="var(--ink)"/>
+          </svg>
         </span>
         <span class="brand-text">
           <span class="brand-title">STELLAR LIVING</span>
@@ -79,9 +81,9 @@
       <div class="subpage-top-bar">
         <a href="index.html" class="btn btn-gold-outline btn-sm">← Back to Home</a>
         <div class="theme-switcher" role="group" aria-label="Select Color Theme">
-          <button type="button" class="theme-chip active" data-theme-set="alabaster"><span class="theme-swatch swatch-alabaster"></span><span>Ivory</span></button>
+          <button type="button" class="theme-chip active" data-theme-set="brand"><span class="theme-swatch swatch-brand"></span><span>Navy &amp; Flame</span></button>
+          <button type="button" class="theme-chip" data-theme-set="alabaster"><span class="theme-swatch swatch-alabaster"></span><span>Ivory</span></button>
           <button type="button" class="theme-chip" data-theme-set="emerald"><span class="theme-swatch swatch-emerald"></span><span>Emerald</span></button>
-          <button type="button" class="theme-chip" data-theme-set="sapphire"><span class="theme-swatch swatch-sapphire"></span><span>Sapphire</span></button>
         </div>
       </div>
 
@@ -204,7 +206,11 @@
   <footer class="footer footer-slim">
     <div class="container footer-slim-row">
       <div class="footer-slim-brand">
-        <img src="assets/stellar_mark.svg" alt="Stellar Living 2D Emblem" class="footer-logo-sm" />
+        <svg viewBox="0 0 100 100" fill="none" class="footer-logo-sm" aria-hidden="true">
+          <path d="M16 40L47 14L57 22.4V18H67V30.8L75 37.5V74H16V40Z" fill="var(--brass)"/>
+          <path d="M60 36C45.64 36 34 47.64 34 62C34 78.2 60 97 60 97C60 97 86 78.2 86 62C86 47.64 74.36 36 60 36Z" fill="var(--canvas)"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M60 40C47.85 40 38 49.85 38 62C38 75.8 60 93 60 93C60 93 82 75.8 82 62C82 49.85 72.15 40 60 40ZM60 52C54.48 52 50 56.48 50 62C50 67.52 54.48 72 60 72C65.52 72 70 67.52 70 62C70 56.48 65.52 52 60 52Z" fill="var(--ink)"/>
+        </svg>
         <div>
           <strong>STELLAR LIVING</strong>
           <span>Sholinganallur &amp; Karapakkam (OMR) · Est. Dec 5, 2014</span>
