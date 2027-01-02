@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fcfaf7" />
   <title>STELLAR LIVING | Curated Men’s &amp; Women’s PG Stays — OMR Chennai</title>
-  <meta name="description" content="Stellar Living — 6 boutique Men's & Women's PG residences in Sholinganallur & Karapakkam (OMR, Chennai) since Dec 5, 2014. 1–4 sharing AC rooms with wooden cupboards near ELCOT & Universities, starting around ₹7,500 All-Inclusive (EB Extra)." />
+  <meta name="description" content="Stellar Living — 6 Men's & Women's PG blocks in Sholinganallur & Karapakkam (OMR, Chennai) since Dec 5, 2014. 1–4 sharing AC rooms with wooden cupboards near ELCOT & Universities, starting around ₹7,500 All-Inclusive (EB Extra)." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="STELLAR LIVING | Men’s &amp; Women’s PG Stays — OMR Chennai (Est. 2014)" />
   <meta property="og:description" content="6 OMR PG residences with 1–4 sharing AC rooms, wooden cupboards & 49 real unedited photos starting around ₹7,500/mo All-Inclusive (EB Extra)." />
@@ -17,7 +17,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>if(sessionStorage.getItem('stellar_curtain_label'))document.documentElement.classList.add('has-curtain-enter');</script>
+  <script>
+    (function(){
+      var t = localStorage.getItem('stellar_theme');
+      if (t && (t === 'emerald' || t === 'sapphire')) document.documentElement.setAttribute('data-theme', t);
+      if (sessionStorage.getItem('stellar_curtain_label')) document.documentElement.classList.add('has-curtain-enter');
+    })();
+  </script>
 </head>
 <body>
   <div class="label-curtain" id="labelCurtain" aria-hidden="true">
@@ -55,8 +61,9 @@
 
       <nav class="nav-links" id="navLinks">
         <a href="#branches" class="is-current">01. Residences</a>
-        <a href="photos.html">02. Photo Archive</a>
-        <a href="#contact">03. Enquire</a>
+        <a href="photos.html">02. Photos (49)</a>
+        <a href="guide.html">03. Stay Guide</a>
+        <a href="#contact">04. Enquire</a>
       </nav>
 
       <div class="nav-actions">
@@ -71,28 +78,40 @@
     </div>
   </header>
 
-  <!-- Hero Editorial Architectural Spread -->
+  <!-- Hero Architectural Spread -->
   <section class="hero" id="hero">
     <div class="container">
       <div class="hero-ledger-strip">
-        <span><strong>Est. Dec 5, 2014</strong> · Twelve Years on OMR</span>
-        <span>Sholinganallur &amp; Karapakkam</span>
-        <span>Minutes from ELCOT &amp; Universities</span>
+        <span><strong>Est. Dec 5, 2014</strong> · Near ELCOT &amp; OMR Universities</span>
+        <div class="theme-switcher" role="group" aria-label="Select Color Theme">
+          <button type="button" class="theme-chip active" data-theme-set="alabaster">
+            <span class="theme-swatch swatch-alabaster"></span>
+            <span>Ivory</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-set="emerald">
+            <span class="theme-swatch swatch-emerald"></span>
+            <span>Emerald</span>
+          </button>
+          <button type="button" class="theme-chip" data-theme-set="sapphire">
+            <span class="theme-swatch swatch-sapphire"></span>
+            <span>Sapphire</span>
+          </button>
+        </div>
       </div>
 
       <div class="hero-layout">
         <div class="hero-content">
           <div class="royal-eyebrow">
             <span class="eyebrow-rule"></span>
-            <span>Boutique Men’s &amp; Women’s Stays</span>
+            <span>Boutique Men’s &amp; Women’s Residences</span>
           </div>
 
           <h1 class="hero-title">
-            Curated Living <span class="gold-foil">Across Six</span> OMR Residences.
+            Curated Living <span class="gold-foil">Across Six</span> OMR Addresses.
           </h1>
 
           <p class="hero-desc">
-            Private <strong>1–4 sharing air-conditioned suites</strong> fitted with <strong>key-locked wooden cupboards</strong> across Sholinganallur &amp; Karapakkam — starting around <strong>₹7,500/mo</strong>, All-Inclusive (EB Extra).
+            Move-in ready <strong>1–4 sharing air-conditioned suites</strong> with <strong>key-locked wooden cupboards</strong> in Sholinganallur &amp; Karapakkam — starting around <strong>₹7,500/mo</strong>, All-Inclusive (EB Extra).
           </p>
 
           <div class="hero-cta">
@@ -123,7 +142,6 @@
 
         <div class="hero-showcase" id="heroShowcase">
           <div class="showcase-frame">
-            <div class="showcase-gold-border"></div>
             <div class="showcase-media" id="heroReel">
               <img src="assets/lotus-pg/ac_room.jpg" alt="Lotus Luxury PG Split AC Room" class="showcase-slide is-active" />
               <img src="assets/lotus-pg/triple_room.jpg" alt="Lotus Luxury PG Triple Sharing & Cupboards" class="showcase-slide" />
@@ -152,7 +170,33 @@
     </div>
   </section>
 
-  <!-- Section 1: 6 Residences Architectural Index -->
+  <!-- Jewel-Tone Multi-Color Architectural Highlights Band -->
+  <section class="jewel-signature-band" aria-label="Stellar Living Key Distinctions">
+    <div class="container jewel-band-grid">
+      <div class="jewel-fact">
+        <span class="jewel-fact-num">01 · HERITAGE</span>
+        <h3>Since Dec 5, 2014</h3>
+        <p>Twelve years of direct owner management on the OMR IT corridor.</p>
+      </div>
+      <div class="jewel-fact">
+        <span class="jewel-fact-num">02 · STORAGE &amp; COOLING</span>
+        <h3>Wooden Cupboards &amp; AC</h3>
+        <p>Personal key-locked wooden closets with Onida &amp; Lloyd Split AC wings.</p>
+      </div>
+      <div class="jewel-fact">
+        <span class="jewel-fact-num">03 · PROXIMITY</span>
+        <h3>ELCOT SEZ &amp; Campuses</h3>
+        <p>Four blocks in Sholinganallur and two in Karapakkam for short commutes.</p>
+      </div>
+      <div class="jewel-fact">
+        <span class="jewel-fact-num">04 · BILLING CLARITY</span>
+        <h3>All-Inclusive (EB Extra)</h3>
+        <p>Transparent monthly plans starting near ₹7,500 with metered electricity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: 6 Residences Portfolio -->
   <section class="section section-velvet" id="branches">
     <div class="container">
       <div class="section-head-editorial scroll-rise">
@@ -161,7 +205,7 @@
           <h2 class="section-title">Select Your <span class="gold-foil">PG Residence</span></h2>
         </div>
         <p class="section-subtitle">
-          Four wings in Sholinganallur and two in Karapakkam — inspect real interiors or view exact Google Maps coordinates.
+          Dedicated Men’s &amp; Women’s buildings across Sholinganallur and Karapakkam — flip any card for exact street address &amp; Google Map pin.
         </p>
       </div>
 
@@ -174,28 +218,228 @@
       </div>
 
       <div class="branches-grid" id="branchesGrid"></div>
+    </div>
+  </section>
 
-      <div class="brief-page2-bar scroll-rise">
-        <div class="brief-bar-copy">
-          <span class="brief-bar-label">INCLUDED ACROSS RESIDENCES</span>
-          <p>Split AC &amp; Non-AC · Wooden Cupboards · Washing Machines · Common Fridge · Geyser · RO Water · 24/7 CCTV</p>
+  <!-- Section 2: Compact Suite & Room Sharing Guide -->
+  <section class="section" id="rooms">
+    <div class="container">
+      <div class="section-head-editorial scroll-rise">
+        <div>
+          <span class="section-kicker">02 · SUITE TIERS</span>
+          <h2 class="section-title">1, 2, 3 &amp; 4 Sharing <span class="gold-foil">AC Options</span></h2>
         </div>
-        <a href="photos.html" class="btn btn-royal-gold btn-md">
-          <span>49 Photos &amp; Room Tiers</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <p class="section-subtitle">
+          Every room plan pairs private wooden cupboard storage, cushioned cots, and bedside charging — starting around <strong>₹7,500/mo</strong>.
+        </p>
+      </div>
+
+      <div class="rooms-grid">
+        <article class="room-card scroll-rise">
+          <div class="room-photo-box">
+            <img src="assets/s-block/single_cot.jpg" alt="Single Cot & Wooden Headboard — S-Block" class="focus-mid" />
+            <span class="room-badge">1-Share · Private</span>
+          </div>
+          <div class="room-body">
+            <h3>Solo Room (1-Share)</h3>
+            <p>Full privacy for IT leads and postgraduate students.</p>
+            <ul class="room-list">
+              <li>AC &amp; Non-AC Availability</li>
+              <li>Key-Locked Wooden Closet</li>
+            </ul>
+            <div class="room-foot">
+              <div><small>Tariff</small><strong>Enquire</strong></div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Single Sharing (1-Share)">Select</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card featured-room scroll-rise">
+          <div class="room-photo-box">
+            <img src="assets/lotus-pg/ac_room.jpg" alt="Split AC Twin Sharing Room — Lotus PG" />
+            <span class="room-badge gold">2-Share · Popular</span>
+          </div>
+          <div class="room-body">
+            <h3>Duo Suite (2-Share)</h3>
+            <p>Balanced two-bed layout with cross ventilation &amp; Split AC.</p>
+            <ul class="room-list">
+              <li>Mostly Split AC Rooms</li>
+              <li>Separate Wooden Cupboards</li>
+            </ul>
+            <div class="room-foot">
+              <div><small>Tariff</small><strong>Enquire</strong></div>
+              <button class="btn btn-royal-gold btn-sm select-room-btn" data-room="Twin Sharing (2-Share)">Select</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card scroll-rise">
+          <div class="room-photo-box">
+            <img src="assets/k-block/triple_cots.jpg" alt="Triple Sharing Suite — K-Block Karapakkam" />
+            <span class="room-badge">3-Share · Balanced</span>
+          </div>
+          <div class="room-body">
+            <h3>Triple Share (3-Share)</h3>
+            <p>Spacious three-cot rooms near ELCOT IT campuses.</p>
+            <ul class="room-list">
+              <li>AC &amp; Non-AC Options</li>
+              <li>Dedicated Wall Sockets</li>
+            </ul>
+            <div class="room-foot">
+              <div><small>Tariff</small><strong>Enquire</strong></div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Triple Sharing (3-Share)">Select</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="room-card scroll-rise">
+          <div class="room-photo-box">
+            <img src="assets/lotus-pg/triple_room.jpg" alt="Squad 4-Sharing & Built-in Wardrobes — Lotus PG" />
+            <span class="room-badge">4-Share · Value</span>
+          </div>
+          <div class="room-body">
+            <h3>Squad Share (4-Share)</h3>
+            <p>Practical multi-sharing suites starting from the ₹7.5K tier.</p>
+            <ul class="room-list">
+              <li>Personal Cot &amp; Locker</li>
+              <li>All-Inclusive (EB Extra)</li>
+            </ul>
+            <div class="room-foot">
+              <div><small>From</small><strong>~₹7,500 / mo</strong></div>
+              <button class="btn btn-gold-outline btn-sm select-room-btn" data-room="Quad Sharing (4-Share)">Select</button>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Quick Visit Desk & WhatsApp Concierge -->
-  <section class="section" id="contact">
+  <!-- Section 3: Special Living Experience & 6-Photo Facilities Preview -->
+  <section class="section section-velvet" id="amenities">
+    <div class="container">
+      <div class="section-head-editorial scroll-rise">
+        <div>
+          <span class="section-kicker">03 · ON-SITE ESSENTIALS</span>
+          <h2 class="section-title">Crafted for Daily <span class="gold-foil">Comfort &amp; Safety</span></h2>
+        </div>
+        <a href="photos.html" class="btn btn-gold-outline btn-sm">Open Full 49-Photo Gallery →</a>
+      </div>
+
+      <div class="advantages-grid scroll-rise">
+        <div class="advantage-card">
+          <span class="adv-index">01 · LOCATION</span>
+          <h3>Walkable to OMR Hubs</h3>
+          <p>Positioned off Sholinganallur &amp; Karapakkam junctions for ELCOT IT Park &amp; university commutes.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="adv-index">02 · APPLIANCES</span>
+          <h3>Laundry &amp; Cold Storage</h3>
+          <p>Top-load automatic washing machines, shared Whirlpool refrigerators &amp; 20L RO drinking water.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="adv-index">03 · STORAGE</span>
+          <h3>Wooden Lockable Closets</h3>
+          <p>Full-height personal wooden cupboards with keys and dedicated beside-bed switchboards.</p>
+        </div>
+        <div class="advantage-card">
+          <span class="adv-index">04 · SECURITY</span>
+          <h3>CCTV &amp; Gated Access</h3>
+          <p>Well-lit marble &amp; granite corridors, steel compound entry gates, and covered bike parking bays.</p>
+        </div>
+      </div>
+
+      <div class="mini-amenities-grid scroll-rise">
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="lotus" data-photo-idx="1">
+          <img src="assets/lotus-pg/ac_room.jpg" alt="Split AC Rooms" />
+          <div class="mini-amenity-cap"><small>Cooling</small><span>Split AC Suites</span></div>
+        </button>
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="s-block" data-photo-idx="2">
+          <img src="assets/s-block/wardrobes_mirror.jpg" alt="Key-Locked Wooden Wardrobes" />
+          <div class="mini-amenity-cap"><small>Storage</small><span>Wooden Cupboards</span></div>
+        </button>
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="10">
+          <img src="assets/r-block/balcony_washer.jpg" alt="Automatic Washing Machine" />
+          <div class="mini-amenity-cap"><small>Laundry</small><span>Auto Washers</span></div>
+        </button>
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="7">
+          <img src="assets/r-block/whirlpool_fridge.jpg" alt="Shared Whirlpool Refrigerator" />
+          <div class="mini-amenity-cap"><small>Appliances</small><span>Common Fridge</span></div>
+        </button>
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="r-block" data-photo-idx="14">
+          <img src="assets/r-block/geyser_bathroom.jpg" alt="Crompton Storage Geyser" />
+          <div class="mini-amenity-cap"><small>Bath</small><span>Storage Geysers</span></div>
+        </button>
+        <button type="button" class="mini-amenity-card open-sblock-gallery-btn" data-gallery="s-block" data-photo-idx="5">
+          <img src="assets/s-block/corridor.jpg" alt="24/7 CCTV Corridors" />
+          <div class="mini-amenity-cap"><small>Safety</small><span>CCTV Corridors</span></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Stay Guide & Essential FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head-editorial scroll-rise">
+        <div>
+          <span class="section-kicker">04 · STAY GUIDE &amp; FAQ</span>
+          <h2 class="section-title">Clear Answers <span class="gold-foil">Before You Visit</span></h2>
+        </div>
+        <a href="guide.html" class="btn btn-gold-outline btn-sm">Full Block Directory &amp; Map Guide →</a>
+      </div>
+
+      <div class="faq-grid scroll-rise">
+        <article class="faq-item is-open">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>What does “All-Inclusive (EB Extra)” cover?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Your monthly stay charge covers accommodation, furnished cots, mattresses, wooden closets, common appliances, and building upkeep — only room electricity (EB) is billed separately by sub-meter.</p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>What type of cupboards are provided in rooms?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Residents receive individual key-locked <strong>wooden cupboards / wardrobes</strong> (in single, pastel, or built-in multi-door configurations across our photographed blocks).</p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Which areas &amp; sharing options are available?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Four blocks in <strong>Sholinganallur</strong> (Lotus Gents, D-Block Men’s, S-Block &amp; R-Block Women’s) and two in <strong>Karapakkam</strong> (K-Block Women’s &amp; M-Block Men’s), offering 1, 2, 3 &amp; 4 sharing AC and Non-AC options starting near ₹7,500.</p>
+          </div>
+        </article>
+
+        <article class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>How can I inspect the block on Google Maps or in person?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Flip any residence card above (`Spec &amp; Map ↗`) for one-tap Google Maps directions, visit our dedicated <a href="guide.html" style="text-decoration:underline;color:var(--brass-dark)">Stay Guide page</a>, or submit the WhatsApp booking form below.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Direct Reservations & Concierge Form -->
+  <section class="section section-velvet" id="contact">
     <div class="container">
       <div class="concierge-shell scroll-rise">
         <div class="concierge-info">
-          <span class="section-kicker">02 · DIRECT RESERVATIONS</span>
+          <span class="section-kicker">05 · DIRECT RESERVATIONS</span>
           <h2 class="section-title">Schedule a <span class="gold-foil">Private Visit</span></h2>
-          <p>No brokerage or intermediaries — confirm current room availability and floor plans directly with management on WhatsApp.</p>
+          <p>No brokerage or intermediaries — confirm current bed availability and room tour timings directly on WhatsApp.</p>
 
           <div class="concierge-contacts">
             <a href="tel:+919094086085" class="concierge-link">
@@ -292,20 +536,21 @@
     </div>
   </section>
 
-  <!-- Minimal Editorial Footer -->
+  <!-- Minimal Multi-Page Footer -->
   <footer class="footer footer-slim">
     <div class="container footer-slim-row">
       <div class="footer-slim-brand">
         <img src="assets/stellar_mark.svg" alt="Stellar Living 2D Emblem" class="footer-logo-sm" />
         <div>
           <strong>STELLAR LIVING</strong>
-          <span>Sholinganallur &amp; Karapakkam (OMR) · Since Dec 5, 2014</span>
+          <span>Sholinganallur &amp; Karapakkam (OMR) · Est. Dec 5, 2014</span>
         </div>
       </div>
 
       <div class="footer-slim-links">
         <a href="#branches">01. Residences</a>
-        <a href="photos.html">02. Photo Archive</a>
+        <a href="photos.html">02. Photos (49)</a>
+        <a href="guide.html">03. Stay Guide</a>
         <a href="tel:+919094086085">+91 90940 86085</a>
       </div>
 
@@ -313,7 +558,7 @@
     </div>
   </footer>
 
-  <!-- Minimal Floating WhatsApp Button -->
+  <!-- Floating WhatsApp Button -->
   <a
     href="https://wa.me/919094086085?text=Hello%20Stellar%20Living%2C%20I%20would%20like%20to%20enquire%20about%20PG%20room%20availability."
     class="floating-wa"

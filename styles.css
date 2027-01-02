@@ -6,7 +6,7 @@
 :root {
   --canvas: #fcfaf7;
   --surface: #ffffff;
-  --surface-stone: #f4f0e8;
+  --surface-stone: #f4efe6;
   --ink: #171614;
   --ink-soft: #59554e;
   --ink-dim: #847e75;
@@ -14,12 +14,50 @@
   --brass-dark: #755729;
   --hairline: rgba(23, 22, 20, 0.11);
   --hairline-strong: rgba(23, 22, 20, 0.25);
+  --jewel-bg: #171614;
+  --jewel-surface: #211f1c;
+  --jewel-text: #fcfaf7;
+  --jewel-accent: #d3b178;
 
   --font-editorial: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
   --ease-arch: cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 3px;
   --radius-md: 6px;
+}
+
+[data-theme="emerald"] {
+  --canvas: #f5f9f7;
+  --surface: #ffffff;
+  --surface-stone: #e7efe9;
+  --ink: #0e2e24;
+  --ink-soft: #3a574d;
+  --ink-dim: #627a71;
+  --brass: #b08435;
+  --brass-dark: #85611f;
+  --hairline: rgba(14, 46, 36, 0.12);
+  --hairline-strong: rgba(14, 46, 36, 0.28);
+  --jewel-bg: #0f3a2e;
+  --jewel-surface: #15493b;
+  --jewel-text: #f5f9f7;
+  --jewel-accent: #dfc183;
+}
+
+[data-theme="sapphire"] {
+  --canvas: #f5f7fc;
+  --surface: #ffffff;
+  --surface-stone: #e8edf7;
+  --ink: #13254b;
+  --ink-soft: #435375;
+  --ink-dim: #687694;
+  --brass: #a87e34;
+  --brass-dark: #805c1d;
+  --hairline: rgba(19, 37, 75, 0.12);
+  --hairline-strong: rgba(19, 37, 75, 0.28);
+  --jewel-bg: #13254b;
+  --jewel-surface: #1b3263;
+  --jewel-text: #f5f7fc;
+  --jewel-accent: #e5c685;
 }
 
 *,
@@ -85,8 +123,8 @@ img {
   position: fixed;
   inset: 0;
   z-index: 9500;
-  background: var(--ink);
-  color: var(--canvas);
+  background: var(--jewel-bg);
+  color: var(--jewel-text);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -145,7 +183,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: #c8a468;
+  color: var(--jewel-accent);
 }
 
 .curtain-rule {
@@ -1900,7 +1938,7 @@ h3, h4 {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background: #171614;
+  background: var(--jewel-bg);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fcfaf7;
   display: grid;
@@ -2130,6 +2168,331 @@ h3, h4 {
   object-fit: cover;
 }
 
+/* ==========================================================================
+   3-Palette Theme Switcher, Jewel Accent Band, Advantages, Mini Gallery & FAQ
+   ========================================================================== */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--hairline-strong);
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-chip:hover {
+  color: var(--ink);
+}
+
+.theme-chip.active {
+  background: var(--surface-stone);
+  border-color: var(--hairline-strong);
+  color: var(--ink);
+}
+
+.theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.swatch-alabaster { background: linear-gradient(135deg, #171614 55%, #96723b 45%); }
+.swatch-emerald { background: linear-gradient(135deg, #0f3a2e 55%, #c29340 45%); }
+.swatch-sapphire { background: linear-gradient(135deg, #13254b 55%, #b98d3b 45%); }
+
+/* Jewel Tone Signature Accent Band */
+.jewel-signature-band {
+  background: var(--jewel-bg);
+  color: var(--jewel-text);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 28px 0;
+}
+
+.jewel-band-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jewel-fact {
+  padding-left: 16px;
+  border-left: 1px solid rgba(223, 193, 131, 0.32);
+}
+
+.jewel-fact-num {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--jewel-accent);
+  margin-bottom: 4px;
+}
+
+.jewel-fact h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+
+.jewel-fact p {
+  font-size: 0.78rem;
+  color: rgba(252, 250, 247, 0.78);
+}
+
+/* Resident Advantages Grid */
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.advantage-card {
+  padding: 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.25s ease, transform 0.35s var(--ease-arch);
+}
+
+.advantage-card:hover {
+  border-color: var(--brass);
+  transform: translateY(-2px);
+}
+
+.adv-index {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass-dark);
+  margin-bottom: 10px;
+}
+
+.advantage-card h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.36rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.advantage-card p {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+/* Compact 6-Photo Essentials Strip on Home */
+.mini-amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.mini-amenity-card {
+  position: relative;
+  height: 158px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--jewel-bg);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.mini-amenity-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-arch);
+}
+
+.mini-amenity-card:hover img {
+  transform: scale(1.07);
+}
+
+.mini-amenity-cap {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(180deg, transparent 35%, rgba(16, 20, 22, 0.88) 100%);
+}
+
+.mini-amenity-cap small {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jewel-accent);
+}
+
+.mini-amenity-cap span {
+  font-family: var(--font-editorial);
+  font-size: 1.04rem;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* Interactive FAQ Accordion */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.faq-item {
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  padding: 16px 18px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.faq-icon {
+  font-size: 1.15rem;
+  color: var(--brass-dark);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s var(--ease-arch);
+}
+
+.faq-item.is-open .faq-panel {
+  max-height: 220px;
+}
+
+.faq-panel p {
+  padding: 0 18px 16px;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+}
+
+/* Guide Page Directory Cards (guide.html) */
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.directory-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.directory-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.directory-card-head h3 {
+  font-family: var(--font-editorial);
+  font-size: 1.42rem;
+  font-weight: 600;
+}
+
+.directory-pill {
+  padding: 4px 8px;
+  border-radius: 2px;
+  background: var(--surface-stone);
+  border: 1px solid var(--hairline);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.directory-meta {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.directory-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.directory-meta strong {
+  color: var(--ink);
+  text-align: right;
+}
+
+.directory-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 /* Gentle Editorial Scroll Rise (Desktop Only) */
 .scroll-rise {
   opacity: 1;
@@ -2157,8 +2520,16 @@ h3, h4 {
   }
 
   .branches-grid,
-  .facilities-grid {
+  .facilities-grid,
+  .jewel-band-grid,
+  .advantages-grid,
+  .faq-grid,
+  .directory-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mini-amenities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .rooms-grid {
@@ -2339,9 +2710,34 @@ h3, h4 {
   .branches-grid,
   .rooms-grid,
   .facilities-grid,
-  .form-row {
+  .form-row,
+  .jewel-band-grid,
+  .advantages-grid,
+  .faq-grid,
+  .directory-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .mini-amenities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mini-amenity-card {
+    height: 138px;
+  }
+
+  .theme-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .theme-chip {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 0.58rem;
   }
 
   .branch-3d-slot {

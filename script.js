@@ -1178,7 +1178,8 @@ function resetLabelCurtain() {
 
 function getCurtainDestinationLabel(href) {
   if (href.includes('photos.html')) return '02 · Photo Archive';
-  if (href.includes('#contact')) return '03 · Direct Reservations';
+  if (href.includes('guide.html')) return '03 · Neighborhood & Stay Guide';
+  if (href.includes('#contact')) return '04 · Direct Reservations';
   return '01 · Six OMR Residences';
 }
 
@@ -1503,13 +1504,109 @@ function initSBlockGalleryModal() {
 }
 
 /* --------------------------------------------------------------------------
+   3-Palette Luxury Theme Switcher, Stay Guide Directory & FAQ Accordion
+   -------------------------------------------------------------------------- */
+const THEME_META_COLORS = {
+  alabaster: '#fcfaf7',
+  emerald: '#f5f9f7',
+  sapphire: '#f5f7fc'
+};
+
+function applyTheme(themeKey) {
+  const key = THEME_META_COLORS[themeKey] ? themeKey : 'alabaster';
+  if (key === 'alabaster') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', key);
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', THEME_META_COLORS[key]);
+  document.querySelectorAll('.theme-chip').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.themeSet === key);
+  });
+  try {
+    localStorage.setItem('stellar_theme', key);
+  } catch (err) {
+    /* ignore storage errors */
+  }
+}
+
+function initThemeSwitcher() {
+  let saved = 'alabaster';
+  try {
+    saved = localStorage.getItem('stellar_theme') || 'alabaster';
+  } catch (err) {
+    saved = 'alabaster';
+  }
+  applyTheme(saved);
+  document.querySelectorAll('.theme-chip').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeSet));
+  });
+}
+
+function renderGuideDirectory() {
+  const grid = document.getElementById('guideDirectoryGrid');
+  if (!grid) return;
+
+  grid.innerHTML = BRANCHES.map((branch) => {
+    const photosAction = branch.hasRealPhotos
+      ? `<a href="photos.html#photo-blocks" class="btn btn-gold-outline btn-sm">${branch.photoCount} Photos →</a>`
+      : '';
+    return `
+      <article class="directory-card">
+        <div>
+          <div class="directory-card-head">
+            <div>
+              <h3>${branch.name}</h3>
+              <span class="branch-subtitle">${branch.subtitle}</span>
+            </div>
+            <span class="directory-pill">${branch.areaLabel} · ${branch.genderLabel}</span>
+          </div>
+          <ul class="directory-meta">
+            <li><span>Street Address</span><strong>${branch.street}</strong></li>
+            <li><span>Rooms &amp; Cooling</span><strong>${branch.sharing} · ${branch.cooling}</strong></li>
+            <li><span>Storage</span><strong>Key-Locked Wooden Closets</strong></li>
+            <li><span>Monthly Tier</span><strong>${branch.priceRange} (EB Extra)</strong></li>
+            <li><span>Desk Number</span><strong>${branch.id === 's-block' ? `+91 90940 86085 / ${SBLOCK_ALT_NUMBER}` : '+91 90940 86085'}</strong></li>
+          </ul>
+        </div>
+        <div class="directory-actions">
+          <a href="${branch.mapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline btn-sm">Google Map ↗</a>
+          ${photosAction}
+          <button type="button" class="btn btn-royal-gold btn-sm guide-book-btn" data-branch="${branch.formValue}">Enquire →</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('.guide-book-btn').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToBooking({ branch: btn.dataset.branch }));
+  });
+}
+
+function initFaqAccordion() {
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      if (!item) return;
+      const willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
    Bootstrap
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  initThemeSwitcher();
   renderBranches();
+  renderGuideDirectory();
+  initFaqAccordion();
   initBranchFilters();
   initRoyalWebGL();
   initHeroShowcaseReel();

@@ -12,7 +12,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>if(sessionStorage.getItem('stellar_curtain_label'))document.documentElement.classList.add('has-curtain-enter');</script>
+  <script>
+    (function(){
+      var t = localStorage.getItem('stellar_theme');
+      if (t && (t === 'emerald' || t === 'sapphire')) document.documentElement.setAttribute('data-theme', t);
+      if (sessionStorage.getItem('stellar_curtain_label')) document.documentElement.classList.add('has-curtain-enter');
+    })();
+  </script>
 </head>
 <body>
   <div class="label-curtain" id="labelCurtain" aria-hidden="true">
@@ -49,10 +55,10 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html">← 01. Residences</a>
-        <a href="#rooms">02. Room Tiers</a>
-        <a href="#tour">03. Lookbook</a>
-        <a href="#facilities">04. Facilities</a>
+        <a href="index.html">01. Home</a>
+        <a href="photos.html" class="is-current">02. Photos (49)</a>
+        <a href="guide.html">03. Stay Guide</a>
+        <a href="index.html#contact">04. Enquire</a>
       </nav>
 
       <div class="nav-actions">
@@ -72,7 +78,11 @@
     <div class="container">
       <div class="subpage-top-bar">
         <a href="index.html" class="btn btn-gold-outline btn-sm">← Back to Residences</a>
-        <span class="section-kicker">UNEDITED ON-SITE ARCHIVE · 49 PHOTOS</span>
+        <div class="theme-switcher" role="group" aria-label="Select Color Theme">
+          <button type="button" class="theme-chip active" data-theme-set="alabaster"><span class="theme-swatch swatch-alabaster"></span><span>Ivory</span></button>
+          <button type="button" class="theme-chip" data-theme-set="emerald"><span class="theme-swatch swatch-emerald"></span><span>Emerald</span></button>
+          <button type="button" class="theme-chip" data-theme-set="sapphire"><span class="theme-swatch swatch-sapphire"></span><span>Sapphire</span></button>
+        </div>
       </div>
 
       <h1 class="subpage-title">Real Suites, <span class="gold-foil">Wooden Closets</span> &amp; Facilities</h1>
@@ -517,8 +527,8 @@
       </div>
 
       <div class="footer-slim-links">
-        <a href="index.html">← 01. Residences</a>
-        <a href="#rooms">Room Tiers</a>
+        <a href="index.html">01. Home</a>
+        <a href="guide.html">03. Stay Guide</a>
         <a href="tel:+919094086085">+91 90940 86085</a>
       </div>
 
