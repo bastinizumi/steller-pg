@@ -449,11 +449,11 @@ function renderBranches() {
 
     const mediaMarkup = branch.hasRealPhotos
       ? `<img src="${branch.image}" alt="${branch.name} ${branch.subtitle} Genuine Photo" class="${branch.imageClass || ''}" />`
-      : `<img src="assets/stellar_living_royal_logo.jpg" alt="${branch.name} Crest" class="crest-placeholder" />`;
+      : `<img src="assets/stellar_mark.svg" alt="${branch.name} Emblem" class="crest-placeholder" />`;
 
     const primaryAction = branch.hasRealPhotos
-      ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">📷 ${branch.photoCount} Photos</button>`
-      : `<button type="button" class="btn btn-royal-gold btn-sm book-branch-btn" data-branch="${branch.formValue}">Book Visit</button>`;
+      ? `<button type="button" class="btn btn-royal-gold btn-sm open-sblock-gallery-btn" data-gallery="${branch.id}">${branch.photoCount} Photos →</button>`
+      : `<button type="button" class="btn btn-royal-gold btn-sm book-branch-btn" data-branch="${branch.formValue}">Book Visit →</button>`;
 
     return `
       <article class="branch-3d-slot scroll-rise" data-area="${branch.area}" data-gender="${branch.gender}">
@@ -467,24 +467,20 @@ function renderBranches() {
                     <span class="gender-pill">${branch.genderLabel}</span>
                     <span class="area-pill">${branch.areaLabel}</span>
                   </div>
-                  <span class="visual-sub-note">${branch.hasRealPhotos ? branch.since : `${branch.since} • Live Photos via WhatsApp`}</span>
+                  <span class="visual-sub-note">${branch.hasRealPhotos ? branch.since : `${branch.since} · Live Photos via WhatsApp`}</span>
                 </div>
               </div>
 
               <div class="branch-body">
-                <h3 class="branch-title">${branch.name} <span style="color: var(--gold-bright); font-size: 0.92rem;">${branch.subtitle}</span></h3>
+                <h3 class="branch-title">${branch.name}<span class="branch-subtitle">${branch.subtitle}</span></h3>
                 <p class="branch-landmark">📍 ${branch.landmark}</p>
-                <div class="branch-tags">
-                  <span>${branch.sharing}</span>
-                  <span>${branch.cooling}</span>
-                  <span>All-Inclusive • EB Extra</span>
-                </div>
+                <p class="branch-spec-line">${branch.sharing} · ${branch.cooling} · Wooden Closets · EB Extra</p>
               </div>
             </div>
 
             <div class="branch-actions">
               <button type="button" class="flip-btn" aria-label="Flip details for ${branch.name}">
-                <span>✦ Block Info</span>
+                <span>Spec &amp; Map ↗</span>
               </button>
               ${primaryAction}
             </div>
@@ -1052,54 +1048,17 @@ function initWalkthrough3DTour() {
    -------------------------------------------------------------------------- */
 function initScrollParallaxAndTilt() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouch = window.matchMedia('(hover: none)').matches;
+  if (prefersReduced) return;
 
-  if (!prefersReduced) {
-    const heroFrame = document.querySelector('.scroll-parallax');
-    const updateParallax = () => {
-      if (heroFrame) {
-        const offset = Math.min(44, window.scrollY * 0.06);
-        heroFrame.style.transform = `translate3d(0, ${offset}px, 0)`;
-      }
-    };
-    window.addEventListener('scroll', updateParallax, { passive: true });
-    updateParallax();
-  }
-
-  if (prefersReduced || isTouch) return;
-
-  document.querySelectorAll('.tilt-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rx = ((y - rect.height / 2) / rect.height) * -7;
-      const ry = ((x - rect.width / 2) / rect.width) * 7;
-
-      card.style.setProperty('--mx', `${(x / rect.width) * 100}%`);
-      card.style.setProperty('--my', `${(y / rect.height) * 100}%`);
-      card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    });
-  });
-
-  document.querySelectorAll('.branch-3d-slot').forEach((slot) => {
-    const inner = slot.querySelector('.branch-card-inner');
-    slot.addEventListener('mousemove', (e) => {
-      if (slot.classList.contains('is-flipped')) return;
-      const rect = slot.getBoundingClientRect();
-      const rx = ((e.clientY - rect.top - rect.height / 2) / rect.height) * -6;
-      const ry = ((e.clientX - rect.left - rect.width / 2) / rect.width) * 6;
-      inner.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    });
-
-    slot.addEventListener('mouseleave', () => {
-      if (!slot.classList.contains('is-flipped')) inner.style.transform = '';
-    });
-  });
+  const heroFrame = document.querySelector('.hero-showcase .showcase-media');
+  const updateParallax = () => {
+    if (heroFrame && window.innerWidth > 900) {
+      const shift = Math.min(24, window.scrollY * 0.04);
+      heroFrame.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    }
+  };
+  window.addEventListener('scroll', updateParallax, { passive: true });
+  updateParallax();
 }
 
 /* --------------------------------------------------------------------------
@@ -1252,6 +1211,8 @@ function initBooking() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const hp = document.getElementById('websiteHp');
+    if (hp && hp.value.trim() !== '') return;
     const name = document.getElementById('guestName').value.trim();
     const phone = document.getElementById('guestPhone').value.trim();
     const branch = document.getElementById('branchSelect').value;
@@ -1287,10 +1248,10 @@ function initHeroShowcaseReel() {
   if (slides.length === 0) return;
 
   const CAPTIONS = [
-    { tag: 'REAL PHOTO • LOTUS LUXURY PG (GENTS)', title: 'Split AC Rooms • Sholinganallur' },
-    { tag: 'REAL PHOTO • LOTUS LUXURY PG', title: 'Built-In 4-Door Wardrobes & Cots' },
-    { tag: "REAL PHOTO • S-BLOCK WOMEN'S PG", title: 'Triple Sharing Suites • Sholinganallur' },
-    { tag: "REAL PHOTO • K-BLOCK WOMEN'S PG", title: 'Karapakkam Cots & Split AC Wings' }
+    { tag: '01 / 04 · LOTUS LUXURY PG (GENTS)', title: 'Split AC Suites · Sholinganallur' },
+    { tag: '02 / 04 · LOTUS LUXURY PG', title: 'Built-In 4-Door Cupboards & Cots' },
+    { tag: "03 / 04 · S-BLOCK WOMEN'S PG", title: 'Triple Sharing Suites · Sholinganallur' },
+    { tag: "04 / 04 · K-BLOCK WOMEN'S PG", title: 'Karapakkam Cots & Split AC Wings' }
   ];
 
   let idx = 0;

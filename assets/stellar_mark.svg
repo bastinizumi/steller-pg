@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Stellar Living 2D Monogram">
+  <!-- Pitched Architectural Roofline -->
+  <path d="M9 27L32 10L55 27" stroke="#171614" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Minimal Satin Brass Inner Chevron -->
+  <path d="M21 24L32 16.5L43 24" stroke="#96723B" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Architectural Geometric Hex-Shield S Monogram -->
+  <path d="M44 29V26.5L32 20L20 26.5V34L44 43.5V50L32 56.5L20 50V44.5" stroke="#171614" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M20 34L44 43.5" stroke="#96723B" stroke-width="2.6" stroke-linecap="square"/>
+  <!-- 4-Point Stellar Spark Accent -->
+  <path d="M48 6L49.4 10.6L54 12L49.4 13.4L48 18L46.6 13.4L42 12L46.6 10.6L48 6Z" fill="#96723B"/>
+</svg>
