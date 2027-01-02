@@ -12,8 +12,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>if(sessionStorage.getItem('stellar_curtain_label'))document.documentElement.classList.add('has-curtain-enter');</script>
 </head>
 <body>
+  <div class="label-curtain" id="labelCurtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <svg class="curtain-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M9 27L32 10L55 27" stroke="#fcfaf7" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M21 24L32 16.5L43 24" stroke="#c8a468" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M44 29V26.5L32 20L20 26.5V34L44 43.5V50L32 56.5L20 50V44.5" stroke="#fcfaf7" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter"/>
+        <path d="M20 34L44 43.5" stroke="#c8a468" stroke-width="2.6" stroke-linecap="square"/>
+        <path d="M48 6L49.4 10.6L54 12L49.4 13.4L48 18L46.6 13.4L42 12L46.6 10.6L48 6Z" fill="#c8a468"/>
+      </svg>
+      <div class="curtain-meta">
+        <span class="curtain-brand">STELLAR LIVING · OMR</span>
+        <div class="curtain-rule"></div>
+        <div class="curtain-label-mask">
+          <span class="curtain-page-label" id="curtainPageLabel">02 · Photo Archive</span>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- Editorial Header -->

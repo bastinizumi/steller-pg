@@ -1162,6 +1162,125 @@ function initScrollAndNav() {
 /* --------------------------------------------------------------------------
    Booking & WhatsApp Concierge
    -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   #5 Label Curtain Page Transition (Smooth Page-to-Page Brand Curtain)
+   -------------------------------------------------------------------------- */
+let curtainNavLock = false;
+
+function resetLabelCurtain() {
+  curtainNavLock = false;
+  document.documentElement.classList.remove('has-curtain-enter');
+  const curtain = document.getElementById('labelCurtain');
+  if (curtain) {
+    curtain.classList.remove('is-covering', 'is-leaving');
+  }
+}
+
+function getCurtainDestinationLabel(href) {
+  if (href.includes('photos.html')) return '02 · Photo Archive';
+  if (href.includes('#contact')) return '03 · Direct Reservations';
+  return '01 · Six OMR Residences';
+}
+
+function navigateWithCurtain(url, customLabel) {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const curtain = document.getElementById('labelCurtain');
+  const labelEl = document.getElementById('curtainPageLabel');
+  const nextLabel = customLabel || getCurtainDestinationLabel(url);
+
+  if (prefersReduced || !curtain) {
+    window.location.href = url;
+    return;
+  }
+
+  if (curtainNavLock) return;
+  curtainNavLock = true;
+
+  if (labelEl) labelEl.textContent = nextLabel;
+  try {
+    sessionStorage.setItem('stellar_curtain_label', nextLabel);
+  } catch (err) {
+    /* ignore storage limits */
+  }
+
+  curtain.classList.remove('is-leaving');
+  void curtain.offsetWidth;
+  curtain.classList.add('is-covering');
+
+  setTimeout(() => {
+    window.location.href = url;
+  }, 500);
+}
+
+function initLabelCurtainTransition() {
+  const curtain = document.getElementById('labelCurtain');
+  const labelEl = document.getElementById('curtainPageLabel');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let storedLabel = '';
+  try {
+    storedLabel = sessionStorage.getItem('stellar_curtain_label') || '';
+    sessionStorage.removeItem('stellar_curtain_label');
+  } catch (err) {
+    storedLabel = '';
+  }
+
+  if (curtain && document.documentElement.classList.contains('has-curtain-enter')) {
+    if (storedLabel && labelEl) labelEl.textContent = storedLabel;
+    if (prefersReduced) {
+      resetLabelCurtain();
+    } else {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          document.documentElement.classList.remove('has-curtain-enter');
+          curtain.classList.add('is-leaving');
+          setTimeout(resetLabelCurtain, 640);
+        }, 140);
+      });
+    }
+  } else {
+    resetLabelCurtain();
+  }
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) resetLabelCurtain();
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (
+      e.defaultPrevented ||
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0 ||
+      link.target === '_blank' ||
+      link.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    const rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('tel:') || rawHref.startsWith('mailto:')) {
+      return;
+    }
+
+    let resolved;
+    try {
+      resolved = new URL(link.href, window.location.href);
+    } catch (err) {
+      return;
+    }
+    if (resolved.origin !== window.location.origin) return;
+    if (resolved.pathname === window.location.pathname && resolved.search === window.location.search) return;
+
+    e.preventDefault();
+    navigateWithCurtain(rawHref);
+  });
+}
+
 function jumpToBooking({ branch, room }) {
   const branchSelect = document.getElementById('branchSelect');
   const sharingSelect = document.getElementById('sharingSelect');
@@ -1172,7 +1291,7 @@ function jumpToBooking({ branch, room }) {
     if (branch) params.set('branch', branch);
     if (room) params.set('room', room);
     const qs = params.toString();
-    window.location.href = `index.html${qs ? `?${qs}` : ''}#contact`;
+    navigateWithCurtain(`index.html${qs ? `?${qs}` : ''}#contact`, '03 · Direct Reservations');
     return;
   }
 
@@ -1399,4 +1518,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollParallaxAndTilt();
   initScrollAndNav();
   initBooking();
+  initLabelCurtainTransition();
 });

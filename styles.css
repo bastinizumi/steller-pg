@@ -78,6 +78,115 @@ img {
   z-index: 2000;
 }
 
+/* ==========================================================================
+   #5 Label Curtain Page Transition (Editorial Screen Sweep)
+   ========================================================================== */
+.label-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: var(--ink);
+  color: var(--canvas);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(100% 0 0 0);
+  will-change: clip-path;
+}
+
+.label-curtain.is-covering {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0% 0 0 0);
+  transition: clip-path 0.48s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.has-curtain-enter .label-curtain {
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0% 0 0 0);
+  transition: none;
+}
+
+.label-curtain.is-leaving {
+  visibility: visible;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.curtain-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.curtain-emblem {
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.36s var(--ease-arch) 0.1s, transform 0.42s var(--ease-arch) 0.1s;
+}
+
+.curtain-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.curtain-brand {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #c8a468;
+}
+
+.curtain-rule {
+  width: 44px;
+  height: 1px;
+  background: rgba(200, 164, 104, 0.45);
+}
+
+.curtain-label-mask {
+  overflow: hidden;
+}
+
+.curtain-page-label {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--canvas);
+  transform: translateY(105%);
+  transition: transform 0.44s var(--ease-arch) 0.12s;
+}
+
+.label-curtain.is-covering .curtain-emblem,
+.has-curtain-enter .label-curtain .curtain-emblem {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.label-curtain.is-covering .curtain-page-label,
+.has-curtain-enter .label-curtain .curtain-page-label {
+  transform: translateY(0);
+}
+
+.label-curtain.is-leaving .curtain-emblem,
+.label-curtain.is-leaving .curtain-page-label {
+  opacity: 0;
+  transform: translateY(-16%);
+  transition: opacity 0.28s ease, transform 0.34s var(--ease-arch);
+}
+
 /* Typography Hierarchy */
 h1, h2, .subpage-title {
   font-family: var(--font-editorial);
