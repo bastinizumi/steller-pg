@@ -1534,8 +1534,8 @@ function initSBlockGalleryModal() {
    3-Palette Luxury Theme Switcher, Stay Guide Directory & FAQ Accordion
    -------------------------------------------------------------------------- */
 const THEME_META_COLORS = {
-  brand: '#080d1a',
-  ivory: '#ffffff',
+  brand: '#ffffff',
+  midnight: '#080d1a',
   emerald: '#061812'
 };
 
@@ -1552,7 +1552,7 @@ function applyTheme(themeKey) {
     btn.classList.toggle('active', btn.dataset.themeSet === key);
   });
   try {
-    localStorage.setItem('stellar_theme', key);
+    localStorage.setItem('stellar_palette_v3', key);
   } catch (err) {
     /* ignore storage errors */
   }
@@ -1561,7 +1561,7 @@ function applyTheme(themeKey) {
 function initThemeSwitcher() {
   let saved = 'brand';
   try {
-    saved = localStorage.getItem('stellar_theme') || 'brand';
+    saved = localStorage.getItem('stellar_palette_v3') || 'brand';
   } catch (err) {
     saved = 'brand';
   }
